@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot Panel · Vobank</title>
+<meta name="description" content="A live pane next to the chat with the autopilot step, readiness, limit bars, threshold buttons and a Stop button. No network calls.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/panel.html">
+<link rel="alternate" hreflang="ru" href="../ru/panel.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Copy" data-copied="Copied">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#products">Products</a>
+      <a href="index.html#safety">Safety</a>
+      <a href="index.html#how">How autopilot works</a>
+      <a href="replay.html">Replay demo</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Language:</span>
+      <a href="../en/panel.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="../ru/panel.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../index.html#choose">All languages</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark">Auto</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Autopilot Panel</nav>
+      <h1 id="page-title">Autopilot Panel</h1>
+      <p class="lead">A live panel for autopilot, drawn by Claude Code next to the chat: in the terminal, the desktop app, VS Code and the Claude mobile app (through Remote Control).</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">optional add-on</li>
+        <li class="tag">no network calls</li>
+        <li class="tag">Claude Code 2.1.330+</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot-panel@vobank</code></pre></div>
+      <p>It works alongside the <code>autopilot</code> plugin or a standalone autopilot install. The panel opens by itself when a session starts in a project where autopilot is on; open it any time with <code>/autopilot-panel</code>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="shows-title">
+    <div class="wrap">
+      <h2 id="shows-title">What it shows</h2>
+      <ul class="checklist">
+        <li>Whether autopilot is on in this project, which session owns the run, and the time left to its deadline.</li>
+        <li>The goal, what the run is working on now, the last finished step and readiness, read from <code>.claude/autopilot/log.md</code>.</li>
+        <li>The 5-hour and weekly subscription limits as bars, with the threshold where autopilot stops and the time to the reset.</li>
+        <li>Buttons to change the thresholds (<code>five_hour_limit</code>, <code>weekly_limit</code>, <code>idle_limit</code>), saved straight to <code>~/.claude/autopilot.conf</code>; comments and other lines are kept.</li>
+        <li>A <strong>Stop autopilot</strong> button, only in the session that owns the run. At the next stop the run finishes the current step, commits and summarises. Nothing is cut off mid-edit.</li>
+        <li>A notification when the run stops by itself or adds an item under "Waiting for you".</li>
+      </ul>
+      <p>Labels follow <code>lang=</code> in <code>autopilot.conf</code>: twelve languages, anything else falls back to English.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">What it touches</h2>
+      <p>It makes no network calls. It writes only: <code>autopilot.conf</code> (threshold buttons), <code>.claude/autopilot/stop</code> (Stop button) and <code>~/.claude/autopilot-usage</code> (limit figures).</p>
+      <p>Source: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a> (folder <code>panel/</code>). See also <a href="autopilot.html">Autopilot</a> and <a href="remote.html">the phone app</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Products">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Phone app</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Replay demo</a></li>
+      </ul>
+    </nav>
+    <p>Vobank plugins for Claude Code, MIT-licensed. An independent project, not affiliated with Anthropic.</p>
+    <p>No cookies, trackers, analytics, external fonts or scripts on this site.</p>
+  </div>
+</footer>
+</body>
+</html>

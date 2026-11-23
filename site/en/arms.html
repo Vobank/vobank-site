@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>claude-arms · Vobank</title>
+<meta name="description" content="Screenshots, mouse and keyboard for Claude on Windows, in a disposable Windows Sandbox desktop. Experimental.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/arms.html">
+<link rel="alternate" hreflang="ru" href="../ru/arms.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Copy" data-copied="Copied">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#products">Products</a>
+      <a href="index.html#safety">Safety</a>
+      <a href="index.html#how">How autopilot works</a>
+      <a href="replay.html">Replay demo</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Language:</span>
+      <a href="../en/arms.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="../ru/arms.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../index.html#choose">All languages</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark">Auto</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / claude-arms</nav>
+      <h1 id="page-title">claude-arms</h1>
+      <p class="lead">Hands and eyes for Claude Code on Windows: screenshots, mouse, keyboard and window control for Claude, in a disposable Windows desktop, so you keep using your own mouse and keyboard.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">Windows</li>
+        <li class="tag">Python 3.9+, standard library</li>
+        <li class="tag tag-warn">experimental</li>
+      </ul>
+      <p class="note note-warn"><strong>Experimental.</strong> The live Windows Sandbox run has not yet been verified end to end: the sandbox flow is covered by unit tests with a fake backend only, while host mode was checked on a real PC.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Quickstart</h2>
+      <ol class="checklist">
+        <li>Install the plugin:
+          <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install arms@vobank</code></pre></div>
+          or from its own marketplace: <code>/plugin marketplace add Vobank/claude-arms</code>, then <code>/plugin install arms@vobank-arms</code>.
+        </li>
+        <li>Enable Windows Sandbox once: in PowerShell as Administrator run
+          <div class="codeblock"><pre><code>Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All</code></pre></div>
+          then reboot.
+        </li>
+        <li>Ask Claude: "open Notepad in the sandbox and type hello". It starts the world (30–90 s) and works there while you keep your own mouse and keyboard.</li>
+      </ol>
+      <p><strong>Needs</strong> Windows 10/11 Pro, Enterprise or Education for Windows Sandbox, and CPU virtualization enabled. On Windows Home, use a VM. Python 3.9+ from python.org (not the Microsoft Store one).</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">Why a parallel world</h2>
+      <p>Most desktop-control tools drive your real desktop: while the model clicks, you cannot touch the mouse, and a wrong click lands on your real files and accounts. claude-arms sends actions to Windows Sandbox (a fresh desktop that is thrown away when closed) or to a VM instead. You keep working; Claude uses its own screen.</p>
+      <p>Tools include <code>screenshot</code>, <code>click</code>, <code>type_text</code>, <code>press_keys</code>, <code>list_windows</code>, <code>list_elements</code> and <code>click_element</code> (Windows UI Automation instead of pixel guessing), and <code>world_start</code> / <code>world_stop</code>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Safety</h2>
+      <ul class="checklist">
+        <li><strong>Parallel world by default.</strong> Your real desktop needs <code>ARMS_ALLOW_HOST=1</code> and <code>ARMS_TARGET=host</code> set by you before the server starts, and a click of a real mouse on Allow in a consent window. The model cannot switch to it.</li>
+        <li><strong>Fail-safe.</strong> The mouse in any screen corner, or <code>ctrl+alt+f12</code>, stops host control.</li>
+        <li><strong>Host shells are off-limits.</strong> Keyboard input and clicks into command shells, terminals and launchers on the real desktop are refused; power keys and typed shut-down commands are refused too.</li>
+        <li><strong>Yield to human.</strong> Your own input refuses the next host action and stops a running one.</li>
+        <li><strong>Audit log</strong> of every action; on the host, typed text is stored only as length and a keyed fingerprint.</li>
+      </ul>
+      <p class="note note-warn"><strong>Threat model in short.</strong> The host guards stop accidental damage and obvious mistakes by the model, not a determined adversary. For untrusted tasks or content, use the parallel world: it is the real isolation boundary. Some actions cannot be seen by the guards, for example an app's own restart button.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">Limitations</h2>
+      <ul class="checklist">
+        <li>Live sandbox run pending.</li>
+        <li>Windows only for host and sandbox; no macOS or Linux host backend.</li>
+        <li>Windows Sandbox has network access and runs one instance at a time.</li>
+        <li>Heuristics (secrets, human activity) reduce risk; they do not remove it.</li>
+      </ul>
+      <p>Source, configuration and the full threat model: <a href="https://github.com/Vobank/claude-arms" rel="noopener noreferrer">github.com/Vobank/claude-arms</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Products">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Phone app</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Replay demo</a></li>
+      </ul>
+    </nav>
+    <p>Vobank plugins for Claude Code, MIT-licensed. An independent project, not affiliated with Anthropic.</p>
+    <p>No cookies, trackers, analytics, external fonts or scripts on this site.</p>
+  </div>
+</footer>
+</body>
+</html>

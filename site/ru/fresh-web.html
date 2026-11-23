@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>fresh-web · Vobank</title>
+<meta name="description" content="Актуальный веб-поиск и чтение страниц со ссылками на источники для Claude Code. Без API-ключей, аккаунтов и телеметрии.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/fresh-web.html">
+<link rel="alternate" hreflang="ru" href="../ru/fresh-web.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Копировать" data-copied="Скопировано">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="index.html#products">Плагины</a>
+      <a href="index.html#safety">Безопасность</a>
+      <a href="index.html#how">Как работает автопилот</a>
+      <a href="replay.html">Демо записи</a>
+      <a href="index.html#faq">Вопросы</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Язык:</span>
+      <a href="../en/fresh-web.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/fresh-web.html" hreflang="ru" lang="ru" aria-current="true">RU</a>
+      <a href="../index.html#choose">Все языки</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Тема" data-label-auto="Авто" data-label-light="Светлая" data-label-dark="Тёмная">Авто</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Навигационная цепочка"><a href="index.html">Главная</a> / fresh-web</nav>
+      <h1 id="page-title">fresh-web</h1>
+      <p class="lead">Актуальный веб со ссылками на источники для Claude Code. Без API-ключей, аккаунтов и телеметрии, ничего не нужно ставить через <code>pip install</code>.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">stdio MCP-сервер</li>
+        <li class="tag">Python 3.9+, стандартная библиотека</li>
+        <li class="tag">работает в других MCP-клиентах</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Установка</h2>
+      <p>Через общий каталог Vobank:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install fresh-web@vobank</code></pre></div>
+      <p>Или прямо из его собственного репозитория:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/fresh-web
+/plugin install fresh-web@vobank-web</code></pre></div>
+      <p>В обоих случаях это тот же плагин. Требование: Python 3.9+ в <code>PATH</code>.</p>
+      <p>Попробуйте: спросите о чём-то, для чего нужна свежая информация, и назовите плагин, например <em>«Что изменилось в Python в этом месяце? Используй fresh-web»</em>. Claude ответит со ссылками <code>[1]</code> <code>[2]</code> и датами.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="tools-title">
+    <div class="wrap">
+      <h2 id="tools-title">Три инструмента</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Инструмент</th><th scope="col">Что делает</th></tr></thead>
+          <tbody>
+            <tr><td><code>web_search</code></td><td>Ищет в живом вебе (веб, новости, техника; свежесть от дня до года). Результаты содержат ISO-даты, когда они известны.</td></tr>
+            <tr><td><code>web_read</code></td><td>Загружает URL и возвращает чистый Markdown из HTML, RSS/Atom, JSON, простого текста или простых PDF, с датами публикации и изменения.</td></tr>
+            <tr><td><code>web_research</code></td><td>Ищет, параллельно читает лучшие источники и возвращает самые релевантные дословные фрагменты со ссылками <code>[n]</code> и датами. Без пересказа нейросетью: ответ пишет Claude.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Безопасность и приватность</h2>
+      <ul class="checklist">
+        <li>Всё, что контролирует страница или поисковик, считается недоверенным: заворачивается в конверты <code>&lt;untrusted-web-content&gt;</code>, невидимые символы удаляются, строки, похожие на prompt injection, отмечаются.</li>
+        <li>Адреса частных сетей блокируются, <code>robots.txt</code> соблюдается, у каждой загрузки жёсткий срок.</li>
+        <li>Страницы — пустые оболочки JavaScript-приложений — один раз отрисовываются уже установленным у вас Chrome, Edge или Chromium, со свежим временным профилем и через прокси с той же проверкой адресов. <code>FRESH_WEB_RENDER=off</code> это выключает.</li>
+        <li>Без телеметрии и аккаунтов. Текст запросов уходит в поисковики, которыми он пользуется (DuckDuckGo, Bing News, Google News, Hacker News через Algolia, Wikipedia); User-Agent по умолчанию называет инструмент.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">Ограничения</h2>
+      <ul class="checklist">
+        <li>Поисковые бэкенды парсятся, это не стабильные API, и они могут сломаться; <code>python -m fresh_web doctor</code> показывает, какие отвечают.</li>
+        <li>Релевантность лексическая: <code>web_research</code> ранжирует фрагменты по совпадению слов, а не по смыслу. Считайте его фрагменты кандидатами для проверки, а не проверенными ответами.</li>
+        <li>Отрисовка JavaScript — запасной путь, а не сессия браузера: то, что за кликами, прокруткой или входом, недоступно.</li>
+        <li>Из PDF извлекается только простой текст.</li>
+      </ul>
+      <p>Исходники и полный README, в том числе как измеряется релевантность: <a href="https://github.com/Vobank/fresh-web" rel="noopener noreferrer">github.com/Vobank/fresh-web</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Плагины">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Автопилот</a></li>
+        <li><a href="panel.html">Панель</a></li>
+        <li><a href="remote.html">Приложение для телефона</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Демо записи</a></li>
+      </ul>
+    </nav>
+    <p>Плагины Vobank для Claude Code, лицензия MIT. Независимый проект, не связан с Anthropic.</p>
+    <p>На этом сайте нет cookies, трекеров, аналитики, внешних шрифтов и скриптов.</p>
+  </div>
+</footer>
+</body>
+</html>

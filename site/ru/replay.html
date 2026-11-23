@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Демо бортового самописца · Vobank</title>
+<meta name="description" content="Планируемое воспроизведение запуска автопилота на синтетическом примере.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/replay.html">
+<link rel="alternate" hreflang="ru" href="../ru/replay.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/replay.js" defer></script>
+</head>
+<body data-copy="Копировать" data-copied="Скопировано">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="index.html#products">Плагины</a>
+      <a href="index.html#safety">Безопасность</a>
+      <a href="index.html#how">Как работает автопилот</a>
+      <a href="replay.html" aria-current="page">Демо записи</a>
+      <a href="index.html#faq">Вопросы</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Язык:</span>
+      <a href="../en/replay.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/replay.html" hreflang="ru" lang="ru" aria-current="true">RU</a>
+      <a href="../index.html#choose">Все языки</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Тема" data-label-auto="Авто" data-label-light="Светлая" data-label-dark="Тёмная">Авто</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Навигационная цепочка"><a href="index.html">Главная</a> / Демо записи</nav>
+      <h1 id="page-title">Воспроизведение бортового самописца (в планах)</h1>
+      <p class="lead">Идея: пошагово воспроизвести запуск автопилота — фазы, проверки, коммиты, замечания ревью, инструкции с телефона и лимиты. Бортовой самописец ещё не сделан. Эта страница показывает, как могла бы выглядеть запись.</p>
+      <div class="sample-banner" role="note">
+        <p><strong>Пример запуска.</strong> Всё ниже — синтетические данные, написанные вручную для этой демонстрации. Это не настоящий проект, запуск, человек или компьютер, а числа в нём придуманы для иллюстрации.</p>
+        <p id="replay-notice"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="player-title">
+    <div class="wrap">
+      <h2 id="player-title">Пример: <span id="replay-goal">небольшое консольное приложение для заметок</span></h2>
+      <div id="replay" data-src="../assets/replay/sample-run.json" data-play="Пуск" data-pause="Пауза">
+        <noscript><p class="note">Проигрывателю нужен JavaScript. Сам пример здесь: <a href="../assets/replay/sample-run.json">sample-run.json</a>.</p></noscript>
+        <p id="replay-error" class="note note-warn" hidden>Не удалось загрузить пример. Откройте сайт через локальный веб-сервер (см. README: <code>python -m http.server</code>), а не как файл. Сам пример: <a href="../assets/replay/sample-run.json">sample-run.json</a>.</p>
+        <div id="replay-controls" hidden>
+          <div class="replay-controls" role="group" aria-label="Управление записью">
+            <button type="button" id="replay-play" aria-pressed="false">Пуск</button>
+            <button type="button" id="replay-prev">Предыдущий шаг</button>
+            <button type="button" id="replay-next">Следующий шаг</button>
+            <button type="button" id="replay-reset">В начало</button>
+            <label for="replay-speed">Скорость</label>
+            <select id="replay-speed">
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+          <label for="replay-scrub" class="visually-hidden">Позиция в запуске</label>
+          <input type="range" id="replay-scrub" class="replay-scrub" min="0" max="0" step="1" value="0">
+          <div class="replay">
+            <div class="replay-panel">
+              <h3>Состояние на этом шаге</h3>
+              <p>Шаг: <strong id="replay-phase"></strong> · с начала прошло <strong id="replay-clock"></strong></p>
+              <div class="meter">
+                <div class="meter-label"><span>Готовность по планке</span><span id="replay-ready-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill" id="replay-ready-fill"></div></div>
+              </div>
+              <div class="meter">
+                <div class="meter-label"><span>Пятичасовой лимит (автопилот остановится на 70%)</span><span id="replay-limit-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill limit" id="replay-limit-fill"></div></div>
+              </div>
+              <p class="visually-hidden" id="replay-live" aria-live="polite"></p>
+            </div>
+            <div class="replay-panel">
+              <h3>Записанные события</h3>
+              <ol class="replay-log" id="replay-log" tabindex="0" aria-label="Записанные события до этого шага"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Прежде чем показать настоящую запись</h2>
+      <p>В настоящем журнале запуска есть пути, имена пользователя и компьютера, возможно email или токены. Ничего такого на этот сайт не попадает. Каждая запись или журнал сначала проходит через инструмент очистки, а владелец проверяет разницу:</p>
+      <div class="codeblock"><pre><code>python tools/redact.py run.json --preview
+python tools/redact.py run.json -o site/assets/replay/run.json</code></pre></div>
+      <p>Инструмент заменяет абсолютные пути, имена пользователей, email, токены и ключи, IP-адреса и идентификаторы сессий заглушками вроде <code>&lt;path&gt;</code> и <code>&lt;user&gt;</code>. Это страховочная сетка, а не гарантия: результат всё равно читает человек.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Плагины">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Автопилот</a></li>
+        <li><a href="panel.html">Панель</a></li>
+        <li><a href="remote.html">Приложение для телефона</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Демо записи</a></li>
+      </ul>
+    </nav>
+    <p>Плагины Vobank для Claude Code, лицензия MIT. Независимый проект, не связан с Anthropic.</p>
+    <p>На этом сайте нет cookies, трекеров, аналитики, внешних шрифтов и скриптов.</p>
+  </div>
+</footer>
+</body>
+</html>

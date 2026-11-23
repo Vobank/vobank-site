@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Автопилот для Claude Code · Vobank</title>
+<meta name="description" content="Автопилот превращает Claude Code в инженерный цикл: сначала проект, затем проверенные срезы, независимое ревью и работа, пока вы не скажете «стоп».">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/autopilot.html">
+<link rel="alternate" hreflang="ru" href="../ru/autopilot.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Копировать" data-copied="Скопировано">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="index.html#products">Плагины</a>
+      <a href="index.html#safety">Безопасность</a>
+      <a href="index.html#how">Как работает автопилот</a>
+      <a href="replay.html">Демо записи</a>
+      <a href="index.html#faq">Вопросы</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Язык:</span>
+      <a href="../en/autopilot.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/autopilot.html" hreflang="ru" lang="ru" aria-current="true">RU</a>
+      <a href="../index.html#choose">Все языки</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Тема" data-label-auto="Авто" data-label-light="Светлая" data-label-dark="Тёмная">Авто</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Навигационная цепочка"><a href="index.html">Главная</a> / Автопилот</nav>
+      <h1 id="page-title">Автопилот для Claude Code</h1>
+      <p class="lead">Превратите Claude Code в команду опытных инженеров, которая работает, пока вы не скажете «стоп». Автопилот сначала проектирует архитектуру, а потом пишет код, строит продукт проверяемыми вертикальными срезами, прогоняет ваши проверки качества на каждом изменении, зовёт независимого ревьюера — и продолжает часами.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">навык + Stop-хук + строка состояния</li>
+        <li class="tag">нужен bash</li>
+        <li class="tag">git по желанию (точка отката)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Установка</h2>
+      <p>В Claude Code:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot@vobank</code></pre></div>
+      <p>Из командной строки:</p>
+      <div class="codeblock"><pre><code>claude plugin marketplace add Vobank/claude-code-autopilot &amp;&amp; claude plugin install autopilot@vobank</code></pre></div>
+      <p>Затем откройте любой проект и напишите <code>включи автопилот на 1 час</code>. Вы увидите «Автопилот включён», затем шаги запуска и строку состояния вроде <code>5h: 23% · week: 41% · ▶ autopilot</code>. Через час он остановится сам; чтобы раньше — нажмите Esc и скажите <code>стоп</code>.</p>
+      <p><strong>Требования:</strong> Claude Code с поддержкой плагинов; bash (встроен в macOS и Linux; на Windows — Git for Windows); git по желанию. Правилам лимитов нужен вход через claude.ai Pro или Max.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="run-title">
+    <div class="wrap">
+      <h2 id="run-title">Как выглядит запуск</h2>
+      <ol class="checklist">
+        <li><strong>Разведка.</strong> Читает код, запускает сборку и тесты, сверяется с 2–3 похожими проектами, находит проверки качества для вашего стека.</li>
+        <li><strong>Планка.</strong> Записывает 10–30 проверяемых критериев готового продукта: «каждая форма показывает понятную ошибку на неверный ввод», а не «хороший UI».</li>
+        <li><strong>Архитектура</strong> по размеру проекта: ранжированные атрибуты качества, компоненты, риски и как минимум два настоящих варианта для каждого трудно обратимого решения.</li>
+        <li><strong>Пре-мортем.</strong> «Через три месяца опытные инженеры разносят этот проект — что они говорят?» Каждый ответ становится пунктом плана.</li>
+        <li><strong>Ходячий каркас, затем вертикальные срезы.</strong> У каждого среза есть микродизайн, и до коммита он должен пройти Definition of Done.</li>
+        <li><strong>Строгое ревью</strong> всякий раз, когда план пуст, и раз в несколько часов. Когда два строгих ревью подряд находят только мелочи, продукт готов в своих рамках и автопилот выключается сам.</li>
+      </ol>
+      <p>Всё записывается в <code>.claude/autopilot/log.md</code>: цель, планка, проверки, план, оценки, решения на проверку, что ждёт вас. Журнал переживает сжатие контекста. <a href="index.html#how">Схема</a> и <a href="replay.html">синтетический пример запуска</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="use-title">
+    <div class="wrap">
+      <h2 id="use-title">Что сказать</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Скажите</th><th scope="col">Что происходит</th></tr></thead>
+          <tbody>
+            <tr><td><code>включи автопилот</code></td><td>Запускается. Если журнал уже есть, продолжает с того места.</td></tr>
+            <tr><td><code>автопилот на 3 часа</code></td><td>Запускается с дедлайном; хук выключает его вовремя.</td></tr>
+            <tr><td>Esc → <code>сколько осталось?</code></td><td>Готовность в %, оставшиеся часы диапазоном, что ждёт вас, лимиты. Работа продолжается.</td></tr>
+            <tr><td>Esc → <code>стоп</code></td><td>Сохраняет, коммитит и подводит итог; пишет пакет для ревью с готовым описанием PR.</td></tr>
+            <tr><td><code>/autopilot:doctor</code></td><td>Проверяет установку и для каждой проблемы показывает исправление. Ничего не меняет.</td></tr>
+            <tr><td><code>откати всё</code></td><td>Показывает, что будет потеряно, затем, после подтверждения, сбрасывает собственную ветку прогона к стартовому тегу.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Фразы без слова «автопилот» («делай сам», «работай сам») его не включают.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Безопасность</h2>
+      <ul class="checklist">
+        <li><strong>Ничего необратимого.</strong> Никаких push, деплоя, удалений вне проекта, покупок и сообщений. Такие шаги попадают в «Ждёт вас».</li>
+        <li><strong>Откат и ветка.</strong> Создаёт ветку <code>autopilot/YYYYMMDD-HHMM</code>, коммитит туда ваши незакоммиченные изменения отслеживаемых файлов, ставит стартовый тег. Ваша ветка не трогается. Каждый шаг — отдельный локальный коммит только тех файлов, которые изменил автопилот.</li>
+        <li><strong>Изоляция (по желанию).</strong> С <code>isolation=worktree</code> работает в собственном git worktree, и вы можете тем временем писать код.</li>
+        <li><strong>Лимиты.</strong> Не запускается при 70% пятичасового лимита; спрашивает, прежде чем тратить недельный.</li>
+        <li><strong>Защита от холостого хода.</strong> Шесть попыток остановиться подряд без прогресса выключают его.</li>
+        <li><strong>Правила честности.</strong> Ослаблять тесты и проверки, отмечать пункты без проверки и завышать готовность прямо запрещено.</li>
+      </ul>
+      <h3>Какие настройки он меняет</h3>
+      <p><code>~/.claude/settings.json</code> (строка состояния) и <code>.claude/settings.local.json</code> проекта (лимит блокировок Stop-хука). Общий <code>.claude/settings.json</code> проекта не меняется никогда. <code>удали автопилот совсем</code> всё отменяет.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">Ограничения</h2>
+      <ul class="checklist">
+        <li>Включение решает Claude по описанию навыка: очень надёжно, но это инструкция, а не замок.</li>
+        <li>Самый первый запуск может остановиться примерно через 8 кругов: настройка лимита блокировок действует только в новых сессиях. <code>claude --continue</code> продолжит.</li>
+        <li>Проценты лимитов приходят через строку состояния или панель, поэтому порог может сработать на шаг позже.</li>
+        <li>Один автопилот на папку проекта одновременно.</li>
+        <li>Оценка пока — ранний сигнал: 0.80 с плагином против 0.20 без него на одной задаче «архитектура сначала», n=1 на конфигурацию. Это не бенчмарк.</li>
+      </ul>
+      <p>Дополнения: <a href="panel.html">панель автопилота</a> и <a href="remote.html">Autopilot Remote</a>. Исходники и полный README: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Плагины">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Автопилот</a></li>
+        <li><a href="panel.html">Панель</a></li>
+        <li><a href="remote.html">Приложение для телефона</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Демо записи</a></li>
+      </ul>
+    </nav>
+    <p>Плагины Vobank для Claude Code, лицензия MIT. Независимый проект, не связан с Anthropic.</p>
+    <p>На этом сайте нет cookies, трекеров, аналитики, внешних шрифтов и скриптов.</p>
+  </div>
+</footer>
+</body>
+</html>

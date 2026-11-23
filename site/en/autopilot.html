@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot for Claude Code · Vobank</title>
+<meta name="description" content="Autopilot turns Claude Code into an engineering loop that designs first, builds verified slices, gets an independent review and works until you say stop.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/autopilot.html">
+<link rel="alternate" hreflang="ru" href="../ru/autopilot.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Copy" data-copied="Copied">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#products">Products</a>
+      <a href="index.html#safety">Safety</a>
+      <a href="index.html#how">How autopilot works</a>
+      <a href="replay.html">Replay demo</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Language:</span>
+      <a href="../en/autopilot.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="../ru/autopilot.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../index.html#choose">All languages</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark">Auto</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Autopilot</nav>
+      <h1 id="page-title">Autopilot for Claude Code</h1>
+      <p class="lead">Turn Claude Code into a senior engineering team that works until you say "stop". Autopilot plans the architecture before writing code, builds in verified vertical slices, runs your quality gates on every change, calls an independent reviewer to tear the work apart, and keeps going for hours.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">skill + Stop hook + status line</li>
+        <li class="tag">needs bash</li>
+        <li class="tag">git optional (rollback point)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <p>In Claude Code:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot@vobank</code></pre></div>
+      <p>From a shell:</p>
+      <div class="codeblock"><pre><code>claude plugin marketplace add Vobank/claude-code-autopilot &amp;&amp; claude plugin install autopilot@vobank</code></pre></div>
+      <p>Then open any project and type <code>enable autopilot for 1 hour</code>. You see "Autopilot is on", then the run's steps and a status line such as <code>5h: 23% · week: 41% · ▶ autopilot</code>. It stops by itself after an hour; to end it sooner press Esc and say <code>stop</code>.</p>
+      <p><strong>Requirements:</strong> Claude Code with plugin support; bash (built into macOS and Linux; on Windows, Git for Windows); git is optional. The limit rules need a claude.ai Pro or Max login.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="run-title">
+    <div class="wrap">
+      <h2 id="run-title">What a run looks like</h2>
+      <ol class="checklist">
+        <li><strong>Discover.</strong> Reads the code, runs the build and tests, benchmarks 2–3 similar projects, detects the quality gates for your stack.</li>
+        <li><strong>Bar.</strong> Writes 10–30 verifiable criteria of a finished product: "every form shows a clear error on invalid input", not "good UI".</li>
+        <li><strong>Architecture</strong>, sized to the project: ranked quality attributes, components, risks, and at least two real options for every hard-to-reverse decision.</li>
+        <li><strong>Pre-mortem.</strong> "Three months from now senior engineers are tearing this apart: what are they saying?" Every answer becomes a plan item.</li>
+        <li><strong>Walking skeleton, then vertical slices.</strong> Each slice gets a micro-design and must meet the Definition of Done before its commit.</li>
+        <li><strong>Strict review</strong> whenever the plan runs empty and every few hours. When two strict reviews in a row find only nits, the product is finished for its scope and autopilot switches itself off.</li>
+      </ol>
+      <p>Everything is recorded in <code>.claude/autopilot/log.md</code>: goal, bar, gates, plan, estimates, decisions to review, what waits for you. The log survives context compaction. <a href="index.html#how">See the diagram</a> or <a href="replay.html">a synthetic sample run</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="use-title">
+    <div class="wrap">
+      <h2 id="use-title">What you say</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+          <tbody>
+            <tr><td><code>enable autopilot</code></td><td>Starts. If a log exists, continues where it left off.</td></tr>
+            <tr><td><code>autopilot for 3 hours</code></td><td>Starts with a deadline; the hook switches it off on time.</td></tr>
+            <tr><td>Esc → <code>how much is left?</code></td><td>Readiness %, hours left as a range, what waits for you, limits. Work continues.</td></tr>
+            <tr><td>Esc → <code>stop</code></td><td>Saves, commits and summarises; writes a review packet with a ready-to-paste PR description.</td></tr>
+            <tr><td><code>/autopilot:doctor</code></td><td>Checks the installation and shows a fix for each problem. Changes nothing.</td></tr>
+            <tr><td><code>roll everything back</code></td><td>Shows what would be lost, then, after you confirm, resets the run's own branch to the start tag.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Phrases without the word "autopilot" ("do it yourself", "work on your own") do not start it.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Safety</h2>
+      <ul class="checklist">
+        <li><strong>Nothing irreversible.</strong> No push, deploy, deletions outside the project, purchases or messages. Such steps land in "Waiting for you".</li>
+        <li><strong>Rollback and branch.</strong> Creates the branch <code>autopilot/YYYYMMDD-HHMM</code>, commits your uncommitted changes to tracked files there, tags the start. Your branch is untouched. Each step is its own local commit of only the files autopilot changed.</li>
+        <li><strong>Isolation (opt-in).</strong> With <code>isolation=worktree</code> it works in a git worktree of its own, so you can keep coding meanwhile.</li>
+        <li><strong>Limits.</strong> Does not start at 70% of the 5-hour limit; asks before eating the weekly one.</li>
+        <li><strong>Spin protection.</strong> Six stop attempts in a row without progress switch it off.</li>
+        <li><strong>Honesty rules.</strong> Weakening tests or gates, ticking boxes without verification and inflating readiness are explicitly forbidden.</li>
+      </ul>
+      <h3>Settings it edits</h3>
+      <p><code>~/.claude/settings.json</code> (status line) and the project's <code>.claude/settings.local.json</code> (the Stop-hook block cap). A project's shared <code>.claude/settings.json</code> is never edited. <code>remove autopilot completely</code> undoes it.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">Limitations</h2>
+      <ul class="checklist">
+        <li>Activation is decided by Claude from the skill description: very reliable, but an instruction, not a lock.</li>
+        <li>The very first run may stop after about 8 rounds, because the block-cap setting applies only to new sessions: <code>claude --continue</code> carries on.</li>
+        <li>Limit percentages arrive through the status line or the panel, so a threshold may trigger one step late.</li>
+        <li>One autopilot per project folder at a time.</li>
+        <li>Evaluation so far is an early signal: 0.80 with the plugin vs 0.20 without on one architecture-first task, n=1 per configuration. Not a benchmark.</li>
+      </ul>
+      <p>Add-ons: <a href="panel.html">Autopilot Panel</a> and <a href="remote.html">Autopilot Remote</a>. Source and full README: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Products">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Phone app</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Replay demo</a></li>
+      </ul>
+    </nav>
+    <p>Vobank plugins for Claude Code, MIT-licensed. An independent project, not affiliated with Anthropic.</p>
+    <p>No cookies, trackers, analytics, external fonts or scripts on this site.</p>
+  </div>
+</footer>
+</body>
+</html>
