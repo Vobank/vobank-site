@@ -1,0 +1,104 @@
+{
+  "format": "vobank-replay/0",
+  "sample": true,
+  "notice": {
+    "en": "SAMPLE: synthetic data written by hand for this demo. Not a real project, run, person or computer.",
+    "ru": "ОБРАЗЕЦ: синтетические данные, написанные вручную для этой демонстрации. Не реальный проект, запуск, человек или компьютер."
+  },
+  "run": {
+    "project": "sample-notes-cli",
+    "goal": {
+      "en": "A small command-line notes app with import, search and JSON output",
+      "ru": "Небольшое консольное приложение для заметок: импорт, поиск и вывод в JSON"
+    },
+    "bar_total": 18,
+    "deadline_s": 10800
+  },
+  "kinds": {
+    "start": {"en": "start", "ru": "старт"},
+    "discover": {"en": "discover", "ru": "разведка"},
+    "bar": {"en": "bar", "ru": "планка"},
+    "architecture": {"en": "architecture", "ru": "архитектура"},
+    "premortem": {"en": "pre-mortem", "ru": "пре-мортем"},
+    "skeleton": {"en": "skeleton", "ru": "каркас"},
+    "slice": {"en": "slice", "ru": "срез"},
+    "gate": {"en": "gates", "ru": "проверки"},
+    "commit": {"en": "commit", "ru": "коммит"},
+    "review": {"en": "review", "ru": "ревью"},
+    "phone": {"en": "phone", "ru": "телефон"},
+    "waiting": {"en": "waiting for you", "ru": "ждёт вас"},
+    "stop": {"en": "stop", "ru": "стоп"},
+    "summary": {"en": "summary", "ru": "итог"}
+  },
+  "events": [
+    {"t": 0, "kind": "start", "readiness": 0, "limit5h": 6, "text": {
+      "en": "Autopilot is on, deadline in 3 h. New branch autopilot/20260101-0900, start tag autopilot-start-20260101-0900.",
+      "ru": "Автопилот включён, дедлайн через 3 ч. Новая ветка autopilot/20260101-0900, стартовый тег autopilot-start-20260101-0900."}},
+    {"t": 45, "kind": "discover", "readiness": 0, "limit5h": 7, "text": {
+      "en": "Read the code and ran the tests: 2 failing, no CI, no lint config.",
+      "ru": "Прочитал код и запустил тесты: 2 падают, CI нет, конфига линтера нет."}},
+    {"t": 240, "kind": "bar", "readiness": 0, "limit5h": 8, "text": {
+      "en": "Bar written: 18 checkable criteria, for example \"every command prints a clear error on invalid input\".",
+      "ru": "Планка записана: 18 проверяемых критериев, например «каждая команда печатает понятную ошибку на неверный ввод»."}},
+    {"t": 600, "kind": "architecture", "readiness": 0, "limit5h": 10, "text": {
+      "en": "docs/architecture.md and ADR 0001 storage: SQLite vs a JSON file. Chose the JSON file: small data, no extra dependency.",
+      "ru": "docs/architecture.md и ADR 0001 хранилище: SQLite или JSON-файл. Выбран JSON-файл: данных мало, лишней зависимости нет."}},
+    {"t": 840, "kind": "premortem", "readiness": 0, "limit5h": 11, "text": {
+      "en": "Pre-mortem: \"import silently drops bad rows\", \"no backup before overwrite\". Both became plan items.",
+      "ru": "Пре-мортем: «импорт молча теряет плохие строки», «нет резервной копии перед перезаписью». Оба стали пунктами плана."}},
+    {"t": 1260, "kind": "skeleton", "readiness": 2, "limit5h": 13, "text": {
+      "en": "Walking skeleton: one command builds, tests and lints; CI config for Linux, macOS and Windows.",
+      "ru": "Ходячий каркас: одна команда собирает, тестирует и линтит; конфиг CI для Linux, macOS и Windows."}},
+    {"t": 1300, "kind": "gate", "readiness": 3, "limit5h": 13, "text": {
+      "en": "Gates green: tests pass, lint clean, a real run of the command works.",
+      "ru": "Проверки зелёные: тесты проходят, линтер чист, реальный запуск команды работает."}},
+    {"t": 1320, "kind": "commit", "readiness": 3, "limit5h": 13, "text": {
+      "en": "Commit 3f2a91c: walking skeleton.",
+      "ru": "Коммит 3f2a91c: ходячий каркас."}},
+    {"t": 2400, "kind": "slice", "readiness": 5, "limit5h": 18, "text": {
+      "en": "Slice 1/6: add and list notes. Micro-design, tests, gates green.",
+      "ru": "Срез 1/6: добавление и список заметок. Микродизайн, тесты, проверки зелёные."}},
+    {"t": 2460, "kind": "commit", "readiness": 6, "limit5h": 19, "text": {
+      "en": "Commit 8b41d07: slice 1, add and list notes.",
+      "ru": "Коммит 8b41d07: срез 1, добавление и список заметок."}},
+    {"t": 3900, "kind": "slice", "readiness": 7, "limit5h": 25, "text": {
+      "en": "Slice 2/6: import from CSV with validation, including a failure case.",
+      "ru": "Срез 2/6: импорт из CSV с проверкой, включая случай ошибки."}},
+    {"t": 4020, "kind": "gate", "readiness": 7, "limit5h": 26, "text": {
+      "en": "Gate failed: one test red on an empty CSV row. Fixed the parser; gates green again.",
+      "ru": "Проверка не прошла: один тест красный на пустой строке CSV. Парсер исправлен, проверки снова зелёные."}},
+    {"t": 4080, "kind": "commit", "readiness": 8, "limit5h": 27, "text": {
+      "en": "Commit c09e5a2: slice 2, CSV import with validation.",
+      "ru": "Коммит c09e5a2: срез 2, импорт CSV с проверкой."}},
+    {"t": 4300, "kind": "phone", "readiness": 8, "limit5h": 28, "text": {
+      "en": "Instruction from the phone app: \"also add a --json output to list\". Added to the plan.",
+      "ru": "Инструкция из приложения на телефоне: «добавь ещё вывод --json для list». Добавлено в план."}},
+    {"t": 5700, "kind": "slice", "readiness": 9, "limit5h": 34, "text": {
+      "en": "Slice 3/6: --json output for list (from the phone instruction).",
+      "ru": "Срез 3/6: вывод --json для list (по инструкции с телефона)."}},
+    {"t": 5760, "kind": "commit", "readiness": 10, "limit5h": 35, "text": {
+      "en": "Commit 51d7be4: slice 3, --json output.",
+      "ru": "Коммит 51d7be4: срез 3, вывод --json."}},
+    {"t": 6900, "kind": "review", "readiness": 10, "limit5h": 40, "text": {
+      "en": "Strict review by an independent agent: 1 major (no backup before overwrite), 4 minor. All added to the plan.",
+      "ru": "Строгое ревью независимым агентом: 1 серьёзное (нет копии перед перезаписью), 4 мелких. Всё добавлено в план."}},
+    {"t": 8100, "kind": "slice", "readiness": 12, "limit5h": 44, "text": {
+      "en": "Slice 4/6: backup before overwrite (review finding).",
+      "ru": "Срез 4/6: резервная копия перед перезаписью (замечание ревью)."}},
+    {"t": 8160, "kind": "commit", "readiness": 13, "limit5h": 44, "text": {
+      "en": "Commit 6ae3f18: slice 4, backup before overwrite.",
+      "ru": "Коммит 6ae3f18: срез 4, резервная копия перед перезаписью."}},
+    {"t": 8200, "kind": "waiting", "readiness": 13, "limit5h": 45, "text": {
+      "en": "Waiting for you: choose a package name before publishing. Autopilot never publishes or pushes.",
+      "ru": "Ждёт вас: выбрать имя пакета перед публикацией. Автопилот никогда не публикует и не пушит."}},
+    {"t": 9300, "kind": "commit", "readiness": 15, "limit5h": 50, "text": {
+      "en": "Commit 2c7d9b0: slice 5, help texts and error messages.",
+      "ru": "Коммит 2c7d9b0: срез 5, справка и сообщения об ошибках."}},
+    {"t": 10800, "kind": "stop", "readiness": 16, "limit5h": 56, "text": {
+      "en": "Deadline reached: the Stop hook switches autopilot off. It finishes the current step, commits and summarises.",
+      "ru": "Дедлайн: Stop-хук выключает автопилот. Он заканчивает текущий шаг, коммитит и подводит итог."}},
+    {"t": 10860, "kind": "summary", "readiness": 16, "limit5h": 56, "text": {
+      "en": "Readiness 16/18. Left: slice 6 and 1 minor review item. Waiting for you: 1 item. The autopilot branch is kept for your review; nothing was pushed.",
+      "ru": "Готовность 16/18. Осталось: срез 6 и 1 мелкое замечание ревью. Ждёт вас: 1 пункт. Ветка автопилота оставлена на ваше ревью; ничего не запушено."}}
+  ]
+}
