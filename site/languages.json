@@ -1,0 +1,18 @@
+{
+  "_comment": "Languages of the site. Same 12 as the plugin READMEs. status: done = every page of en/ exists in that folder and is linked from the switchers; planned = empty folder waiting for a translation.",
+  "default": "en",
+  "languages": [
+    {"code": "en", "name": "English", "status": "done"},
+    {"code": "ru", "name": "Русский", "status": "done"},
+    {"code": "zh-CN", "name": "简体中文", "status": "planned"},
+    {"code": "es", "name": "Español", "status": "planned"},
+    {"code": "pt-BR", "name": "Português (Brasil)", "status": "planned"},
+    {"code": "de", "name": "Deutsch", "status": "planned"},
+    {"code": "fr", "name": "Français", "status": "planned"},
+    {"code": "ja", "name": "日本語", "status": "planned"},
+    {"code": "ko", "name": "한국어", "status": "planned"},
+    {"code": "tr", "name": "Türkçe", "status": "planned"},
+    {"code": "pl", "name": "Polski", "status": "planned"},
+    {"code": "uk", "name": "Українська", "status": "planned"}
+  ]
+}
