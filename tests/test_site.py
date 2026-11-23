@@ -212,11 +212,13 @@ class Honesty(unittest.TestCase):
             if code in words:
                 self.assertIn(words[code], text)
 
-    def test_arms_marked_experimental(self):
-        words = {"en": "Experimental", "ru": "Экспериментально"}
+    def test_arms_status_is_the_live_verified_one(self):
+        words = {"en": ("Verified live", "Experimental"), "ru": ("Проверено вживую", "Экспериментально")}
         for code in DONE:
             if code in words:
-                self.assertIn(words[code], (SITE / code / "arms.html").read_text(encoding="utf-8"))
+                text = (SITE / code / "arms.html").read_text(encoding="utf-8")
+                self.assertIn(words[code][0], text)
+                self.assertNotIn(words[code][1], text)
 
 
 if __name__ == "__main__":
