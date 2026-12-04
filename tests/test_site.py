@@ -117,6 +117,15 @@ class SelfContained(unittest.TestCase):
 
 
 class Links(unittest.TestCase):
+    def test_every_footer_links_the_owner_on_github(self):
+        for path in PAGES:
+            text = path.read_text(encoding="utf-8")
+            if '<footer class="site-footer">' not in text:
+                continue
+            footer = text[text.index('<footer class="site-footer">'):text.index("</footer>")]
+            with self.subTest(page=str(path.relative_to(SITE))):
+                self.assertIn('href="https://github.com/Vobank"', footer)
+
     def test_internal_links_and_fragments_resolve(self):
         ids_cache = {}
         for path in PAGES:

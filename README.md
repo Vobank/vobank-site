@@ -3,8 +3,10 @@
 A static landing site for the Vobank family of Claude Code plugins: Autopilot, Autopilot Panel,
 Autopilot Remote, fresh-web and claude-arms.
 
-> **Not published.** This repository has no remote and no deploy setup on purpose. Publishing it
-> anywhere (GitHub Pages, a host, a push to any remote) requires the owner's explicit word first.
+> **Not published yet.** Publishing (a push to GitHub) happens only on the owner's word. Hosting is free on GitHub
+> Pages: `.github/workflows/pages.yml` runs the site checks and deploys `site/` on every push to `main`. One-time
+> setup after the first push: repository Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+> Address: `https://vobank.github.io/vobank-site/` (a custom domain can be added in the same settings).
 
 ## What is here
 
