@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Claude Code 向け Autopilot · Vobank</title>
+<meta name="description" content="Autopilot は Claude Code を、先に設計し、検証済みのスライスを積み上げ、独立したレビューを受け、止めるまで働き続けるエンジニアリングのループに変えます。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/autopilot.html">
+<link rel="alternate" hreflang="ru" href="../ru/autopilot.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/autopilot.html">
+<link rel="alternate" hreflang="es" href="../es/autopilot.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/autopilot.html">
+<link rel="alternate" hreflang="de" href="../de/autopilot.html">
+<link rel="alternate" hreflang="fr" href="../fr/autopilot.html">
+<link rel="alternate" hreflang="ja" href="../ja/autopilot.html">
+<link rel="alternate" hreflang="ko" href="../ko/autopilot.html">
+<link rel="alternate" hreflang="tr" href="../tr/autopilot.html">
+<link rel="alternate" hreflang="pl" href="../pl/autopilot.html">
+<link rel="alternate" hreflang="uk" href="../uk/autopilot.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="コピー" data-copied="コピーしました">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html#products">プラグイン</a>
+      <a href="index.html#safety">安全性</a>
+      <a href="index.html#how">autopilot の仕組み</a>
+      <a href="replay.html">リプレイデモ</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">言語:</span>
+      <a href="../en/autopilot.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/autopilot.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/autopilot.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/autopilot.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/autopilot.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/autopilot.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/autopilot.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/autopilot.html" hreflang="ja" lang="ja" aria-current="true">日本語</a>
+      <a href="../ko/autopilot.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/autopilot.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/autopilot.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/autopilot.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">すべての言語</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外観" data-label-auto="カラー" data-label-classic="クラシック" data-label-light="ホワイト" data-label-dark="ブラック">外観</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">ホーム</a> / Autopilot</nav>
+      <h1 id="page-title">Claude Code 向け Autopilot</h1>
+      <p class="lead">Claude Code を、止めるまで働き続けるシニアエンジニアリングチームに変えます。Autopilot はコードを書く前にアーキテクチャを計画し、検証済みの垂直スライスで構築し、変更のたびに品質ゲートを実行し、独立したレビュアーを呼んで作業を徹底的に検証させ、何時間でも作業を続けます。</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">スキル + Stop hook + ステータスライン</li>
+        <li class="tag">bash が必要</li>
+        <li class="tag">git は任意(ロールバック地点)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">インストール</h2>
+      <p>Claude Code で:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot@vobank</code></pre></div>
+      <p>シェルから:</p>
+      <div class="codeblock"><pre><code>claude plugin marketplace add Vobank/claude-code-autopilot &amp;&amp; claude plugin install autopilot@vobank</code></pre></div>
+      <p>次に任意のプロジェクトを開き、<code>enable autopilot for 1 hour</code> と入力します。「Autopilot is on」と表示され、続いて実行のステップと、<code>5h: 23% · week: 41% · ▶ autopilot</code> のようなステータスラインが表示されます。1 時間後に自動で停止します。それより早く停止するには、<code>turn off autopilot</code> を単独のメッセージとして送ってください(<code>stop</code> だけなら一時停止にとどまり、次のメッセージで再開します)。</p>
+      <p><strong>要件:</strong> プラグインに対応した Claude Code、bash(macOS と Linux は標準搭載、Windows では Git for Windows)。git は任意です。上限のルールには claude.ai の Pro または Max でのログインが必要です。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="run-title">
+    <div class="wrap">
+      <h2 id="run-title">実行の流れ</h2>
+      <ol class="checklist">
+        <li><strong>調査。</strong> コードを読み、ビルドとテストを実行し、似たプロジェクトを 2〜3 件調べて比較し、お使いのスタックに合う品質ゲートを検出します。</li>
+        <li><strong>Bar。</strong> 完成した製品の確認可能な基準を 10〜30 件書きます。「良い UI」ではなく、「すべてのフォームが不正な入力に対して分かりやすいエラーを表示する」といった基準です。</li>
+        <li><strong>アーキテクチャ</strong>はプロジェクトの規模に合わせて作ります。優先順位を付けた品質特性、コンポーネント、リスク、そして元に戻しにくい決定ごとに少なくとも 2 つの現実的な選択肢を挙げます。</li>
+        <li><strong>Pre-mortem。</strong> 「3 か月後、シニアエンジニアたちがこれを徹底的に批判している。彼らは何と言っているか?」 出てきた答えはすべて計画項目になります。</li>
+        <li><strong>Walking skeleton、その後に垂直スライス。</strong> 各スライスにはマイクロ設計があり、コミットの前に Definition of Done を満たす必要があります。</li>
+        <li><strong>厳格レビュー</strong>は、計画が空になったときと数時間ごとに行います。厳格レビューが 2 回連続で些細な指摘しか見つけなければ、その範囲では製品は完成とみなされ、autopilot は自分で停止します。</li>
+      </ol>
+      <p>すべて <code>.claude/autopilot/log.md</code> に記録されます。目標、Bar、ゲート、計画、見積もり、確認すべき決定、あなたの対応待ちの事項などです。ログはコンテキストの圧縮後も残ります。<a href="index.html#how">図を見る</a>、または<a href="replay.html">合成サンプルの実行</a>をご覧ください。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="use-title">
+    <div class="wrap">
+      <h2 id="use-title">話しかける言葉</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">入力</th><th scope="col">動作</th></tr></thead>
+          <tbody>
+            <tr><td><code>enable autopilot</code></td><td>開始します。ログがあれば、前回の続きから再開します。</td></tr>
+            <tr><td><code>autopilot for 3 hours</code></td><td>期限付きで開始します。期限になると hook が停止します。</td></tr>
+            <tr><td>Esc → <code>how much is left?</code></td><td>進捗率(%)、残り時間(幅で表示)、あなたの対応待ちの事項、上限の状況を表示します。作業は続きます。</td></tr>
+            <tr><td>Esc → <code>stop</code></td><td>回答を一時停止するだけです。autopilot はオンのままで、次のメッセージで再開します。</td></tr>
+            <tr><td><code>turn off autopilot</code>(メッセージ全体)または <code>/autopilot:stop</code></td><td>保存、コミット、要約を行い、そのまま貼り付けられる PR 説明文を含むレビュー用パケットを書き出します。</td></tr>
+            <tr><td><code>/autopilot:doctor</code></td><td>インストール状態を確認し、問題ごとに修正方法を示します。何も変更しません。</td></tr>
+            <tr><td><code>roll everything back</code></td><td>失われる内容を表示し、確認後に、実行専用のブランチを開始タグの時点に戻します。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>「autopilot」という語を含まない言い回し(「do it yourself」「work on your own」など)では起動しません。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">安全性</h2>
+      <ul class="checklist">
+        <li><strong>元に戻せない操作はしません。</strong> push、デプロイ、プロジェクト外での削除、購入、メッセージ送信は行いません。そうした手順は「Waiting for you」に記録されます。</li>
+        <li><strong>ロールバックとブランチ。</strong> ブランチ <code>autopilot/YYYYMMDD-HHMM</code> を作成し、追跡中のファイルの未コミットの変更をそこにコミットして、開始時点にタグを付けます。あなたのブランチには手を触れません。各ステップは、autopilot が変更したファイルだけを対象とした独立したローカルコミットです。</li>
+        <li><strong>分離(オプトイン)。</strong> <code>isolation=worktree</code> を指定すると専用の git worktree で作業するため、その間もあなたはコーディングを続けられます。</li>
+        <li><strong>上限。</strong> 5 時間上限が 70% に達していると開始せず、週間上限を使う前には確認します。</li>
+        <li><strong>空回り防止。</strong> 進捗のない停止試行が 3 回続くと停止します。また、その範囲で製品が完成したときも自分で停止します。記録された厳格レビューが些細な指摘しか見つけなかった場合です。</li>
+        <li><strong>誠実さのルール。</strong> テストやゲートを弱めること、検証なしでチェックを付けること、進捗の水増しは明確に禁止されています。</li>
+      </ul>
+      <h3>編集する設定</h3>
+      <p><code>~/.claude/settings.json</code>(ステータスライン)と、プロジェクトの <code>.claude/settings.local.json</code>(Stop hook のブロック上限)です。プロジェクトで共有される <code>.claude/settings.json</code> は編集しません。<code>remove autopilot completely</code> で元に戻せます。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">制限事項</h2>
+      <ul class="checklist">
+        <li>起動はスキルの説明をもとに Claude が判断します。信頼性は非常に高いものの、それは指示であって鍵ではありません。</li>
+        <li>ブロック上限の設定は新しいセッションからしか適用されないため、最初の実行は約 8 ラウンドで止まることがあります。<code>claude --continue</code> と入力すれば続行します。</li>
+        <li>上限の割合はステータスラインまたはパネル経由で届くため、しきい値の判定が 1 ステップ遅れることがあります。</li>
+        <li>プロジェクトフォルダーごとに、同時に動かせる autopilot は 1 つだけです。</li>
+        <li>これまでの評価は初期的な兆候にすぎません。アーキテクチャ優先の課題 1 件で、プラグインありが 0.80、なしが 0.20(各構成 n=1)でした。ベンチマークではありません。</li>
+      </ul>
+      <p>アドオン: <a href="panel.html">Autopilot Panel</a> と <a href="remote.html">Autopilot Remote</a>。ソースと完全な README: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="プラグイン">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">パネル</a></li>
+        <li><a href="remote.html">スマホアプリ</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">リプレイデモ</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code 向け Vobank プラグイン(MIT ライセンス)。Anthropic とは無関係の独立したプロジェクトです。</p>
+    <p>このサイトには、Cookie、トラッカー、アナリティクス、外部フォント、外部スクリプトはありません。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">ソースコードとリリースは GitHub で公開しています: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

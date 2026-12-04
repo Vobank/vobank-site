@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>claude-arms · Vobank</title>
+<meta name="description" content="Zrzuty ekranu, mysz i klawiatura dla Claude w Windows, w jednorazowym pulpicie Windows Sandbox. Zweryfikowane na żywo w Windows Sandbox.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/arms.html">
+<link rel="alternate" hreflang="ru" href="../ru/arms.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/arms.html">
+<link rel="alternate" hreflang="es" href="../es/arms.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/arms.html">
+<link rel="alternate" hreflang="de" href="../de/arms.html">
+<link rel="alternate" hreflang="fr" href="../fr/arms.html">
+<link rel="alternate" hreflang="ja" href="../ja/arms.html">
+<link rel="alternate" hreflang="ko" href="../ko/arms.html">
+<link rel="alternate" hreflang="tr" href="../tr/arms.html">
+<link rel="alternate" hreflang="pl" href="../pl/arms.html">
+<link rel="alternate" hreflang="uk" href="../uk/arms.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Kopiuj" data-copied="Skopiowano">
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Menu główne">
+      <a href="index.html#products">Wtyczki</a>
+      <a href="index.html#safety">Bezpieczeństwo</a>
+      <a href="index.html#how">Jak działa autopilot</a>
+      <a href="replay.html">Demo nagrania</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Język:</span>
+      <a href="../en/arms.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/arms.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/arms.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/arms.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/arms.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/arms.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/arms.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/arms.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/arms.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/arms.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/arms.html" hreflang="pl" lang="pl" aria-current="true">PL</a>
+      <a href="../uk/arms.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Wszystkie języki</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Wygląd" data-label-auto="Kolorowy" data-label-classic="Klasyczny" data-label-light="Biały" data-label-dark="Czarny">Wygląd</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ścieżka nawigacji"><a href="index.html">Strona główna</a> / claude-arms</nav>
+      <h1 id="page-title">claude-arms</h1>
+      <p class="lead">Ręce i oczy dla Claude Code w Windows: zrzuty ekranu, mysz, klawiatura i sterowanie oknami dla Claude, w jednorazowym pulpicie Windows, dzięki czemu nadal używasz własnej myszy i klawiatury.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">Windows</li>
+        <li class="tag">Python 3.9+, biblioteka standardowa</li>
+        <li class="tag">zweryfikowane w Windows Sandbox</li>
+      </ul>
+      <p class="note"><strong>Zweryfikowane na żywo.</strong> Przebieg na żywo w Windows Sandbox (Windows 11 24H2, listopad 2026) przez serwer MCP, tak jak steruje nim Claude Code - start, zrzuty ekranu, klawisze, pisanie, elementy interfejsu i kliknięcia po identyfikatorze, stop i natychmiastowy ponowny start - wykrył i pozwolił naprawić dwa błędy, które ujawniają się tylko w sandboksie. Tryb hosta sprawdzono na prawdziwym komputerze.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Szybki start</h2>
+      <ol class="checklist">
+        <li>Zainstaluj wtyczkę:
+          <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install arms@vobank</code></pre></div>
+          albo z jej własnego marketplace: <code>/plugin marketplace add Vobank/claude-arms</code>, a potem <code>/plugin install arms@vobank-arms</code>.
+        </li>
+        <li>Jednorazowo włącz Windows Sandbox: w PowerShell jako Administrator uruchom
+          <div class="codeblock"><pre><code>Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All</code></pre></div>
+          a następnie uruchom komputer ponownie.
+        </li>
+        <li>Poproś Claude: „open Notepad in the sandbox and type hello”. Uruchomi świat (30–90 s) i będzie w nim pracować, a Ty zachowasz własną mysz i klawiaturę.</li>
+      </ol>
+      <p><strong>Wymaga</strong> Windows 10/11 Pro, Enterprise lub Education (dla Windows Sandbox) oraz włączonej wirtualizacji procesora. W Windows Home użyj maszyny wirtualnej. Python 3.9+ z python.org (nie ten ze Sklepu Microsoft).</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">Po co równoległy świat</h2>
+      <p>Większość narzędzi do sterowania pulpitem steruje Twoim prawdziwym pulpitem: gdy model klika, nie możesz dotknąć myszy, a błędne kliknięcie trafia w Twoje prawdziwe pliki i konta. claude-arms kieruje działania do Windows Sandbox (świeżego pulpitu, który po zamknięciu jest wyrzucany) albo do maszyny wirtualnej. Ty dalej pracujesz; Claude używa własnego ekranu.</p>
+      <p>Narzędzia obejmują <code>screenshot</code>, <code>click</code>, <code>type_text</code>, <code>press_keys</code>, <code>list_windows</code>, <code>list_elements</code> i <code>click_element</code> (Windows UI Automation zamiast zgadywania po pikselach) oraz <code>world_start</code> / <code>world_stop</code>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Bezpieczeństwo</h2>
+      <ul class="checklist">
+        <li><strong>Domyślnie równoległy świat.</strong> Twój prawdziwy pulpit wymaga ustawionych przez Ciebie przed startem serwera <code>ARMS_ALLOW_HOST=1</code> i <code>ARMS_TARGET=host</code> oraz kliknięcia prawdziwą myszą Allow w oknie zgody. Model nie może się na niego przełączyć.</li>
+        <li><strong>Zabezpieczenie awaryjne.</strong> Mysz w dowolnym narożniku ekranu albo <code>ctrl+alt+f12</code> zatrzymuje sterowanie hostem.</li>
+        <li><strong>Powłoki hosta są poza zasięgiem.</strong> Wpisywanie z klawiatury i kliknięcia w powłoki poleceń, terminale i launchery na prawdziwym pulpicie są odrzucane; klawisze zasilania i wpisywane polecenia wyłączenia również.</li>
+        <li><strong>Ustępowanie człowiekowi.</strong> Twoje własne działanie odrzuca następną akcję na hoście i zatrzymuje trwającą.</li>
+        <li><strong>Dziennik audytu</strong> każdej akcji; na hoście wpisywany tekst jest zapisywany tylko jako długość i odcisk z kluczem.</li>
+      </ul>
+      <p class="note note-warn"><strong>Model zagrożeń w skrócie.</strong> Zabezpieczenia hosta chronią przed przypadkowymi szkodami i oczywistymi pomyłkami modelu, a nie przed zdeterminowanym przeciwnikiem. Dla niezaufanych zadań lub treści użyj równoległego świata: to prawdziwa granica izolacji. Niektórych działań zabezpieczenia nie widzą, na przykład przycisku ponownego uruchomienia samej aplikacji.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">Ograniczenia</h2>
+      <ul class="checklist">
+        <li>Tylko Windows dla hosta i sandboksa; brak backendu hosta dla macOS i Linuksa.</li>
+        <li>Windows Sandbox ma dostęp do sieci i działa w jednej instancji naraz.</li>
+        <li>Heurystyki (sekrety, aktywność człowieka) zmniejszają ryzyko, ale go nie usuwają.</li>
+      </ul>
+      <p>Kod źródłowy, konfiguracja i pełny model zagrożeń: <a href="https://github.com/Vobank/claude-arms" rel="noopener noreferrer">github.com/Vobank/claude-arms</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Wtyczki">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Aplikacja na telefon</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Demo nagrania</a></li>
+      </ul>
+    </nav>
+    <p>Wtyczki Vobank do Claude Code, licencja MIT. Niezależny projekt, niepowiązany z Anthropic.</p>
+    <p>Ta strona nie używa cookies, trackerów, analityki, zewnętrznych czcionek ani skryptów.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Kod źródłowy i wydania na GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

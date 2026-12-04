@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot Panel · Vobank</title>
+<meta name="description" content="Panel na żywo obok czatu z krokiem autopilota, gotowością, paskami limitów, przyciskami progów i przyciskiem Stop. Bez połączeń sieciowych.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/panel.html">
+<link rel="alternate" hreflang="ru" href="../ru/panel.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/panel.html">
+<link rel="alternate" hreflang="es" href="../es/panel.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/panel.html">
+<link rel="alternate" hreflang="de" href="../de/panel.html">
+<link rel="alternate" hreflang="fr" href="../fr/panel.html">
+<link rel="alternate" hreflang="ja" href="../ja/panel.html">
+<link rel="alternate" hreflang="ko" href="../ko/panel.html">
+<link rel="alternate" hreflang="tr" href="../tr/panel.html">
+<link rel="alternate" hreflang="pl" href="../pl/panel.html">
+<link rel="alternate" hreflang="uk" href="../uk/panel.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Kopiuj" data-copied="Skopiowano">
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Menu główne">
+      <a href="index.html#products">Wtyczki</a>
+      <a href="index.html#safety">Bezpieczeństwo</a>
+      <a href="index.html#how">Jak działa autopilot</a>
+      <a href="replay.html">Demo nagrania</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Język:</span>
+      <a href="../en/panel.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/panel.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/panel.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/panel.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/panel.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/panel.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/panel.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/panel.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/panel.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/panel.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/panel.html" hreflang="pl" lang="pl" aria-current="true">PL</a>
+      <a href="../uk/panel.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Wszystkie języki</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Wygląd" data-label-auto="Kolorowy" data-label-classic="Klasyczny" data-label-light="Biały" data-label-dark="Czarny">Wygląd</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ścieżka nawigacji"><a href="index.html">Strona główna</a> / Autopilot Panel</nav>
+      <h1 id="page-title">Autopilot Panel</h1>
+      <p class="lead">Panel na żywo dla autopilota, rysowany przez Claude Code obok czatu: w terminalu, w aplikacji desktopowej, w VS Code i w aplikacji mobilnej Claude (przez Remote Control).</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">opcjonalny dodatek</li>
+        <li class="tag">bez połączeń sieciowych</li>
+        <li class="tag">Claude Code 2.1.330+</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Instalacja</h2>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot-panel@vobank</code></pre></div>
+      <p>Działa razem z wtyczką <code>autopilot</code> lub z samodzielną instalacją autopilota. Panel otwiera się sam, gdy sesja startuje w projekcie z włączonym autopilotem; otworzysz go w dowolnej chwili poleceniem <code>/autopilot-panel</code>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="shows-title">
+    <div class="wrap">
+      <h2 id="shows-title">Co pokazuje</h2>
+      <ul class="checklist">
+        <li>Czy autopilot jest włączony w tym projekcie, która sesja jest właścicielem przebiegu i ile czasu zostało do terminu.</li>
+        <li>Cel, nad czym przebieg pracuje teraz, ostatni zakończony krok i gotowość, odczytane z <code>.claude/autopilot/log.md</code>.</li>
+        <li>Limity subskrypcji, 5-godzinny i tygodniowy, jako paski, z progiem, przy którym autopilot się zatrzyma, i czasem do resetu.</li>
+        <li>Przyciski do zmiany progów (<code>five_hour_limit</code>, <code>weekly_limit</code>, <code>idle_limit</code>), zapisywane bezpośrednio w <code>~/.claude/autopilot.conf</code>; komentarze i pozostałe wiersze są zachowywane.</li>
+        <li>Przycisk <strong>Zatrzymaj autopilota</strong>, tylko w sesji, która jest właścicielem przebiegu. Przy następnym zatrzymaniu przebieg kończy bieżący krok, robi commit i podsumowuje. Nic nie jest przerywane w połowie edycji.</li>
+        <li>Powiadomienie, gdy przebieg zatrzymuje się sam albo dodaje pozycję w „Waiting for you”.</li>
+      </ul>
+      <p>Etykiety podążają za <code>lang=</code> w <code>autopilot.conf</code>: dwanaście języków, w pozostałych przypadkach angielski.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Czego dotyka</h2>
+      <p>Nie wykonuje połączeń sieciowych. Zapisuje tylko: <code>autopilot.conf</code> (przyciski progów), <code>.claude/autopilot/stop</code> (przycisk Stop) i <code>~/.claude/autopilot-usage</code> (dane o limitach).</p>
+      <p>Kod źródłowy: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a> (folder <code>panel/</code>). Zobacz też <a href="autopilot.html">Autopilot</a> i <a href="remote.html">aplikację na telefon</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Wtyczki">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Aplikacja na telefon</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Demo nagrania</a></li>
+      </ul>
+    </nav>
+    <p>Wtyczki Vobank do Claude Code, licencja MIT. Niezależny projekt, niepowiązany z Anthropic.</p>
+    <p>Ta strona nie używa cookies, trackerów, analityki, zewnętrznych czcionek ani skryptów.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Kod źródłowy i wydania na GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

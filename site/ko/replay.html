@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>비행 기록 장치 리플레이 데모 · Vobank</title>
+<meta name="description" content="계획 중인 autopilot 실행 리플레이를 합성 샘플로 보여 줍니다.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/replay.html">
+<link rel="alternate" hreflang="ru" href="../ru/replay.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/replay.html">
+<link rel="alternate" hreflang="es" href="../es/replay.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/replay.html">
+<link rel="alternate" hreflang="de" href="../de/replay.html">
+<link rel="alternate" hreflang="fr" href="../fr/replay.html">
+<link rel="alternate" hreflang="ja" href="../ja/replay.html">
+<link rel="alternate" hreflang="ko" href="../ko/replay.html">
+<link rel="alternate" hreflang="tr" href="../tr/replay.html">
+<link rel="alternate" hreflang="pl" href="../pl/replay.html">
+<link rel="alternate" hreflang="uk" href="../uk/replay.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/replay.js" defer></script>
+</head>
+<body data-copy="복사" data-copied="복사됨">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="index.html#products">플러그인</a>
+      <a href="index.html#safety">안전</a>
+      <a href="index.html#how">autopilot의 작동 방식</a>
+      <a href="replay.html" aria-current="page">리플레이 데모</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">언어:</span>
+      <a href="../en/replay.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/replay.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/replay.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/replay.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/replay.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/replay.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/replay.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/replay.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/replay.html" hreflang="ko" lang="ko" aria-current="true">한국어</a>
+      <a href="../tr/replay.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/replay.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/replay.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">모든 언어</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="화면 스타일" data-label-auto="컬러" data-label-classic="클래식" data-label-light="화이트" data-label-dark="블랙">화면 스타일</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="탐색 경로"><a href="index.html">홈</a> / 리플레이 데모</nav>
+      <h1 id="page-title">비행 기록 장치 리플레이(계획 중)</h1>
+      <p class="lead">구상은 autopilot 실행을 단계, 게이트, 커밋, 리뷰 지적, 폰에서 보낸 지시, 한도와 함께 단계별로 다시 재생하는 것입니다. 비행 기록 장치는 아직 만들어지지 않았습니다. 이 페이지는 리플레이가 어떤 모습일 수 있는지 보여 줍니다.</p>
+      <div class="sample-banner" role="note">
+        <p><strong>샘플 실행.</strong> 아래의 모든 내용은 이 데모를 위해 직접 작성한 합성 데이터입니다. 실제 프로젝트, 실행, 사람, 컴퓨터가 아니며 숫자도 설명을 위해 지어낸 것입니다.</p>
+        <p id="replay-notice"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="player-title">
+    <div class="wrap">
+      <h2 id="player-title">샘플: <span id="replay-goal">작은 명령줄 메모 앱</span></h2>
+      <div id="replay" data-src="../assets/replay/sample-run.json" data-play="재생" data-pause="일시 정지">
+        <noscript><p class="note">리플레이 플레이어에는 JavaScript가 필요합니다. 원본 샘플은 여기 있습니다: <a href="../assets/replay/sample-run.json">sample-run.json</a>.</p></noscript>
+        <p id="replay-error" class="note note-warn" hidden>샘플을 불러오지 못했습니다. 사이트를 파일로 열지 말고 로컬 웹 서버를 통해 여세요(README 참고: <code>python -m http.server</code>). 원본 샘플: <a href="../assets/replay/sample-run.json">sample-run.json</a>.</p>
+        <div id="replay-controls" hidden>
+          <div class="replay-controls" role="group" aria-label="리플레이 컨트롤">
+            <button type="button" id="replay-play" aria-pressed="false">재생</button>
+            <button type="button" id="replay-prev">이전 단계</button>
+            <button type="button" id="replay-next">다음 단계</button>
+            <button type="button" id="replay-reset">처음으로</button>
+            <label for="replay-speed">속도</label>
+            <select id="replay-speed">
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+          <label for="replay-scrub" class="visually-hidden">실행 내 위치</label>
+          <input type="range" id="replay-scrub" class="replay-scrub" min="0" max="0" step="1" value="0">
+          <div class="replay">
+            <div class="replay-panel">
+              <h3>이 단계의 상태</h3>
+              <p>단계: <strong id="replay-phase"></strong> · 시작 후 경과 시간 <strong id="replay-clock"></strong></p>
+              <div class="meter">
+                <div class="meter-label"><span>Bar 대비 진행률</span><span id="replay-ready-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill" id="replay-ready-fill"></div></div>
+              </div>
+              <div class="meter">
+                <div class="meter-label"><span>5시간 한도 사용량(autopilot은 70%에서 멈춤)</span><span id="replay-limit-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill limit" id="replay-limit-fill"></div></div>
+              </div>
+              <p class="visually-hidden" id="replay-live" aria-live="polite"></p>
+            </div>
+            <div class="replay-panel">
+              <h3>기록된 이벤트</h3>
+              <ol class="replay-log" id="replay-log" tabindex="0" aria-label="이 단계까지 기록된 이벤트"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">실제 리플레이를 공개하기 전에</h2>
+      <p>실제 실행 로그에는 경로, 사용자 이름, 컴퓨터 이름, 경우에 따라 이메일이나 토큰이 들어 있습니다. 그런 정보는 이 사이트에 올리지 않습니다. 모든 리플레이와 로그는 먼저 마스킹 도구를 거치고, 소유자가 차이점을 검토합니다:</p>
+      <div class="codeblock"><pre><code>python tools/redact.py run.json --preview
+python tools/redact.py run.json -o site/assets/replay/run.json</code></pre></div>
+      <p>이 도구는 절대 경로, 사용자 이름, 이메일, 토큰과 키, IP 주소, 세션 ID를 <code>&lt;path&gt;</code>, <code>&lt;user&gt;</code> 같은 자리표시자로 바꿉니다. 안전망일 뿐 보장은 아니며, 마지막에는 사람이 결과를 읽습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="플러그인">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">패널</a></li>
+        <li><a href="remote.html">폰 앱</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">리플레이 데모</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code용 Vobank 플러그인, MIT 라이선스. Anthropic과 무관한 독립 프로젝트입니다.</p>
+    <p>이 사이트에는 쿠키, 트래커, 분석 도구, 외부 글꼴, 외부 스크립트가 없습니다.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">소스 코드와 릴리스는 GitHub에서 확인하세요: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

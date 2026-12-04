@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Demo odtwarzania nagrania przebiegu · Vobank</title>
+<meta name="description" content="Planowane odtwarzanie przebiegu autopilota, pokazane na syntetycznym przykładzie.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/replay.html">
+<link rel="alternate" hreflang="ru" href="../ru/replay.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/replay.html">
+<link rel="alternate" hreflang="es" href="../es/replay.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/replay.html">
+<link rel="alternate" hreflang="de" href="../de/replay.html">
+<link rel="alternate" hreflang="fr" href="../fr/replay.html">
+<link rel="alternate" hreflang="ja" href="../ja/replay.html">
+<link rel="alternate" hreflang="ko" href="../ko/replay.html">
+<link rel="alternate" hreflang="tr" href="../tr/replay.html">
+<link rel="alternate" hreflang="pl" href="../pl/replay.html">
+<link rel="alternate" hreflang="uk" href="../uk/replay.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/replay.js" defer></script>
+</head>
+<body data-copy="Kopiuj" data-copied="Skopiowano">
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Menu główne">
+      <a href="index.html#products">Wtyczki</a>
+      <a href="index.html#safety">Bezpieczeństwo</a>
+      <a href="index.html#how">Jak działa autopilot</a>
+      <a href="replay.html" aria-current="page">Demo nagrania</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Język:</span>
+      <a href="../en/replay.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/replay.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/replay.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/replay.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/replay.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/replay.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/replay.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/replay.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/replay.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/replay.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/replay.html" hreflang="pl" lang="pl" aria-current="true">PL</a>
+      <a href="../uk/replay.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Wszystkie języki</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Wygląd" data-label-auto="Kolorowy" data-label-classic="Klasyczny" data-label-light="Biały" data-label-dark="Czarny">Wygląd</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ścieżka nawigacji"><a href="index.html">Strona główna</a> / Demo nagrania</nav>
+      <h1 id="page-title">Odtwarzanie nagrania przebiegu (w planach)</h1>
+      <p class="lead">Pomysł: odtwarzać przebieg autopilota krok po kroku, z jego fazami, gates, commitami, ustaleniami przeglądu, poleceniami z telefonu i limitami. Rejestratora przebiegu jeszcze nie ma. Ta strona pokazuje, jak mogłoby wyglądać takie odtwarzanie.</p>
+      <div class="sample-banner" role="note">
+        <p><strong>Przykładowy przebieg.</strong> Wszystko poniżej to syntetyczne dane napisane ręcznie na potrzeby tego dema. To nie jest prawdziwy projekt, przebieg, osoba ani komputer, a liczby w nim są zmyślone dla ilustracji.</p>
+        <p id="replay-notice"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="player-title">
+    <div class="wrap">
+      <h2 id="player-title">Przykład: <span id="replay-goal">mała konsolowa aplikacja do notatek</span></h2>
+      <div id="replay" data-src="../assets/replay/sample-run.json" data-play="Odtwórz" data-pause="Pauza">
+        <noscript><p class="note">Odtwarzacz wymaga JavaScriptu. Surowy przykład jest tutaj: <a href="../assets/replay/sample-run.json">sample-run.json</a>.</p></noscript>
+        <p id="replay-error" class="note note-warn" hidden>Nie udało się wczytać przykładu. Otwórz stronę przez lokalny serwer WWW (zobacz README: <code>python -m http.server</code>), a nie jako plik. Surowy przykład: <a href="../assets/replay/sample-run.json">sample-run.json</a>.</p>
+        <div id="replay-controls" hidden>
+          <div class="replay-controls" role="group" aria-label="Sterowanie odtwarzaniem">
+            <button type="button" id="replay-play" aria-pressed="false">Odtwórz</button>
+            <button type="button" id="replay-prev">Poprzedni krok</button>
+            <button type="button" id="replay-next">Następny krok</button>
+            <button type="button" id="replay-reset">Od początku</button>
+            <label for="replay-speed">Prędkość</label>
+            <select id="replay-speed">
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+          <label for="replay-scrub" class="visually-hidden">Pozycja w przebiegu</label>
+          <input type="range" id="replay-scrub" class="replay-scrub" min="0" max="0" step="1" value="0">
+          <div class="replay">
+            <div class="replay-panel">
+              <h3>Stan w tym kroku</h3>
+              <p>Krok: <strong id="replay-phase"></strong> · czas od startu <strong id="replay-clock"></strong></p>
+              <div class="meter">
+                <div class="meter-label"><span>Gotowość względem baru</span><span id="replay-ready-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill" id="replay-ready-fill"></div></div>
+              </div>
+              <div class="meter">
+                <div class="meter-label"><span>Zużycie limitu 5-godzinnego (autopilot zatrzymuje się przy 70%)</span><span id="replay-limit-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill limit" id="replay-limit-fill"></div></div>
+              </div>
+              <p class="visually-hidden" id="replay-live" aria-live="polite"></p>
+            </div>
+            <div class="replay-panel">
+              <h3>Zapisane zdarzenia</h3>
+              <ol class="replay-log" id="replay-log" tabindex="0" aria-label="Zapisane zdarzenia do tego kroku"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Zanim pokażemy prawdziwe nagranie</h2>
+      <p>Prawdziwy log przebiegu zawiera ścieżki, nazwy użytkowników i komputerów, może adresy e-mail lub tokeny. Nic takiego nie trafia na tę stronę. Każde nagranie lub log przechodzi najpierw przez narzędzie do anonimizacji, a właściciel sprawdza różnice:</p>
+      <div class="codeblock"><pre><code>python tools/redact.py run.json --preview
+python tools/redact.py run.json -o site/assets/replay/run.json</code></pre></div>
+      <p>Narzędzie zastępuje bezwzględne ścieżki, nazwy użytkowników, adresy e-mail, tokeny i klucze, adresy IP oraz identyfikatory sesji symbolami zastępczymi, takimi jak <code>&lt;path&gt;</code> i <code>&lt;user&gt;</code>. To siatka bezpieczeństwa, a nie gwarancja: człowiek nadal czyta wynik.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Wtyczki">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Aplikacja na telefon</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Demo nagrania</a></li>
+      </ul>
+    </nav>
+    <p>Wtyczki Vobank do Claude Code, licencja MIT. Niezależny projekt, niepowiązany z Anthropic.</p>
+    <p>Ta strona nie używa cookies, trackerów, analityki, zewnętrznych czcionek ani skryptów.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Kod źródłowy i wydania na GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

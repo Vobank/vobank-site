@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Claude Code 的 Autopilot · Vobank</title>
+<meta name="description" content="Autopilot 把 Claude Code 变成一个先设计、再构建经过验证的切片、接受独立评审,并一直工作到你关掉为止的工程循环。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/autopilot.html">
+<link rel="alternate" hreflang="ru" href="../ru/autopilot.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/autopilot.html">
+<link rel="alternate" hreflang="es" href="../es/autopilot.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/autopilot.html">
+<link rel="alternate" hreflang="de" href="../de/autopilot.html">
+<link rel="alternate" hreflang="fr" href="../fr/autopilot.html">
+<link rel="alternate" hreflang="ja" href="../ja/autopilot.html">
+<link rel="alternate" hreflang="ko" href="../ko/autopilot.html">
+<link rel="alternate" hreflang="tr" href="../tr/autopilot.html">
+<link rel="alternate" hreflang="pl" href="../pl/autopilot.html">
+<link rel="alternate" hreflang="uk" href="../uk/autopilot.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="复制" data-copied="已复制">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="主菜单">
+      <a href="index.html#products">产品</a>
+      <a href="index.html#safety">安全</a>
+      <a href="index.html#how">Autopilot 如何工作</a>
+      <a href="replay.html">回放演示</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">语言：</span>
+      <a href="../en/autopilot.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/autopilot.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/autopilot.html" hreflang="zh-CN" lang="zh-CN" aria-current="true">中文</a>
+      <a href="../es/autopilot.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/autopilot.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/autopilot.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/autopilot.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/autopilot.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/autopilot.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/autopilot.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/autopilot.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/autopilot.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">全部语言</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外观" data-label-auto="彩色" data-label-classic="经典" data-label-light="白色" data-label-dark="黑色">外观</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="index.html">首页</a> / Autopilot</nav>
+      <h1 id="page-title">Claude Code 的 Autopilot</h1>
+      <p class="lead">让 Claude Code 变成一支资深工程团队,一直工作到你把它关掉。Autopilot 在写代码之前先规划架构,以经过验证的垂直切片逐步构建,在每次改动时运行你的质量门禁,请独立的评审者对成果挑刺,并持续工作数小时。</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">skill + Stop hook + 状态栏</li>
+        <li class="tag">需要 bash</li>
+        <li class="tag">git 可选(回滚点)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">安装</h2>
+      <p>在 Claude Code 中:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot@vobank</code></pre></div>
+      <p>在 shell 中:</p>
+      <div class="codeblock"><pre><code>claude plugin marketplace add Vobank/claude-code-autopilot &amp;&amp; claude plugin install autopilot@vobank</code></pre></div>
+      <p>然后打开任意项目,输入 <code>enable autopilot for 1 hour</code>。你会看到“Autopilot is on”,接着是运行的各个步骤,以及类似 <code>5h: 23% · week: 41% · ▶ autopilot</code> 的状态栏。一小时后它会自行停止;如需提前关闭,请把 <code>turn off autopilot</code> 作为单独一条消息发送(单独的 <code>stop</code> 只是暂停;你的下一条消息会让它继续)。</p>
+      <p><strong>要求:</strong>支持插件的 Claude Code;bash(macOS 和 Linux 内置;Windows 上需要 Git for Windows);git 可选。限额规则需要 claude.ai Pro 或 Max 登录。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="run-title">
+    <div class="wrap">
+      <h2 id="run-title">一次运行是什么样子</h2>
+      <ol class="checklist">
+        <li><strong>调研。</strong>阅读代码,运行构建和测试,对比 2–3 个类似项目,并为你的技术栈检测质量门禁。</li>
+        <li><strong>Bar。</strong>写出 10–30 条可验证的“完成品”标准:是“每个表单在输入无效时都显示清晰的错误”,而不是“界面好用”。</li>
+        <li><strong>架构</strong>,规模与项目相称:按优先级排序的质量属性、组件、风险,以及每个难以回退的决策至少两个真实备选方案。</li>
+        <li><strong>Pre-mortem。</strong>“三个月后资深工程师正在对它挑刺:他们会说什么?”每个回答都变成计划中的一项。</li>
+        <li><strong>Walking skeleton,然后是垂直切片。</strong>每个切片都有微设计,并且在提交前必须满足 Definition of Done。</li>
+        <li><strong>严格评审</strong>在计划清空时进行,此外每隔几小时进行一次。当连续两次严格评审只发现细枝末节(nit)时,产品就其范围而言已完成,autopilot 会自行关闭。</li>
+      </ol>
+      <p>一切都记录在 <code>.claude/autopilot/log.md</code> 中:目标、bar、门禁、计划、估算、待评审的决策、等你处理的事项。日志能在上下文压缩后保留。<a href="index.html#how">查看示意图</a>或<a href="replay.html">一次合成的示例运行</a>。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="use-title">
+    <div class="wrap">
+      <h2 id="use-title">你该怎么说</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">你说</th><th scope="col">会发生什么</th></tr></thead>
+          <tbody>
+            <tr><td><code>enable autopilot</code></td><td>启动。如果已有日志,就从上次停下的地方继续。</td></tr>
+            <tr><td><code>autopilot for 3 hours</code></td><td>带截止时间启动;hook 会按时将其关闭。</td></tr>
+            <tr><td>Esc → <code>how much is left?</code></td><td>就绪度百分比、剩余小时数(给出范围)、等你处理的事项、限额。工作继续。</td></tr>
+            <tr><td>Esc → <code>stop</code></td><td>只暂停当前回答:autopilot 仍保持开启,你的下一条消息会让它继续。</td></tr>
+            <tr><td><code>turn off autopilot</code>(整条消息)或 <code>/autopilot:stop</code></td><td>保存、提交并总结;写出一份评审包,其中附有可直接粘贴的 PR 描述。</td></tr>
+            <tr><td><code>/autopilot:doctor</code></td><td>检查安装情况,并为每个问题给出修复办法。不做任何改动。</td></tr>
+            <tr><td><code>roll everything back</code></td><td>先显示会丢失什么,在你确认之后,把该次运行自己的分支重置到起始标签。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>不含“autopilot”一词的说法(“do it yourself”“work on your own”)不会启动它。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">安全</h2>
+      <ul class="checklist">
+        <li><strong>不做任何不可逆的事。</strong>不 push、不部署、不删除项目之外的内容、不购买、不发消息。这类步骤会记入“Waiting for you”。</li>
+        <li><strong>回滚与分支。</strong>创建分支 <code>autopilot/YYYYMMDD-HHMM</code>,把你对已跟踪文件的未提交改动提交到该分支,并给起点打标签。你的分支不受影响。每一步都是一个独立的本地提交,只包含 autopilot 改动的文件。</li>
+        <li><strong>隔离(需主动启用)。</strong>使用 <code>isolation=worktree</code> 时,它在自己的 git worktree 中工作,因此你可以同时继续写代码。</li>
+        <li><strong>限额。</strong>5 小时限额已用到 70% 时不会启动;使用每周限额之前会先询问。</li>
+        <li><strong>防空转。</strong>连续三次尝试停止而没有进展,就会将其关闭。当产品就其范围而言已完成时,即在一次已记录、且只发现细枝末节的严格评审之后,它也会自行关闭。</li>
+        <li><strong>诚信规则。</strong>明确禁止削弱测试或门禁、未经验证就打勾,以及夸大就绪度。</li>
+      </ul>
+      <h3>它会编辑的设置</h3>
+      <p><code>~/.claude/settings.json</code>(状态栏)和项目的 <code>.claude/settings.local.json</code>(Stop hook 的阻止次数上限)。项目共享的 <code>.claude/settings.json</code> 绝不会被编辑。<code>remove autopilot completely</code> 可撤销这些改动。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">局限</h2>
+      <ul class="checklist">
+        <li>是否激活由 Claude 根据 skill 描述判断:非常可靠,但它是一条指令,不是一把锁。</li>
+        <li>第一次运行可能在大约 8 轮后停下,因为阻止次数上限的设置只对新会话生效:<code>claude --continue</code> 可继续。</li>
+        <li>限额百分比经由状态栏或面板传来,因此阈值可能晚一步才触发。</li>
+        <li>每个项目文件夹同一时间只能运行一个 autopilot。</li>
+        <li>目前的评估只是早期信号:在一项架构优先的任务上,使用插件得分 0.80,不用则为 0.20,每种配置 n=1。这不是基准测试。</li>
+      </ul>
+      <p>附加组件:<a href="panel.html">Autopilot Panel</a> 和 <a href="remote.html">Autopilot Remote</a>。源代码与完整 README:<a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="产品">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">面板</a></li>
+        <li><a href="remote.html">手机应用</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">回放演示</a></li>
+      </ul>
+    </nav>
+    <p>面向 Claude Code 的 Vobank 插件,MIT 许可。独立项目,与 Anthropic 无关联。</p>
+    <p>本站没有 cookie、跟踪器、分析工具、外部字体或脚本。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">源代码与发布版本见 GitHub:github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

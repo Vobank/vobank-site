@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Replay-Demo des Flugschreibers · Vobank</title>
+<meta name="description" content="Ein geplantes Replay eines Autopilot-Laufs, gezeigt an einem synthetischen Beispiel.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/replay.html">
+<link rel="alternate" hreflang="ru" href="../ru/replay.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/replay.html">
+<link rel="alternate" hreflang="es" href="../es/replay.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/replay.html">
+<link rel="alternate" hreflang="de" href="../de/replay.html">
+<link rel="alternate" hreflang="fr" href="../fr/replay.html">
+<link rel="alternate" hreflang="ja" href="../ja/replay.html">
+<link rel="alternate" hreflang="ko" href="../ko/replay.html">
+<link rel="alternate" hreflang="tr" href="../tr/replay.html">
+<link rel="alternate" hreflang="pl" href="../pl/replay.html">
+<link rel="alternate" hreflang="uk" href="../uk/replay.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/replay.js" defer></script>
+</head>
+<body data-copy="Kopieren" data-copied="Kopiert">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Hauptmenü">
+      <a href="index.html#products">Produkte</a>
+      <a href="index.html#safety">Sicherheit</a>
+      <a href="index.html#how">So arbeitet Autopilot</a>
+      <a href="replay.html" aria-current="page">Replay-Demo</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Sprache:</span>
+      <a href="../en/replay.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/replay.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/replay.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/replay.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/replay.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/replay.html" hreflang="de" lang="de" aria-current="true">DE</a>
+      <a href="../fr/replay.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/replay.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/replay.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/replay.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/replay.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/replay.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Alle Sprachen</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Darstellung" data-label-auto="Farbig" data-label-classic="Klassisch" data-label-light="Weiß" data-label-dark="Schwarz">Darstellung</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brotkrumen-Navigation"><a href="index.html">Startseite</a> / Replay-Demo</nav>
+      <h1 id="page-title">Replay des Flugschreibers (geplant)</h1>
+      <p class="lead">Die Idee: einen Autopilot-Lauf Schritt für Schritt abspielen, mit seinen Phasen, Gates, Commits, Review-Befunden, Handy-Anweisungen und Limits. Der Flugschreiber ist noch nicht gebaut. Diese Seite zeigt, wie ein Replay aussehen könnte.</p>
+      <div class="sample-banner" role="note">
+        <p><strong>Beispiellauf.</strong> Alles unten sind synthetische Daten, von Hand für diese Demo geschrieben. Es ist kein echtes Projekt, kein echter Lauf, keine echte Person und kein echter Computer, und die Zahlen sind zur Veranschaulichung erfunden.</p>
+        <p id="replay-notice"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="player-title">
+    <div class="wrap">
+      <h2 id="player-title">Beispiel: <span id="replay-goal">eine kleine Notizen-App für die Kommandozeile</span></h2>
+      <div id="replay" data-src="../assets/replay/sample-run.json" data-play="Abspielen" data-pause="Pause">
+        <noscript><p class="note">Der Replay-Player braucht JavaScript. Das Roh-Beispiel liegt hier: <a href="../assets/replay/sample-run.json">sample-run.json</a>.</p></noscript>
+        <p id="replay-error" class="note note-warn" hidden>Das Beispiel konnte nicht geladen werden. Öffne die Website über einen lokalen Webserver (siehe die README: <code>python -m http.server</code>), nicht als Datei. Das Roh-Beispiel: <a href="../assets/replay/sample-run.json">sample-run.json</a>.</p>
+        <div id="replay-controls" hidden>
+          <div class="replay-controls" role="group" aria-label="Replay-Steuerung">
+            <button type="button" id="replay-play" aria-pressed="false">Abspielen</button>
+            <button type="button" id="replay-prev">Voriger Schritt</button>
+            <button type="button" id="replay-next">Nächster Schritt</button>
+            <button type="button" id="replay-reset">Zurück zum Anfang</button>
+            <label for="replay-speed">Geschwindigkeit</label>
+            <select id="replay-speed">
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+          <label for="replay-scrub" class="visually-hidden">Position im Lauf</label>
+          <input type="range" id="replay-scrub" class="replay-scrub" min="0" max="0" step="1" value="0">
+          <div class="replay">
+            <div class="replay-panel">
+              <h3>Stand bei diesem Schritt</h3>
+              <p>Schritt: <strong id="replay-phase"></strong> · Zeit seit Start <strong id="replay-clock"></strong></p>
+              <div class="meter">
+                <div class="meter-label"><span>Reifegrad gegenüber der Bar</span><span id="replay-ready-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill" id="replay-ready-fill"></div></div>
+              </div>
+              <div class="meter">
+                <div class="meter-label"><span>5-Stunden-Limit verbraucht (Autopilot stoppt bei 70 %)</span><span id="replay-limit-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill limit" id="replay-limit-fill"></div></div>
+              </div>
+              <p class="visually-hidden" id="replay-live" aria-live="polite"></p>
+            </div>
+            <div class="replay-panel">
+              <h3>Aufgezeichnete Ereignisse</h3>
+              <ol class="replay-log" id="replay-log" tabindex="0" aria-label="Aufgezeichnete Ereignisse bis zu diesem Schritt"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Bevor ein echtes Replay gezeigt wird</h2>
+      <p>Ein echtes Lauf-Log enthält Pfade, Benutzer- und Rechnernamen, vielleicht E-Mail-Adressen oder Tokens. Nichts davon kommt auf diese Website. Jedes Replay und jedes Log durchläuft zuerst das Schwärzungswerkzeug, und der Eigentümer prüft den Diff:</p>
+      <div class="codeblock"><pre><code>python tools/redact.py run.json --preview
+python tools/redact.py run.json -o site/assets/replay/run.json</code></pre></div>
+      <p>Das Werkzeug ersetzt absolute Pfade, Benutzernamen, E-Mail-Adressen, Tokens und Schlüssel, IP-Adressen und Sitzungs-IDs durch Platzhalter wie <code>&lt;path&gt;</code> und <code>&lt;user&gt;</code>. Es ist ein Sicherheitsnetz, keine Garantie: Ein Mensch liest das Ergebnis trotzdem.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Produkte">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Handy-App</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Replay-Demo</a></li>
+      </ul>
+    </nav>
+    <p>Vobank-Plugins für Claude Code, MIT-lizenziert. Ein unabhängiges Projekt, nicht mit Anthropic verbunden.</p>
+    <p>Keine Cookies, Tracker, Analysen, externen Schriften oder Skripte auf dieser Website.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Quellcode und Releases auf GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

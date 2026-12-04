@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>claude-arms · Vobank</title>
+<meta name="description" content="Знімки екрана, миша та клавіатура для Claude у Windows, в одноразовому робочому столі Windows Sandbox. Перевірено наживо у Windows Sandbox.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/arms.html">
+<link rel="alternate" hreflang="ru" href="../ru/arms.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/arms.html">
+<link rel="alternate" hreflang="es" href="../es/arms.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/arms.html">
+<link rel="alternate" hreflang="de" href="../de/arms.html">
+<link rel="alternate" hreflang="fr" href="../fr/arms.html">
+<link rel="alternate" hreflang="ja" href="../ja/arms.html">
+<link rel="alternate" hreflang="ko" href="../ko/arms.html">
+<link rel="alternate" hreflang="tr" href="../tr/arms.html">
+<link rel="alternate" hreflang="pl" href="../pl/arms.html">
+<link rel="alternate" hreflang="uk" href="../uk/arms.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Копіювати" data-copied="Скопійовано">
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Головне меню">
+      <a href="index.html#products">Плагіни</a>
+      <a href="index.html#safety">Безпека</a>
+      <a href="index.html#how">Як працює autopilot</a>
+      <a href="replay.html">Демо запису</a>
+      <a href="index.html#faq">Запитання</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Мова:</span>
+      <a href="../en/arms.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/arms.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/arms.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/arms.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/arms.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/arms.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/arms.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/arms.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/arms.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/arms.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/arms.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/arms.html" hreflang="uk" lang="uk" aria-current="true">UK</a>
+      <a href="../index.html#choose">Усі мови</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Вигляд" data-label-auto="Кольорова" data-label-classic="Класична" data-label-light="Біла" data-label-dark="Чорна">Вигляд</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="index.html">Головна</a> / claude-arms</nav>
+      <h1 id="page-title">claude-arms</h1>
+      <p class="lead">Руки й очі для Claude Code у Windows: знімки екрана, миша, клавіатура й керування вікнами для Claude в одноразовому робочому столі Windows, тож ви й далі користуєтеся власними мишею та клавіатурою.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">Windows</li>
+        <li class="tag">Python 3.9+, стандартна бібліотека</li>
+        <li class="tag">перевірено у Windows Sandbox</li>
+      </ul>
+      <p class="note"><strong>Перевірено наживо.</strong> Запуск наживо у Windows Sandbox (Windows 11 24H2, листопад 2026) через MCP-сервер, так, як ним керує Claude Code - старт, знімки екрана, клавіші, введення тексту, елементи інтерфейсу та кліки за ідентифікатором, зупинка й негайний перезапуск - виявив і дав змогу виправити дві помилки, які проявляються лише в пісочниці. Режим хоста перевірено на справжньому ПК.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Швидкий старт</h2>
+      <ol class="checklist">
+        <li>Встановіть плагін:
+          <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install arms@vobank</code></pre></div>
+          або з його власного marketplace: <code>/plugin marketplace add Vobank/claude-arms</code>, а потім <code>/plugin install arms@vobank-arms</code>.
+        </li>
+        <li>Один раз увімкніть Windows Sandbox: у PowerShell від імені адміністратора виконайте
+          <div class="codeblock"><pre><code>Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All</code></pre></div>
+          а тоді перезавантажте комп'ютер.
+        </li>
+        <li>Попросіть Claude: «open Notepad in the sandbox and type hello». Він запустить світ (30–90 с) і працюватиме там, а ви збережете власні мишу та клавіатуру.</li>
+      </ol>
+      <p><strong>Потрібно:</strong> Windows 10/11 Pro, Enterprise або Education для Windows Sandbox і ввімкнена віртуалізація процесора. У Windows Home використовуйте віртуальну машину. Python 3.9+ з python.org (не той, що з Microsoft Store).</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">Навіщо паралельний світ</h2>
+      <p>Більшість інструментів керування робочим столом керують вашим справжнім столом: поки модель клікає, ви не можете торкатися миші, а хибний клік потрапляє на ваші справжні файли й облікові записи. claude-arms спрямовує дії до Windows Sandbox (свіжого робочого столу, який відкидається після закриття) або до віртуальної машини. Ви продовжуєте працювати; Claude користується власним екраном.</p>
+      <p>Серед інструментів: <code>screenshot</code>, <code>click</code>, <code>type_text</code>, <code>press_keys</code>, <code>list_windows</code>, <code>list_elements</code> і <code>click_element</code> (Windows UI Automation замість вгадування за пікселями), а також <code>world_start</code> / <code>world_stop</code>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Безпека</h2>
+      <ul class="checklist">
+        <li><strong>За замовчуванням паралельний світ.</strong> Ваш справжній робочий стіл потребує <code>ARMS_ALLOW_HOST=1</code> і <code>ARMS_TARGET=host</code>, які ви задаєте до старту сервера, та клацання справжньою мишею на Allow у вікні згоди. Модель не може перемкнутися на нього.</li>
+        <li><strong>Запобіжник.</strong> Миша в будь-якому куті екрана або <code>ctrl+alt+f12</code> зупиняє керування хостом.</li>
+        <li><strong>Оболонки хоста під забороною.</strong> Введення з клавіатури й кліки в командні оболонки, термінали та лончери на справжньому робочому столі відхиляються; клавіші живлення й набрані команди вимкнення також відхиляються.</li>
+        <li><strong>Поступка людині.</strong> Ваше власне введення відхиляє наступну дію на хості й зупиняє ту, що виконується.</li>
+        <li><strong>Журнал аудиту</strong> кожної дії; на хості набраний текст зберігається лише як довжина й ключований відбиток.</li>
+      </ul>
+      <p class="note note-warn"><strong>Модель загроз коротко.</strong> Захисти хоста запобігають випадковій шкоді й очевидним помилкам моделі, а не рішучому зловмиснику. Для недовірених завдань чи вмісту користуйтеся паралельним світом: це справжня межа ізоляції. Деяких дій захисти не бачать, наприклад власної кнопки перезапуску застосунку.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">Обмеження</h2>
+      <ul class="checklist">
+        <li>Лише Windows для хоста й пісочниці; бекенда хоста для macOS чи Linux немає.</li>
+        <li>Windows Sandbox має доступ до мережі й працює в одному екземплярі одночасно.</li>
+        <li>Евристики (секрети, активність людини) зменшують ризик, але не усувають його.</li>
+      </ul>
+      <p>Вихідний код, конфігурація й повна модель загроз: <a href="https://github.com/Vobank/claude-arms" rel="noopener noreferrer">github.com/Vobank/claude-arms</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Плагіни">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Панель</a></li>
+        <li><a href="remote.html">Застосунок для телефона</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Демо запису</a></li>
+      </ul>
+    </nav>
+    <p>Плагіни Vobank для Claude Code, ліцензія MIT. Незалежний проєкт, не пов'язаний з Anthropic.</p>
+    <p>На цьому сайті немає cookies, трекерів, аналітики, зовнішніх шрифтів і скриптів.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Вихідний код і випуски на GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

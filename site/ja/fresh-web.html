@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>fresh-web · Vobank</title>
+<meta name="description" content="Claude Code 向けの、引用付きで最新のウェブ検索とページ読み取り。API キー、アカウント、テレメトリは不要です。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/fresh-web.html">
+<link rel="alternate" hreflang="ru" href="../ru/fresh-web.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/fresh-web.html">
+<link rel="alternate" hreflang="es" href="../es/fresh-web.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/fresh-web.html">
+<link rel="alternate" hreflang="de" href="../de/fresh-web.html">
+<link rel="alternate" hreflang="fr" href="../fr/fresh-web.html">
+<link rel="alternate" hreflang="ja" href="../ja/fresh-web.html">
+<link rel="alternate" hreflang="ko" href="../ko/fresh-web.html">
+<link rel="alternate" hreflang="tr" href="../tr/fresh-web.html">
+<link rel="alternate" hreflang="pl" href="../pl/fresh-web.html">
+<link rel="alternate" hreflang="uk" href="../uk/fresh-web.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="コピー" data-copied="コピーしました">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html#products">プラグイン</a>
+      <a href="index.html#safety">安全性</a>
+      <a href="index.html#how">autopilot の仕組み</a>
+      <a href="replay.html">リプレイデモ</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">言語:</span>
+      <a href="../en/fresh-web.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/fresh-web.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/fresh-web.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/fresh-web.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/fresh-web.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/fresh-web.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/fresh-web.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/fresh-web.html" hreflang="ja" lang="ja" aria-current="true">日本語</a>
+      <a href="../ko/fresh-web.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/fresh-web.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/fresh-web.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/fresh-web.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">すべての言語</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外観" data-label-auto="カラー" data-label-classic="クラシック" data-label-light="ホワイト" data-label-dark="ブラック">外観</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">ホーム</a> / fresh-web</nav>
+      <h1 id="page-title">fresh-web</h1>
+      <p class="lead">Claude Code 向けの、引用付きで最新のウェブアクセスです。API キー、アカウント、テレメトリは不要で、<code>pip install</code> するものもありません。</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">stdio MCP サーバー</li>
+        <li class="tag">Python 3.9 以上、標準ライブラリのみ</li>
+        <li class="tag">他の MCP クライアントでも動作</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">インストール</h2>
+      <p>共有の Vobank カタログ経由:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install fresh-web@vobank</code></pre></div>
+      <p>または専用リポジトリから直接:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/fresh-web
+/plugin install fresh-web@vobank-web</code></pre></div>
+      <p>どちらの方法でも同じプラグインが入ります。要件: <code>PATH</code> 上に Python 3.9 以上があること。</p>
+      <p>試してみましょう。最新の情報が必要な質問をして、プラグイン名を伝えます。たとえば <em>「What changed in Python this month? Use fresh-web」</em>。Claude は <code>[1]</code> <code>[2]</code> の引用と日付付きで答えます。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="tools-title">
+    <div class="wrap">
+      <h2 id="tools-title">3 つのツール</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">ツール</th><th scope="col">機能</th></tr></thead>
+          <tbody>
+            <tr><td><code>web_search</code></td><td>最新のウェブを検索します(ウェブ、ニュース、技術。新しさは 1 日から 1 年まで指定可能)。日付が分かる場合、結果には ISO 形式の日付が付きます。</td></tr>
+            <tr><td><code>web_read</code></td><td>URL を取得し、HTML、RSS/Atom、JSON、プレーンテキスト、単純な PDF を、公開日と更新日付きの整ったマークダウンで返します。</td></tr>
+            <tr><td><code>web_research</code></td><td>検索し、上位の情報源を並行して読み、最も関連性の高い原文の一節を <code>[n]</code> の引用と日付付きで返します。AI による要約は行わず、回答は Claude が書きます。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">安全性とプライバシー</h2>
+      <ul class="checklist">
+        <li>ページや検索エンジンが制御するものはすべて信頼できないものとして扱います。<code>&lt;untrusted-web-content&gt;</code> のエンベロープで包み、不可視文字を除去し、プロンプトインジェクションに見える行には印を付けます。</li>
+        <li>プライベートネットワークのアドレスはブロックし、<code>robots.txt</code> を尊重し、すべての取得に厳格なタイムアウトを設けています。</li>
+        <li>中身が空の JavaScript アプリのシェルにすぎないページは、お使いのコンピューターにすでにある Chrome、Edge、Chromium で 1 回だけレンダリングします。新しい一時プロファイルを使い、同じアドレスチェックを行うプロキシ経由で通信します。<code>FRESH_WEB_RENDER=off</code> で無効にできます。</li>
+        <li>テレメトリもアカウントもありません。検索クエリの文字列は、使用する検索エンジン(DuckDuckGo、Bing News、Google News、Algolia 経由の Hacker News、Wikipedia)に送信されます。既定の User-Agent はこのツールを名乗ります。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">制限事項</h2>
+      <ul class="checklist">
+        <li>検索バックエンドは安定した API ではなくスクレイピングで取得しているため、動かなくなることがあります。<code>python -m fresh_web doctor</code> で、どれが応答するかを確認できます。</li>
+        <li>関連性の判定は語句ベースです。<code>web_research</code> は内容の理解ではなく、語句の重なりで一節を順位付けします。返された一節は、確認すべき候補として扱い、検証済みの答えとは見なさないでください。</li>
+        <li>JavaScript のレンダリングは代替手段であり、ブラウザーのセッションではありません。クリック、スクロール、ログインの先にあるコンテンツには届きません。</li>
+        <li>抽出できるのは、単純なテキスト PDF のみです。</li>
+      </ul>
+      <p>ソースと完全な README(関連性の測定方法を含む): <a href="https://github.com/Vobank/fresh-web" rel="noopener noreferrer">github.com/Vobank/fresh-web</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="プラグイン">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">パネル</a></li>
+        <li><a href="remote.html">スマホアプリ</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">リプレイデモ</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code 向け Vobank プラグイン(MIT ライセンス)。Anthropic とは無関係の独立したプロジェクトです。</p>
+    <p>このサイトには、Cookie、トラッカー、アナリティクス、外部フォント、外部スクリプトはありません。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">ソースコードとリリースは GitHub で公開しています: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

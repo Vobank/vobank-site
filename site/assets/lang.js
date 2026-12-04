@@ -6,13 +6,16 @@
   var go = function () {
     var links = document.querySelectorAll("a[data-lang]");
     var have = {};
+    var base = {};  // "zh" -> zh-CN, "pt" -> pt-BR: a browser that says zh-TW or pt-PT still gets the closest page
     Array.prototype.forEach.call(links, function (a) {
-      have[a.getAttribute("data-lang").toLowerCase()] = a.getAttribute("href");
+      var code = a.getAttribute("data-lang").toLowerCase();
+      have[code] = a.getAttribute("href");
+      if (!base[code.split("-")[0]]) { base[code.split("-")[0]] = a.getAttribute("href"); }
     });
     var wanted = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
     for (var i = 0; i < wanted.length; i++) {
       var tag = String(wanted[i] || "").toLowerCase();
-      var target = have[tag] || have[tag.split("-")[0]];
+      var target = have[tag] || have[tag.split("-")[0]] || base[tag.split("-")[0]];
       if (target) { window.location.replace(target); return; }
     }
     if (have.en) { window.location.replace(have.en); }

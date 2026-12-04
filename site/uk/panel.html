@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot Panel · Vobank</title>
+<meta name="description" content="Жива панель поруч із чатом: крок autopilot, готовність, смуги лімітів, кнопки порогів і кнопка Stop. Без мережевих запитів.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/panel.html">
+<link rel="alternate" hreflang="ru" href="../ru/panel.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/panel.html">
+<link rel="alternate" hreflang="es" href="../es/panel.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/panel.html">
+<link rel="alternate" hreflang="de" href="../de/panel.html">
+<link rel="alternate" hreflang="fr" href="../fr/panel.html">
+<link rel="alternate" hreflang="ja" href="../ja/panel.html">
+<link rel="alternate" hreflang="ko" href="../ko/panel.html">
+<link rel="alternate" hreflang="tr" href="../tr/panel.html">
+<link rel="alternate" hreflang="pl" href="../pl/panel.html">
+<link rel="alternate" hreflang="uk" href="../uk/panel.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Копіювати" data-copied="Скопійовано">
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Головне меню">
+      <a href="index.html#products">Плагіни</a>
+      <a href="index.html#safety">Безпека</a>
+      <a href="index.html#how">Як працює autopilot</a>
+      <a href="replay.html">Демо запису</a>
+      <a href="index.html#faq">Запитання</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Мова:</span>
+      <a href="../en/panel.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/panel.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/panel.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/panel.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/panel.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/panel.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/panel.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/panel.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/panel.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/panel.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/panel.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/panel.html" hreflang="uk" lang="uk" aria-current="true">UK</a>
+      <a href="../index.html#choose">Усі мови</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Вигляд" data-label-auto="Кольорова" data-label-classic="Класична" data-label-light="Біла" data-label-dark="Чорна">Вигляд</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="index.html">Головна</a> / Autopilot Panel</nav>
+      <h1 id="page-title">Autopilot Panel</h1>
+      <p class="lead">Жива панель для autopilot, яку Claude Code малює поруч із чатом: у терміналі, в настільному застосунку, у VS Code та в мобільному застосунку Claude (через Remote Control).</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">необов'язкове доповнення</li>
+        <li class="tag">без мережевих запитів</li>
+        <li class="tag">Claude Code 2.1.330+</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Встановлення</h2>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot-panel@vobank</code></pre></div>
+      <p>Працює разом із плагіном <code>autopilot</code> або з окремим встановленням autopilot. Панель відкривається сама, коли сесія стартує в проєкті, де ввімкнено autopilot; відкрити її в будь-який момент можна командою <code>/autopilot-panel</code>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="shows-title">
+    <div class="wrap">
+      <h2 id="shows-title">Що вона показує</h2>
+      <ul class="checklist">
+        <li>Чи ввімкнено autopilot у цьому проєкті, яка сесія володіє запуском і скільки лишилося до дедлайну.</li>
+        <li>Мету, над чим запуск працює зараз, останній завершений крок і готовність, прочитані з <code>.claude/autopilot/log.md</code>.</li>
+        <li>П'ятигодинний і тижневий ліміти підписки як смуги, з порогом, на якому autopilot зупиниться, і часом до скидання.</li>
+        <li>Кнопки для зміни порогів (<code>five_hour_limit</code>, <code>weekly_limit</code>, <code>idle_limit</code>), що зберігаються просто в <code>~/.claude/autopilot.conf</code>; коментарі й інші рядки зберігаються.</li>
+        <li>Кнопку <strong>Зупинити autopilot</strong>, лише в сесії, яка володіє запуском. На наступній зупинці запуск завершує поточний крок, комітить і підбиває підсумок. Нічого не обривається посеред правки.</li>
+        <li>Сповіщення, коли запуск зупиняється сам або додає пункт до «Waiting for you».</li>
+      </ul>
+      <p>Підписи відповідають <code>lang=</code> в <code>autopilot.conf</code>: дванадцять мов, для решти — англійська.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Чого вона торкається</h2>
+      <p>Мережевих запитів не робить. Записує лише: <code>autopilot.conf</code> (кнопки порогів), <code>.claude/autopilot/stop</code> (кнопка Stop) і <code>~/.claude/autopilot-usage</code> (дані про ліміти).</p>
+      <p>Вихідний код: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a> (тека <code>panel/</code>). Дивіться також <a href="autopilot.html">Autopilot</a> і <a href="remote.html">застосунок для телефона</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Плагіни">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Панель</a></li>
+        <li><a href="remote.html">Застосунок для телефона</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Демо запису</a></li>
+      </ul>
+    </nav>
+    <p>Плагіни Vobank для Claude Code, ліцензія MIT. Незалежний проєкт, не пов'язаний з Anthropic.</p>
+    <p>На цьому сайті немає cookies, трекерів, аналітики, зовнішніх шрифтів і скриптів.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Вихідний код і випуски на GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

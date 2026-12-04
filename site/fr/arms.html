@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>claude-arms · Vobank</title>
+<meta name="description" content="Captures d'écran, souris et clavier pour Claude sous Windows, sur un bureau jetable dans Windows Sandbox. Vérifié en conditions réelles dans Windows Sandbox.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/arms.html">
+<link rel="alternate" hreflang="ru" href="../ru/arms.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/arms.html">
+<link rel="alternate" hreflang="es" href="../es/arms.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/arms.html">
+<link rel="alternate" hreflang="de" href="../de/arms.html">
+<link rel="alternate" hreflang="fr" href="../fr/arms.html">
+<link rel="alternate" hreflang="ja" href="../ja/arms.html">
+<link rel="alternate" hreflang="ko" href="../ko/arms.html">
+<link rel="alternate" hreflang="tr" href="../tr/arms.html">
+<link rel="alternate" hreflang="pl" href="../pl/arms.html">
+<link rel="alternate" hreflang="uk" href="../uk/arms.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Copier" data-copied="Copié">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Menu principal">
+      <a href="index.html#products">Produits</a>
+      <a href="index.html#safety">Sécurité</a>
+      <a href="index.html#how">Comment fonctionne autopilot</a>
+      <a href="replay.html">Démo de relecture</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Langue :</span>
+      <a href="../en/arms.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/arms.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/arms.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/arms.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/arms.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/arms.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/arms.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      <a href="../ja/arms.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/arms.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/arms.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/arms.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/arms.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Toutes les langues</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Apparence" data-label-auto="Couleur" data-label-classic="Classique" data-label-light="Blanc" data-label-dark="Noir">Apparence</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / claude-arms</nav>
+      <h1 id="page-title">claude-arms</h1>
+      <p class="lead">Des mains et des yeux pour Claude Code sous Windows : captures d'écran, souris, clavier et contrôle des fenêtres pour Claude, sur un bureau Windows jetable, pour que vous continuiez à utiliser votre propre souris et votre propre clavier.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">Windows</li>
+        <li class="tag">Python 3.9+, bibliothèque standard</li>
+        <li class="tag">vérifié dans Windows Sandbox</li>
+      </ul>
+      <p class="note"><strong>Vérifié en conditions réelles.</strong> Une exécution réelle dans Windows Sandbox (Windows 11 24H2, novembre 2026) via le serveur MCP, tel que Claude Code le pilote - démarrage, captures d'écran, touches, saisie, éléments d'interface et clics par identifiant, arrêt et redémarrage immédiat - a permis de trouver et de corriger deux bugs qui n'apparaissent que dans la sandbox. Le mode hôte a été vérifié sur un vrai PC.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Démarrage rapide</h2>
+      <ol class="checklist">
+        <li>Installez le plugin :
+          <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install arms@vobank</code></pre></div>
+          ou depuis son propre marketplace : <code>/plugin marketplace add Vobank/claude-arms</code>, puis <code>/plugin install arms@vobank-arms</code>.
+        </li>
+        <li>Activez Windows Sandbox une seule fois : dans PowerShell en tant qu'administrateur, exécutez
+          <div class="codeblock"><pre><code>Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All</code></pre></div>
+          puis redémarrez.
+        </li>
+        <li>Demandez à Claude : "open Notepad in the sandbox and type hello". Il démarre le monde (30 à 90 s) et y travaille pendant que vous gardez votre propre souris et votre propre clavier.</li>
+      </ol>
+      <p><strong>Prérequis :</strong> Windows 10/11 Pro, Entreprise ou Éducation pour Windows Sandbox, et la virtualisation du processeur activée. Sous Windows Famille, utilisez une VM. Python 3.9+ depuis python.org (pas celui du Microsoft Store).</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">Pourquoi un monde parallèle</h2>
+      <p>La plupart des outils de contrôle du bureau pilotent votre vrai bureau : pendant que le modèle clique, vous ne pouvez pas toucher à la souris, et un mauvais clic atterrit sur vos vrais fichiers et comptes. claude-arms envoie plutôt les actions à Windows Sandbox (un bureau neuf qui est jeté à la fermeture) ou à une VM. Vous continuez à travailler ; Claude utilise son propre écran.</p>
+      <p>Les outils comprennent <code>screenshot</code>, <code>click</code>, <code>type_text</code>, <code>press_keys</code>, <code>list_windows</code>, <code>list_elements</code> et <code>click_element</code> (Windows UI Automation au lieu de deviner les pixels), ainsi que <code>world_start</code> / <code>world_stop</code>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Sécurité</h2>
+      <ul class="checklist">
+        <li><strong>Monde parallèle par défaut.</strong> Votre vrai bureau exige que vous définissiez <code>ARMS_ALLOW_HOST=1</code> et <code>ARMS_TARGET=host</code> avant le démarrage du serveur, et un clic d'une vraie souris sur Allow dans une fenêtre de consentement. Le modèle ne peut pas y basculer.</li>
+        <li><strong>Sécurité intégrée.</strong> La souris dans n'importe quel coin de l'écran, ou <code>ctrl+alt+f12</code>, arrête le contrôle de l'hôte.</li>
+        <li><strong>Les shells de l'hôte sont interdits.</strong> La saisie au clavier et les clics dans les shells de commandes, terminaux et lanceurs du vrai bureau sont refusés ; les touches d'alimentation et les commandes d'arrêt saisies sont également refusées.</li>
+        <li><strong>Priorité à l'humain.</strong> Votre propre saisie fait refuser la prochaine action sur l'hôte et arrête celle en cours.</li>
+        <li><strong>Journal d'audit</strong> de chaque action ; sur l'hôte, le texte saisi n'est conservé que sous forme de longueur et d'empreinte à clé.</li>
+      </ul>
+      <p class="note note-warn"><strong>Modèle de menace en bref.</strong> Les garde-fous de l'hôte évitent les dégâts accidentels et les erreurs évidentes du modèle, pas un adversaire déterminé. Pour des tâches ou des contenus non fiables, utilisez le monde parallèle : c'est la vraie frontière d'isolation. Certaines actions échappent aux garde-fous, par exemple le bouton de redémarrage d'une application.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">Limites</h2>
+      <ul class="checklist">
+        <li>Hôte et sandbox uniquement sous Windows ; pas de backend hôte pour macOS ou Linux.</li>
+        <li>Windows Sandbox a accès au réseau et ne fait tourner qu'une instance à la fois.</li>
+        <li>Les heuristiques (secrets, activité humaine) réduisent le risque ; elles ne le suppriment pas.</li>
+      </ul>
+      <p>Code source, configuration et modèle de menace complet : <a href="https://github.com/Vobank/claude-arms" rel="noopener noreferrer">github.com/Vobank/claude-arms</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Produits">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panneau</a></li>
+        <li><a href="remote.html">Application mobile</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Démo de relecture</a></li>
+      </ul>
+    </nav>
+    <p>Plugins Vobank pour Claude Code, sous licence MIT. Un projet indépendant, non affilié à Anthropic.</p>
+    <p>Pas de cookies, de traceurs, d'analyses, de polices ni de scripts externes sur ce site.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Code source et versions sur GitHub : github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

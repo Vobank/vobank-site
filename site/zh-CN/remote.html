@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot Remote,手机应用 · Vobank</title>
+<meta name="description" content="在手机上查看 autopilot 的运行,并向它发送指令或停止命令。本地服务器,无云端,无账号。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/remote.html">
+<link rel="alternate" hreflang="ru" href="../ru/remote.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/remote.html">
+<link rel="alternate" hreflang="es" href="../es/remote.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/remote.html">
+<link rel="alternate" hreflang="de" href="../de/remote.html">
+<link rel="alternate" hreflang="fr" href="../fr/remote.html">
+<link rel="alternate" hreflang="ja" href="../ja/remote.html">
+<link rel="alternate" hreflang="ko" href="../ko/remote.html">
+<link rel="alternate" hreflang="tr" href="../tr/remote.html">
+<link rel="alternate" hreflang="pl" href="../pl/remote.html">
+<link rel="alternate" hreflang="uk" href="../uk/remote.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="复制" data-copied="已复制">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="主菜单">
+      <a href="index.html#products">产品</a>
+      <a href="index.html#safety">安全</a>
+      <a href="index.html#how">Autopilot 如何工作</a>
+      <a href="replay.html">回放演示</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">语言：</span>
+      <a href="../en/remote.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/remote.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/remote.html" hreflang="zh-CN" lang="zh-CN" aria-current="true">中文</a>
+      <a href="../es/remote.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/remote.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/remote.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/remote.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/remote.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/remote.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/remote.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/remote.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/remote.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">全部语言</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外观" data-label-auto="彩色" data-label-classic="经典" data-label-light="白色" data-label-dark="黑色">外观</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="index.html">首页</a> / Autopilot Remote</nav>
+      <h1 id="page-title">Autopilot Remote:手机应用</h1>
+      <p class="lead">在手机上查看 autopilot 正在做什么并加以掌控:当前步骤、就绪度、截止时间、订阅限额、等你处理的事项和完整日志。向 Claude 发送指令,或停止这次运行。</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">可选附加组件</li>
+        <li class="tag">无云端,无账号</li>
+        <li class="tag">Python 3.9+,标准库</li>
+        <li class="tag">Android 应用或任意手机浏览器</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">快速开始</h2>
+      <ol class="checklist">
+        <li>在 Claude Code 中安装:
+          <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot-remote@vobank</code></pre></div>
+        </li>
+        <li>在运行 autopilot 的项目中,说<strong>“start the autopilot phone app”</strong>(或运行 <code>/autopilot-remote:start</code>)。Claude 会在后台启动服务器。</li>
+        <li>电脑上的浏览器会打开配对页面。用手机相机扫描其中的二维码。</li>
+      </ol>
+      <p class="note">手机必须与电脑连接同一个 Wi-Fi,或者两者都在 Tailscale 上。</p>
+      <p>界面支持 12 种语言,根据手机语言选择,并有浅色和深色主题。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="do-title">
+    <div class="wrap">
+      <h2 id="do-title">你能做什么</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">在手机上</th><th scope="col">电脑上会发生什么</th></tr></thead>
+          <tbody>
+            <tr><td>查看状态</td><td>读取 autopilot 标志、<code>log.md</code> 和限额数值。</td></tr>
+            <tr><td>发送指令</td><td>在项目之外写入一个消息文件。拥有该次运行的会话的 Stop hook 会在它下次停止时,把这条消息作为你发来的消息交给 Claude。</td></tr>
+            <tr><td>停止</td><td>写入 <code>.claude/autopilot/stop</code>,即面板的停止按钮所用的同一个文件。Claude 会完成当前步骤、提交并总结。</td></tr>
+            <tr><td>打开日志</td><td>显示 <code>log.md</code>(最多到最后 64 KB)。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>要与未启用 autopilot 的会话交流,请使用官方 Claude 应用中的 Remote Control。Autopilot Remote 以一目了然的仪表盘作为补充,并且手机上无需 Claude 账号即可使用。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-title">
+    <div class="wrap">
+      <h2 id="sec-title">安全</h2>
+      <ul class="checklist">
+        <li><strong>请求带签名,令牌不上网。</strong>256 位令牌只通过配对二维码共享一次;此后每次 API 调用都带有 HMAC-SHA256 签名,有效期 120 秒,且只被接受一次。</li>
+        <li><strong>局域网内不加密。</strong>状态、日志文本和你的指令以明文 HTTP 传输,可能被嗅探 Wi-Fi 的人读取。离开家或处于不可信的网络时,请使用 Tailscale。切勿把服务器暴露到公共互联网。</li>
+        <li><strong>权限范围很窄。</strong>服务器只写入消息文件和 stop 文件,从不运行命令。持有令牌的人就能向 Claude 下达指令:请像对待密码一样对待配对页面。<code>--new-token</code> 会撤销所有手机的授权。</li>
+      </ul>
+      <p>源代码:<a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a>(<code>remote/</code> 文件夹)。Android APK 附在该仓库的 GitHub Releases 中。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="产品">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">面板</a></li>
+        <li><a href="remote.html">手机应用</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">回放演示</a></li>
+      </ul>
+    </nav>
+    <p>面向 Claude Code 的 Vobank 插件,MIT 许可。独立项目,与 Anthropic 无关联。</p>
+    <p>本站没有 cookie、跟踪器、分析工具、外部字体或脚本。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">源代码与发布版本见 GitHub:github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

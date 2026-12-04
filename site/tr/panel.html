@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot Panel · Vobank</title>
+<meta name="description" content="Sohbetin yanında autopilot adımını, hazırlığı, limit çubuklarını, eşik düğmelerini ve bir Durdur düğmesini gösteren canlı bir bölme. Ağ çağrısı yok.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/panel.html">
+<link rel="alternate" hreflang="ru" href="../ru/panel.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/panel.html">
+<link rel="alternate" hreflang="es" href="../es/panel.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/panel.html">
+<link rel="alternate" hreflang="de" href="../de/panel.html">
+<link rel="alternate" hreflang="fr" href="../fr/panel.html">
+<link rel="alternate" hreflang="ja" href="../ja/panel.html">
+<link rel="alternate" hreflang="ko" href="../ko/panel.html">
+<link rel="alternate" hreflang="tr" href="../tr/panel.html">
+<link rel="alternate" hreflang="pl" href="../pl/panel.html">
+<link rel="alternate" hreflang="uk" href="../uk/panel.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Kopyala" data-copied="Kopyalandı">
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Ana menü">
+      <a href="index.html#products">Ürünler</a>
+      <a href="index.html#safety">Güvenlik</a>
+      <a href="index.html#how">Autopilot nasıl çalışır</a>
+      <a href="replay.html">Yeniden oynatma demosu</a>
+      <a href="index.html#faq">SSS</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Dil:</span>
+      <a href="../en/panel.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/panel.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/panel.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/panel.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/panel.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/panel.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/panel.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/panel.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/panel.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/panel.html" hreflang="tr" lang="tr" aria-current="true">TR</a>
+      <a href="../pl/panel.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/panel.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Tüm diller</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Görünüm" data-label-auto="Renkli" data-label-classic="Klasik" data-label-light="Beyaz" data-label-dark="Siyah">Görünüm</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Gezinti yolu"><a href="index.html">Ana sayfa</a> / Autopilot Panel</nav>
+      <h1 id="page-title">Autopilot Panel</h1>
+      <p class="lead">Autopilot için canlı bir panel; Claude Code tarafından sohbetin yanına çizilir: terminalde, masaüstü uygulamasında, VS Code'da ve Claude mobil uygulamasında (Remote Control üzerinden).</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">isteğe bağlı ek bileşen</li>
+        <li class="tag">ağ çağrısı yok</li>
+        <li class="tag">Claude Code 2.1.330+</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Kurulum</h2>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot-panel@vobank</code></pre></div>
+      <p><code>autopilot</code> eklentisiyle veya bağımsız bir autopilot kurulumuyla birlikte çalışır. Panel, autopilot'un açık olduğu bir projede oturum başladığında kendiliğinden açılır; istediğiniz zaman <code>/autopilot-panel</code> ile açabilirsiniz.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="shows-title">
+    <div class="wrap">
+      <h2 id="shows-title">Neleri gösterir</h2>
+      <ul class="checklist">
+        <li>Autopilot'un bu projede açık olup olmadığını, çalıştırmanın hangi oturuma ait olduğunu ve son tarihine kalan süreyi.</li>
+        <li><code>.claude/autopilot/log.md</code> dosyasından okunan hedefi, çalıştırmanın şu an üzerinde çalıştığı işi, son tamamlanan adımı ve hazırlığı.</li>
+        <li>5 saatlik ve haftalık abonelik limitlerini çubuklar olarak; autopilot'un durduğu eşik ve sıfırlanmaya kalan süreyle birlikte.</li>
+        <li>Eşikleri (<code>five_hour_limit</code>, <code>weekly_limit</code>, <code>idle_limit</code>) değiştirmek için doğrudan <code>~/.claude/autopilot.conf</code> dosyasına kaydedilen düğmeler; yorumlar ve diğer satırlar korunur.</li>
+        <li>Yalnızca çalıştırmanın sahibi olan oturumda bir <strong>Stop autopilot</strong> düğmesi. Bir sonraki durmada çalıştırma geçerli adımı bitirir, commit eder ve özetler. Hiçbir şey düzenlemenin ortasında kesilmez.</li>
+        <li>Çalıştırma kendiliğinden durduğunda veya «Waiting for you» altına bir madde eklediğinde bir bildirim.</li>
+      </ul>
+      <p>Etiketler <code>autopilot.conf</code> içindeki <code>lang=</code> değerini izler: on iki dil; diğer her şey İngilizceye döner.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Nelere dokunur</h2>
+      <p>Ağ çağrısı yapmaz. Yalnızca şunları yazar: <code>autopilot.conf</code> (eşik düğmeleri), <code>.claude/autopilot/stop</code> (Durdur düğmesi) ve <code>~/.claude/autopilot-usage</code> (limit değerleri).</p>
+      <p>Kaynak: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a> (<code>panel/</code> klasörü). Ayrıca bkz. <a href="autopilot.html">Autopilot</a> ve <a href="remote.html">telefon uygulaması</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Ürünler">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Telefon uygulaması</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Yeniden oynatma demosu</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code için Vobank eklentileri, MIT lisanslı. Bağımsız bir proje; Anthropic ile bağlantısı yoktur.</p>
+    <p>Bu sitede çerez, izleyici, analiz aracı, harici yazı tipi veya betik yoktur.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">GitHub'da kaynak kod ve sürümler: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

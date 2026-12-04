@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot Panel · Vobank</title>
+<meta name="description" content="聊天旁边的实时窗格,显示 autopilot 的步骤、就绪度、限额条、阈值按钮和停止按钮。无网络调用。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/panel.html">
+<link rel="alternate" hreflang="ru" href="../ru/panel.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/panel.html">
+<link rel="alternate" hreflang="es" href="../es/panel.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/panel.html">
+<link rel="alternate" hreflang="de" href="../de/panel.html">
+<link rel="alternate" hreflang="fr" href="../fr/panel.html">
+<link rel="alternate" hreflang="ja" href="../ja/panel.html">
+<link rel="alternate" hreflang="ko" href="../ko/panel.html">
+<link rel="alternate" hreflang="tr" href="../tr/panel.html">
+<link rel="alternate" hreflang="pl" href="../pl/panel.html">
+<link rel="alternate" hreflang="uk" href="../uk/panel.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="复制" data-copied="已复制">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="主菜单">
+      <a href="index.html#products">产品</a>
+      <a href="index.html#safety">安全</a>
+      <a href="index.html#how">Autopilot 如何工作</a>
+      <a href="replay.html">回放演示</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">语言：</span>
+      <a href="../en/panel.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/panel.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/panel.html" hreflang="zh-CN" lang="zh-CN" aria-current="true">中文</a>
+      <a href="../es/panel.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/panel.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/panel.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/panel.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/panel.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/panel.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/panel.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/panel.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/panel.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">全部语言</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外观" data-label-auto="彩色" data-label-classic="经典" data-label-light="白色" data-label-dark="黑色">外观</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="index.html">首页</a> / Autopilot Panel</nav>
+      <h1 id="page-title">Autopilot Panel</h1>
+      <p class="lead">autopilot 的实时面板,由 Claude Code 绘制在聊天旁边:可用于终端、桌面应用、VS Code 和 Claude 手机应用(通过 Remote Control)。</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">可选附加组件</li>
+        <li class="tag">无网络调用</li>
+        <li class="tag">Claude Code 2.1.330+</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">安装</h2>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot-panel@vobank</code></pre></div>
+      <p>它可与 <code>autopilot</code> 插件或独立安装的 autopilot 配合使用。在已开启 autopilot 的项目中启动会话时,面板会自动打开;随时可用 <code>/autopilot-panel</code> 打开。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="shows-title">
+    <div class="wrap">
+      <h2 id="shows-title">它显示什么</h2>
+      <ul class="checklist">
+        <li>autopilot 在本项目中是否开启、哪个会话拥有这次运行,以及距截止时间还剩多久。</li>
+        <li>目标、当前运行正在做什么、最近完成的步骤和就绪度,均读取自 <code>.claude/autopilot/log.md</code>。</li>
+        <li>以条形图显示 5 小时和每周的订阅限额,并标出 autopilot 停止的阈值和距重置的时间。</li>
+        <li>用于修改阈值(<code>five_hour_limit</code>、<code>weekly_limit</code>、<code>idle_limit</code>)的按钮,直接保存到 <code>~/.claude/autopilot.conf</code>;注释和其他行会保留。</li>
+        <li>一个 <strong>Stop autopilot</strong> 按钮,仅出现在拥有该次运行的会话中。下次停止时,运行会完成当前步骤、提交并总结。不会在编辑到一半时被切断。</li>
+        <li>当运行自行停止,或在“Waiting for you”下新增一项时,发出通知。</li>
+      </ul>
+      <p>界面文字遵循 <code>autopilot.conf</code> 中的 <code>lang=</code>:共十二种语言,其他情况回退到英语。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">它会改动什么</h2>
+      <p>它不发起网络调用。它只写入:<code>autopilot.conf</code>(阈值按钮)、<code>.claude/autopilot/stop</code>(停止按钮)和 <code>~/.claude/autopilot-usage</code>(限额数值)。</p>
+      <p>源代码:<a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a>(<code>panel/</code> 文件夹)。另见 <a href="autopilot.html">Autopilot</a> 和<a href="remote.html">手机应用</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="产品">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">面板</a></li>
+        <li><a href="remote.html">手机应用</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">回放演示</a></li>
+      </ul>
+    </nav>
+    <p>面向 Claude Code 的 Vobank 插件,MIT 许可。独立项目,与 Anthropic 无关联。</p>
+    <p>本站没有 cookie、跟踪器、分析工具、外部字体或脚本。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">源代码与发布版本见 GitHub:github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Демо відтворення запису запуску · Vobank</title>
+<meta name="description" content="Заплановане відтворення запуску autopilot, показане на синтетичному прикладі.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/replay.html">
+<link rel="alternate" hreflang="ru" href="../ru/replay.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/replay.html">
+<link rel="alternate" hreflang="es" href="../es/replay.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/replay.html">
+<link rel="alternate" hreflang="de" href="../de/replay.html">
+<link rel="alternate" hreflang="fr" href="../fr/replay.html">
+<link rel="alternate" hreflang="ja" href="../ja/replay.html">
+<link rel="alternate" hreflang="ko" href="../ko/replay.html">
+<link rel="alternate" hreflang="tr" href="../tr/replay.html">
+<link rel="alternate" hreflang="pl" href="../pl/replay.html">
+<link rel="alternate" hreflang="uk" href="../uk/replay.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/replay.js" defer></script>
+</head>
+<body data-copy="Копіювати" data-copied="Скопійовано">
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Головне меню">
+      <a href="index.html#products">Плагіни</a>
+      <a href="index.html#safety">Безпека</a>
+      <a href="index.html#how">Як працює autopilot</a>
+      <a href="replay.html" aria-current="page">Демо запису</a>
+      <a href="index.html#faq">Запитання</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Мова:</span>
+      <a href="../en/replay.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/replay.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/replay.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/replay.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/replay.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/replay.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/replay.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/replay.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/replay.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/replay.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/replay.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/replay.html" hreflang="uk" lang="uk" aria-current="true">UK</a>
+      <a href="../index.html#choose">Усі мови</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Вигляд" data-label-auto="Кольорова" data-label-classic="Класична" data-label-light="Біла" data-label-dark="Чорна">Вигляд</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="index.html">Головна</a> / Демо запису</nav>
+      <h1 id="page-title">Відтворення запису запуску (у планах)</h1>
+      <p class="lead">Ідея: відтворювати запуск autopilot крок за кроком, з його фазами, gates, комітами, знахідками рев'ю, вказівками з телефона й лімітами. «Чорної скриньки» ще не створено. Ця сторінка показує, як міг би виглядати такий запис.</p>
+      <div class="sample-banner" role="note">
+        <p><strong>Приклад запуску.</strong> Усе нижче — синтетичні дані, написані вручну для цього демо. Це не справжній проєкт, запуск, людина чи комп'ютер, а числа в ньому вигадані для ілюстрації.</p>
+        <p id="replay-notice"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="player-title">
+    <div class="wrap">
+      <h2 id="player-title">Приклад: <span id="replay-goal">невеликий консольний застосунок для нотаток</span></h2>
+      <div id="replay" data-src="../assets/replay/sample-run.json" data-play="Відтворити" data-pause="Пауза">
+        <noscript><p class="note">Програвачу потрібен JavaScript. Сам приклад тут: <a href="../assets/replay/sample-run.json">sample-run.json</a>.</p></noscript>
+        <p id="replay-error" class="note note-warn" hidden>Не вдалося завантажити приклад. Відкрийте сайт через локальний вебсервер (див. README: <code>python -m http.server</code>), а не як файл. Сам приклад: <a href="../assets/replay/sample-run.json">sample-run.json</a>.</p>
+        <div id="replay-controls" hidden>
+          <div class="replay-controls" role="group" aria-label="Керування відтворенням">
+            <button type="button" id="replay-play" aria-pressed="false">Відтворити</button>
+            <button type="button" id="replay-prev">Попередній крок</button>
+            <button type="button" id="replay-next">Наступний крок</button>
+            <button type="button" id="replay-reset">На початок</button>
+            <label for="replay-speed">Швидкість</label>
+            <select id="replay-speed">
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+          <label for="replay-scrub" class="visually-hidden">Позиція в запуску</label>
+          <input type="range" id="replay-scrub" class="replay-scrub" min="0" max="0" step="1" value="0">
+          <div class="replay">
+            <div class="replay-panel">
+              <h3>Стан на цьому кроці</h3>
+              <p>Крок: <strong id="replay-phase"></strong> · з початку минуло <strong id="replay-clock"></strong></p>
+              <div class="meter">
+                <div class="meter-label"><span>Готовність за bar</span><span id="replay-ready-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill" id="replay-ready-fill"></div></div>
+              </div>
+              <div class="meter">
+                <div class="meter-label"><span>Використано п'ятигодинного ліміту (autopilot зупиняється на 70%)</span><span id="replay-limit-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill limit" id="replay-limit-fill"></div></div>
+              </div>
+              <p class="visually-hidden" id="replay-live" aria-live="polite"></p>
+            </div>
+            <div class="replay-panel">
+              <h3>Записані події</h3>
+              <ol class="replay-log" id="replay-log" tabindex="0" aria-label="Записані події до цього кроку"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Перш ніж показати справжній запис</h2>
+      <p>Справжній лог запуску містить шляхи, імена користувачів і машин, можливо, адреси e-mail чи токени. Нічого такого на цей сайт не потрапляє. Кожен запис чи лог спершу проходить через інструмент знеособлення, а власник перевіряє різницю:</p>
+      <div class="codeblock"><pre><code>python tools/redact.py run.json --preview
+python tools/redact.py run.json -o site/assets/replay/run.json</code></pre></div>
+      <p>Інструмент замінює абсолютні шляхи, імена користувачів, адреси e-mail, токени й ключі, IP-адреси та ідентифікатори сесій на заповнювачі, як-от <code>&lt;path&gt;</code> і <code>&lt;user&gt;</code>. Це страховка, а не гарантія: результат усе одно читає людина.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Плагіни">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Панель</a></li>
+        <li><a href="remote.html">Застосунок для телефона</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Демо запису</a></li>
+      </ul>
+    </nav>
+    <p>Плагіни Vobank для Claude Code, ліцензія MIT. Незалежний проєкт, не пов'язаний з Anthropic.</p>
+    <p>На цьому сайті немає cookies, трекерів, аналітики, зовнішніх шрифтів і скриптів.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Вихідний код і випуски на GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>fresh-web · Vobank</title>
+<meta name="description" content="Claude Code için güncel, kaynak gösteren web araması ve sayfa okuma. API anahtarı yok, hesap yok, telemetri yok.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/fresh-web.html">
+<link rel="alternate" hreflang="ru" href="../ru/fresh-web.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/fresh-web.html">
+<link rel="alternate" hreflang="es" href="../es/fresh-web.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/fresh-web.html">
+<link rel="alternate" hreflang="de" href="../de/fresh-web.html">
+<link rel="alternate" hreflang="fr" href="../fr/fresh-web.html">
+<link rel="alternate" hreflang="ja" href="../ja/fresh-web.html">
+<link rel="alternate" hreflang="ko" href="../ko/fresh-web.html">
+<link rel="alternate" hreflang="tr" href="../tr/fresh-web.html">
+<link rel="alternate" hreflang="pl" href="../pl/fresh-web.html">
+<link rel="alternate" hreflang="uk" href="../uk/fresh-web.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Kopyala" data-copied="Kopyalandı">
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Ana menü">
+      <a href="index.html#products">Ürünler</a>
+      <a href="index.html#safety">Güvenlik</a>
+      <a href="index.html#how">Autopilot nasıl çalışır</a>
+      <a href="replay.html">Yeniden oynatma demosu</a>
+      <a href="index.html#faq">SSS</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Dil:</span>
+      <a href="../en/fresh-web.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/fresh-web.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/fresh-web.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/fresh-web.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/fresh-web.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/fresh-web.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/fresh-web.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/fresh-web.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/fresh-web.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/fresh-web.html" hreflang="tr" lang="tr" aria-current="true">TR</a>
+      <a href="../pl/fresh-web.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/fresh-web.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Tüm diller</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Görünüm" data-label-auto="Renkli" data-label-classic="Klasik" data-label-light="Beyaz" data-label-dark="Siyah">Görünüm</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Gezinti yolu"><a href="index.html">Ana sayfa</a> / fresh-web</nav>
+      <h1 id="page-title">fresh-web</h1>
+      <p class="lead">Claude Code için güncel, kaynak gösteren web erişimi. API anahtarı yok, hesap yok, telemetri yok, <code>pip install</code> ile kurulacak hiçbir şey yok.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">stdio MCP sunucusu</li>
+        <li class="tag">Python 3.9+, standart kütüphane</li>
+        <li class="tag">diğer MCP istemcilerinde de çalışır</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Kurulum</h2>
+      <p>Ortak Vobank kataloğu üzerinden:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install fresh-web@vobank</code></pre></div>
+      <p>Ya da doğrudan kendi deposundan:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/fresh-web
+/plugin install fresh-web@vobank-web</code></pre></div>
+      <p>Hangisini seçerseniz seçin aynı eklentiyi alırsınız. Gereksinim: <code>PATH</code> üzerinde Python 3.9+.</p>
+      <p>Deneyin: güncel bilgi gerektiren bir şey sorun ve eklentinin adını verin, örneğin <em>"What changed in Python this month? Use fresh-web"</em>. Claude, <code>[1]</code> <code>[2]</code> kaynak numaraları ve tarihlerle yanıt verir.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="tools-title">
+    <div class="wrap">
+      <h2 id="tools-title">Üç araç</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Araç</th><th scope="col">Ne yapar</th></tr></thead>
+          <tbody>
+            <tr><td><code>web_search</code></td><td>Canlı web'de arama yapar (web, haber, teknoloji; tazelik bir günden bir yıla kadar). Sonuçlar, biliniyorsa ISO tarihleriyle gelir.</td></tr>
+            <tr><td><code>web_read</code></td><td>Bir URL'yi getirir ve HTML, RSS/Atom, JSON, düz metin veya basit PDF'lerin temiz Markdown çıktısını, yayımlanma ve değiştirilme tarihleriyle birlikte döndürür.</td></tr>
+            <tr><td><code>web_research</code></td><td>Arar, en iyi kaynakları paralel okur ve en ilgili birebir alıntıları <code>[n]</code> kaynak numaraları ve tarihlerle döndürür. Yapay zekâ özeti yok: yanıtı Claude yazar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Güvenlik ve gizlilik</h2>
+      <ul class="checklist">
+        <li>Bir sayfanın veya arama motorunun denetlediği her şey güvenilmez kabul edilir: <code>&lt;untrusted-web-content&gt;</code> zarflarına sarılır, görünmez karakterler temizlenir, prompt injection gibi görünen satırlar işaretlenir.</li>
+        <li>Özel ağ adresleri engellenir, <code>robots.txt</code> dikkate alınır, her getirme işleminin katı bir zaman sınırı vardır.</li>
+        <li>Boş JavaScript uygulama kabuğu olan sayfalar, bilgisayarınızda zaten bulunan bir Chrome, Edge veya Chromium ile, yeni bir geçici profille ve aynı adres denetimini uygulayan bir proxy üzerinden bir kez işlenir. <code>FRESH_WEB_RENDER=off</code> bunu kapatır.</li>
+        <li>Telemetri yok, hesap yok. Sorgu metniniz kullandığı arama motorlarına gönderilir (DuckDuckGo, Bing News, Google News, Algolia üzerinden Hacker News, Wikipedia); varsayılan User-Agent aracı tanıtır.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">Sınırlamalar</h2>
+      <ul class="checklist">
+        <li>Arama arka uçları kararlı API'ler değil, ekran kazıma (scraping) ile kullanılır ve bozulabilir; hangilerinin yanıt verdiğini <code>python -m fresh_web doctor</code> gösterir.</li>
+        <li>Araştırma alaka düzeyi sözcük temellidir: <code>web_research</code> pasajları anlamaya göre değil, terim örtüşmesine göre sıralar. Pasajlarını doğrulanmış yanıtlar olarak değil, kontrol edilecek adaylar olarak ele alın.</li>
+        <li>JavaScript işleme bir yedek yoldur, bir tarayıcı oturumu değildir: tıklamaların, kaydırmanın veya bir girişin arkasındaki içerik erişilemez kalır.</li>
+        <li>Yalnızca basit metin PDF'leri ayıklanır.</li>
+      </ul>
+      <p>Kaynak ve alaka düzeyinin nasıl ölçüldüğü dahil tam README: <a href="https://github.com/Vobank/fresh-web" rel="noopener noreferrer">github.com/Vobank/fresh-web</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Ürünler">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Telefon uygulaması</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Yeniden oynatma demosu</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code için Vobank eklentileri, MIT lisanslı. Bağımsız bir proje; Anthropic ile bağlantısı yoktur.</p>
+    <p>Bu sitede çerez, izleyici, analiz aracı, harici yazı tipi veya betik yoktur.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">GitHub'da kaynak kod ve sürümler: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

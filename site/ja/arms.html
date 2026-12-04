@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>claude-arms · Vobank</title>
+<meta name="description" content="Windows 上の Claude 向けに、使い捨ての Windows Sandbox デスクトップでスクリーンショット、マウス、キーボード操作を提供します。Windows Sandbox で実機検証済みです。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/arms.html">
+<link rel="alternate" hreflang="ru" href="../ru/arms.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/arms.html">
+<link rel="alternate" hreflang="es" href="../es/arms.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/arms.html">
+<link rel="alternate" hreflang="de" href="../de/arms.html">
+<link rel="alternate" hreflang="fr" href="../fr/arms.html">
+<link rel="alternate" hreflang="ja" href="../ja/arms.html">
+<link rel="alternate" hreflang="ko" href="../ko/arms.html">
+<link rel="alternate" hreflang="tr" href="../tr/arms.html">
+<link rel="alternate" hreflang="pl" href="../pl/arms.html">
+<link rel="alternate" hreflang="uk" href="../uk/arms.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="コピー" data-copied="コピーしました">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html#products">プラグイン</a>
+      <a href="index.html#safety">安全性</a>
+      <a href="index.html#how">autopilot の仕組み</a>
+      <a href="replay.html">リプレイデモ</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">言語:</span>
+      <a href="../en/arms.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/arms.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/arms.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/arms.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/arms.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/arms.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/arms.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/arms.html" hreflang="ja" lang="ja" aria-current="true">日本語</a>
+      <a href="../ko/arms.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/arms.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/arms.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/arms.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">すべての言語</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外観" data-label-auto="カラー" data-label-classic="クラシック" data-label-light="ホワイト" data-label-dark="ブラック">外観</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">ホーム</a> / claude-arms</nav>
+      <h1 id="page-title">claude-arms</h1>
+      <p class="lead">Windows 上の Claude Code に手と目を与えます。使い捨ての Windows デスクトップで、Claude がスクリーンショット、マウス、キーボード、ウィンドウを操作するので、あなたは自分のマウスとキーボードをそのまま使えます。</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">Windows</li>
+        <li class="tag">Python 3.9 以上、標準ライブラリのみ</li>
+        <li class="tag">Windows Sandbox で検証済み</li>
+      </ul>
+      <p class="note"><strong>実機で検証済み。</strong> Windows Sandbox(Windows 11 24H2、2026 年 11 月)で、Claude Code が操作するのと同じ形で MCP サーバー経由の実機実行を行いました。起動、スクリーンショット、キー入力、文字入力、ID による UI 要素の指定とクリック、停止、直後の再起動を試し、サンドボックスでしか現れない 2 件のバグを見つけて修正しました。ホストモードは実際の PC で確認しました。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">クイックスタート</h2>
+      <ol class="checklist">
+        <li>プラグインをインストールします:
+          <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install arms@vobank</code></pre></div>
+          または専用のマーケットプレイスから: <code>/plugin marketplace add Vobank/claude-arms</code> の後に <code>/plugin install arms@vobank-arms</code>。
+        </li>
+        <li>Windows Sandbox を一度だけ有効にします。管理者として PowerShell を開き、次を実行します:
+          <div class="codeblock"><pre><code>Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All</code></pre></div>
+          実行後に再起動します。
+        </li>
+        <li>Claude に「open Notepad in the sandbox and type hello」と頼みます。Claude はワールドを起動し(30〜90 秒)、その中で作業します。その間も、あなたは自分のマウスとキーボードを使えます。</li>
+      </ol>
+      <p><strong>必要なもの:</strong> Windows Sandbox 用に Windows 10/11 の Pro、Enterprise、Education、および CPU の仮想化の有効化。Windows Home では VM を使ってください。python.org の Python 3.9 以上(Microsoft Store 版は不可)。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">なぜパラレルワールドなのか</h2>
+      <p>多くのデスクトップ操作ツールは、あなたの実際のデスクトップを操作します。モデルがクリックしている間はマウスに触れられず、誤ったクリックは実際のファイルやアカウントに及びます。claude-arms は代わりに、Windows Sandbox(閉じると破棄される新しいデスクトップ)または VM に操作を送ります。あなたは作業を続けられ、Claude は自分専用の画面を使います。</p>
+      <p>ツールには <code>screenshot</code>、<code>click</code>、<code>type_text</code>、<code>press_keys</code>、<code>list_windows</code>、<code>list_elements</code>、<code>click_element</code>(ピクセルを推測する代わりに Windows UI Automation を使用)、および <code>world_start</code> / <code>world_stop</code> があります。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">安全性</h2>
+      <ul class="checklist">
+        <li><strong>デフォルトはパラレルワールド。</strong> 実際のデスクトップを使うには、サーバーの起動前にあなた自身が <code>ARMS_ALLOW_HOST=1</code> と <code>ARMS_TARGET=host</code> を設定し、同意ウィンドウで本物のマウスを使って「許可」をクリックする必要があります。モデルが自分で切り替えることはできません。</li>
+        <li><strong>フェイルセーフ。</strong> マウスを画面のいずれかの隅に動かすか、<code>ctrl+alt+f12</code> を押すと、ホストの操作が停止します。</li>
+        <li><strong>ホスト上のシェルは操作禁止。</strong> 実際のデスクトップ上のコマンドシェル、ターミナル、ランチャーへのキー入力とクリックは拒否されます。電源キーや、入力されたシャットダウンコマンドも拒否されます。</li>
+        <li><strong>人間の操作を優先。</strong> あなた自身の入力があると、次のホスト操作は拒否され、実行中の操作は停止します。</li>
+        <li>すべての操作を<strong>監査ログ</strong>に記録します。ホストでは、入力した文字列は長さとキー付きのフィンガープリントとしてのみ保存されます。</li>
+      </ul>
+      <p class="note note-warn"><strong>脅威モデルの要約。</strong> ホストの保護機能が防ぐのは、モデルによる偶発的な被害や明らかなミスであり、本気で攻撃してくる相手ではありません。信頼できないタスクやコンテンツには、パラレルワールドを使ってください。それが本当の分離境界です。アプリ自身の再起動ボタンなど、保護機能から見えない操作もあります。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">制限事項</h2>
+      <ul class="checklist">
+        <li>ホストもサンドボックスも Windows のみで、macOS や Linux のホスト用バックエンドはありません。</li>
+        <li>Windows Sandbox はネットワークにアクセスでき、同時に実行できるインスタンスは 1 つだけです。</li>
+        <li>ヒューリスティック(機密情報、人間の操作の検出)はリスクを減らしますが、なくしはしません。</li>
+      </ul>
+      <p>ソース、設定、脅威モデルの全文: <a href="https://github.com/Vobank/claude-arms" rel="noopener noreferrer">github.com/Vobank/claude-arms</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="プラグイン">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">パネル</a></li>
+        <li><a href="remote.html">スマホアプリ</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">リプレイデモ</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code 向け Vobank プラグイン(MIT ライセンス)。Anthropic とは無関係の独立したプロジェクトです。</p>
+    <p>このサイトには、Cookie、トラッカー、アナリティクス、外部フォント、外部スクリプトはありません。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">ソースコードとリリースは GitHub で公開しています: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

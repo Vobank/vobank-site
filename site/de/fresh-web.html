@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>fresh-web · Vobank</title>
+<meta name="description" content="Aktuelle Websuche und Seitenlesen mit Quellenangaben für Claude Code. Keine API-Schlüssel, keine Konten, keine Telemetrie.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/fresh-web.html">
+<link rel="alternate" hreflang="ru" href="../ru/fresh-web.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/fresh-web.html">
+<link rel="alternate" hreflang="es" href="../es/fresh-web.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/fresh-web.html">
+<link rel="alternate" hreflang="de" href="../de/fresh-web.html">
+<link rel="alternate" hreflang="fr" href="../fr/fresh-web.html">
+<link rel="alternate" hreflang="ja" href="../ja/fresh-web.html">
+<link rel="alternate" hreflang="ko" href="../ko/fresh-web.html">
+<link rel="alternate" hreflang="tr" href="../tr/fresh-web.html">
+<link rel="alternate" hreflang="pl" href="../pl/fresh-web.html">
+<link rel="alternate" hreflang="uk" href="../uk/fresh-web.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Kopieren" data-copied="Kopiert">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Hauptmenü">
+      <a href="index.html#products">Produkte</a>
+      <a href="index.html#safety">Sicherheit</a>
+      <a href="index.html#how">So arbeitet Autopilot</a>
+      <a href="replay.html">Replay-Demo</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Sprache:</span>
+      <a href="../en/fresh-web.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/fresh-web.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/fresh-web.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/fresh-web.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/fresh-web.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/fresh-web.html" hreflang="de" lang="de" aria-current="true">DE</a>
+      <a href="../fr/fresh-web.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/fresh-web.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/fresh-web.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/fresh-web.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/fresh-web.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/fresh-web.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Alle Sprachen</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Darstellung" data-label-auto="Farbig" data-label-classic="Klassisch" data-label-light="Weiß" data-label-dark="Schwarz">Darstellung</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brotkrumen-Navigation"><a href="index.html">Startseite</a> / fresh-web</nav>
+      <h1 id="page-title">fresh-web</h1>
+      <p class="lead">Aktueller Webzugriff mit Quellenangaben für Claude Code. Keine API-Schlüssel, keine Konten, keine Telemetrie, nichts per <code>pip install</code> nachzuinstallieren.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">stdio-MCP-Server</li>
+        <li class="tag">Python 3.9+, Standardbibliothek</li>
+        <li class="tag">funktioniert auch in anderen MCP-Clients</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Installation</h2>
+      <p>Über den gemeinsamen Vobank-Katalog:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install fresh-web@vobank</code></pre></div>
+      <p>Oder direkt aus dem eigenen Repository:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/fresh-web
+/plugin install fresh-web@vobank-web</code></pre></div>
+      <p>So oder so bekommst du dasselbe Plugin. Voraussetzung: Python 3.9+ im <code>PATH</code>.</p>
+      <p>Probiere es aus: Stelle eine Frage, die aktuelle Informationen braucht, und nenne das Plugin, zum Beispiel <em>"Was hat sich diesen Monat in Python geändert? Nutze fresh-web"</em>. Claude antwortet mit Belegen <code>[1]</code> <code>[2]</code> und Datumsangaben.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="tools-title">
+    <div class="wrap">
+      <h2 id="tools-title">Drei Werkzeuge</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Werkzeug</th><th scope="col">Was es tut</th></tr></thead>
+          <tbody>
+            <tr><td><code>web_search</code></td><td>Durchsucht das Live-Web (Web, Nachrichten, Technik; Aktualität von einem Tag bis zu einem Jahr). Ergebnisse tragen ISO-Datumsangaben, wenn bekannt.</td></tr>
+            <tr><td><code>web_read</code></td><td>Lädt eine URL und liefert sauberes Markdown von HTML, RSS/Atom, JSON, Klartext oder einfachen PDFs, mit Veröffentlichungs- und Änderungsdatum.</td></tr>
+            <tr><td><code>web_research</code></td><td>Sucht, liest die wichtigsten Quellen parallel und liefert die relevantesten wörtlichen Passagen mit <code>[n]</code>-Belegen und Datumsangaben. Keine KI-Zusammenfassung: Claude schreibt die Antwort.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Sicherheit und Datenschutz</h2>
+      <ul class="checklist">
+        <li>Alles, was eine Seite oder Suchmaschine kontrolliert, gilt als nicht vertrauenswürdig: in <code>&lt;untrusted-web-content&gt;</code>-Umschläge verpackt, unsichtbare Zeichen entfernt, Zeilen, die wie Prompt-Injection aussehen, gekennzeichnet.</li>
+        <li>Adressen privater Netzwerke werden blockiert, <code>robots.txt</code> wird beachtet, jeder Abruf hat eine harte Frist.</li>
+        <li>Seiten, die leere JavaScript-App-Hüllen sind, werden einmal mit einem bereits auf deinem Computer vorhandenen Chrome, Edge oder Chromium gerendert, mit einem frischen temporären Profil und über einen Proxy, der dieselbe Adressprüfung anwendet. <code>FRESH_WEB_RENDER=off</code> schaltet das ab.</li>
+        <li>Keine Telemetrie, keine Konten. Der Text deiner Anfrage geht an die Suchmaschinen, die es nutzt (DuckDuckGo, Bing News, Google News, Hacker News über Algolia, Wikipedia); der Standard-User-Agent gibt das Werkzeug zu erkennen.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">Einschränkungen</h2>
+      <ul class="checklist">
+        <li>Die Such-Backends werden ausgelesen, es sind keine stabilen APIs, und sie können ausfallen; <code>python -m fresh_web doctor</code> zeigt, welche antworten.</li>
+        <li>Die Relevanz der Recherche ist lexikalisch: <code>web_research</code> reiht Passagen nach Begriffsüberschneidung, nicht nach Verständnis. Behandle die Passagen als Kandidaten, die du prüfen musst, nicht als verifizierte Antworten.</li>
+        <li>JavaScript-Rendering ist ein Notbehelf, keine Browser-Sitzung: Inhalte hinter Klicks, Scrollen oder einem Login bleiben unerreichbar.</li>
+        <li>Nur einfache Text-PDFs werden extrahiert.</li>
+      </ul>
+      <p>Quellcode und vollständige README, einschließlich der Messung der Relevanz: <a href="https://github.com/Vobank/fresh-web" rel="noopener noreferrer">github.com/Vobank/fresh-web</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Produkte">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Handy-App</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Replay-Demo</a></li>
+      </ul>
+    </nav>
+    <p>Vobank-Plugins für Claude Code, MIT-lizenziert. Ein unabhängiges Projekt, nicht mit Anthropic verbunden.</p>
+    <p>Keine Cookies, Tracker, Analysen, externen Schriften oder Skripte auf dieser Website.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Quellcode und Releases auf GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

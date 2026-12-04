@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Плагіни Vobank для Claude Code</title>
+<meta name="description" content="Autopilot, його панель і застосунок для телефона, fresh-web та claude-arms: плагіни, завдяки яким Claude Code працює годинами, читає актуальний інтернет і користується одноразовим робочим столом, локально й без телеметрії.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="ja" href="../ja/index.html">
+<link rel="alternate" hreflang="ko" href="../ko/index.html">
+<link rel="alternate" hreflang="tr" href="../tr/index.html">
+<link rel="alternate" hreflang="pl" href="../pl/index.html">
+<link rel="alternate" hreflang="uk" href="../uk/index.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Копіювати" data-copied="Скопійовано">
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Головне меню">
+      <a href="#products">Плагіни</a>
+      <a href="#safety">Безпека</a>
+      <a href="#how">Як працює autopilot</a>
+      <a href="replay.html">Демо запису</a>
+      <a href="#faq">Запитання</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Мова:</span>
+      <a href="../en/index.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/index.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/index.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/index.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/index.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/index.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/index.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/index.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/index.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/index.html" hreflang="uk" lang="uk" aria-current="true">UK</a>
+      <a href="../index.html#choose">Усі мови</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Вигляд" data-label-auto="Кольорова" data-label-classic="Класична" data-label-light="Біла" data-label-dark="Чорна">Вигляд</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <span class="eyebrow">Плагіни для Claude Code</span>
+      <h1 id="hero-title">Нехай Claude Code працює годинами. Кнопка «стоп» лишається у ваших руках.</h1>
+      <p class="lead">Vobank — невелика родина плагінів для Claude Code. Autopilot спершу проєктує, потім пише код і працює, доки ви його не вимкнете; панель і застосунок для телефона дають змогу стежити за ним і спрямовувати його; fresh-web надає Claude актуальний інтернет із посиланнями на джерела; claude-arms дає йому руки й очі в одноразовому робочому столі Windows. Усе працює на вашому комп'ютері: без телеметрії, без API-ключів для вебпошуку, нічого не пушиться й не деплоїться за вас.</p>
+      <ul class="hero-points">
+        <li><strong>Працює, доки ви його не вимкнете</strong>Stop hook утримує сесію. Скажіть «вимкни автопілот» — і він акуратно завершить роботу; просто «стоп» лише ставить на паузу.</li>
+        <li><strong>Архітектура перед кодом</strong>Записаний bar, ADR, перевірені зрізи та незалежний рев'юер.</li>
+        <li><strong>Локально за замовчуванням</strong>Жодного хмарного сервісу посередині. Autopilot комітить локально й ніколи не робить push.</li>
+        <li><strong>Чесно про стан робіт</strong>Готовність рахується за записаним bar. Експериментальне позначено як експериментальне.</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#install">Встановити</a>
+        <a class="btn btn-secondary" href="replay.html">Переглянути приклад запуску</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Встановлення</h2>
+      <p>У Claude Code один раз додайте спільний marketplace <code>vobank</code>, а потім встановіть потрібні плагіни. Спершу autopilot:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot@vobank</code></pre></div>
+      <p>Потім відкрийте будь-який проєкт і введіть <code>enable autopilot for 1 hour</code>. Через годину він зупиниться сам; щоб вимкнути його раніше, надішліть <code>turn off autopilot</code> окремим повідомленням (саме <code>stop</code> лише ставить на паузу).</p>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <h2 id="products-title">П'ять плагінів, один marketplace</h2>
+      <p class="lead">Усі п'ять встановлюються з того самого marketplace <code>vobank</code> і мають ліцензію MIT.</p>
+      <div class="cards">
+        <article class="card">
+          <h3><a href="autopilot.html">Autopilot</a></h3>
+          <div><span class="tag">skill + Stop hook</span></div>
+          <p>Перетворює Claude Code на досвідчену інженерну команду, яка працює, доки ви її не вимкнете: спершу архітектура, перевірені вертикальні зрізи, quality gates на кожну зміну, незалежний рев'юер.</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot@vobank</code></pre></div>
+          <a class="more" href="autopilot.html">Про Autopilot</a>
+        </article>
+        <article class="card">
+          <h3><a href="panel.html">Autopilot Panel</a></h3>
+          <div><span class="tag">необов'язково</span><span class="tag">без мережевих запитів</span></div>
+          <p>Жива панель поруч із чатом: поточний крок, готовність, смуги лімітів, дедлайн, кнопки порогів і кнопка Stop. Також у мобільному застосунку Claude через Remote Control.</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot-panel@vobank</code></pre></div>
+          <a class="more" href="panel.html">Про панель</a>
+        </article>
+        <article class="card">
+          <h3><a href="remote.html">Autopilot Remote</a></h3>
+          <div><span class="tag">необов'язково</span><span class="tag">без хмари, без облікового запису</span></div>
+          <p>Стежте за запуском autopilot з телефона, надсилайте йому вказівки або вимикайте його. Невеликий локальний сервер і застосунок для Android або будь-який браузер на телефоні.</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot-remote@vobank</code></pre></div>
+          <a class="more" href="remote.html">Про застосунок для телефона</a>
+        </article>
+        <article class="card">
+          <h3><a href="fresh-web.html">fresh-web</a></h3>
+          <div><span class="tag">MCP-сервер</span><span class="tag">без API-ключів</span></div>
+          <p>Актуальний доступ до вебу з посиланнями на джерела: <code>web_search</code>, <code>web_read</code> і <code>web_research</code>. Лише стандартна бібліотека Python, без облікових записів, без телеметрії.</p>
+          <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
+          <a class="more" href="fresh-web.html">Про fresh-web</a>
+        </article>
+        <article class="card">
+          <h3><a href="arms.html">claude-arms</a></h3>
+          <div><span class="tag">Windows</span><span class="tag">sandbox перевірено</span></div>
+          <p>Знімки екрана, миша, клавіатура й керування вікнами для Claude в одноразовому робочому столі Windows Sandbox, тож ви зберігаєте власні мишу та клавіатуру.</p>
+          <div class="codeblock"><pre><code>/plugin install arms@vobank</code></pre></div>
+          <a class="more" href="arms.html">Про claude-arms</a>
+        </article>
+      </div>
+      <p>Кожен рядок встановлення передбачає, що marketplace уже додано: <code>/plugin marketplace add Vobank/claude-code-autopilot</code>.</p>
+    </div>
+  </section>
+
+  <section id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Безпека та приватність</h2>
+      <p class="lead">Що кожен плагін робить, а чого не робить, згідно з його README. Слабкі місця теж перелічено.</p>
+      <div class="grid-2">
+        <div>
+          <h3>Autopilot</h3>
+          <ul class="checklist">
+            <li>Працює у власній гілці <code>autopilot/…</code> зі стартовим тегом; ваша гілка лишається недоторканою. <code>roll everything back</code> повертає до цього тега.</li>
+            <li>Лише локальні коміти. Жодного push, деплою, покупок і повідомлень: такі кроки потрапляють у «Waiting for you».</li>
+            <li>Не використовує ваші справжні облікові записи, API-ключі, платні API чи робочі (production) системи.</li>
+            <li>Зупиняється на 70% п'ятигодинного ліміту й питає, перш ніж братися за тижневий.</li>
+            <li>Stop hook читає кілька невеликих файлів стану, ніколи не виконує їхній вміст і ніколи не звертається до мережі.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Панель і застосунок для телефона</h3>
+          <ul class="checklist">
+            <li>Панель не робить мережевих запитів; вона записує лише свою конфігурацію, файл stop і дані про ліміти.</li>
+            <li>Застосунок для телефона звертається до сервера на вашому власному комп'ютері: без хмари, без облікового запису.</li>
+            <li>Кожен запит із телефона підписано HMAC; токен ніколи не передається мережею.</li>
+            <li><strong>Слабке місце:</strong> у локальній мережі трафік — це звичайний HTTP, і його може прочитати хтось в тій самій мережі Wi-Fi. Поза домом користуйтеся Tailscale (шифрування).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>fresh-web</h3>
+          <ul class="checklist">
+            <li>Без телеметрії, без облікових записів, без API-ключів.</li>
+            <li>Вміст вебсторінок загортається як недовірений, невидимі символи вилучаються, імовірний prompt injection позначається.</li>
+            <li>Адреси приватних мереж блокуються; <code>robots.txt</code> дотримується.</li>
+            <li><strong>Зверніть увагу:</strong> текст вашого запиту потрапляє до пошукових систем, якими він користується (перелік у його README).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>claude-arms</h3>
+          <ul class="checklist">
+            <li>За замовчуванням працює в одноразовому Windows Sandbox (або у віртуальній машині).</li>
+            <li>На вашому справжньому робочому столі лише після того, як ви ввімкнете це й клацнете Allow справжньою мишею у вікні згоди.</li>
+            <li>Запобіжні кути екрана й гаряча клавіша, оболонки на хості під забороною, журнал аудиту.</li>
+            <li><strong>Перевірено наживо:</strong> запуск від початку до кінця в Windows Sandbox (листопад 2026).</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Сам цей сайт нічого не завантажує з інших серверів: без cookies, трекерів, аналітики, зовнішніх шрифтів і скриптів. У вашому браузері зберігається лише вибраний вигляд.</p>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Як працює autopilot</h2>
+      <p class="lead">Спершу проєкт, потім невеликі перевірені кроки, потім рев'юер, який намагається його зламати. Stop hook підтримує цикл, доки не з'явиться справжня причина зупинитися.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 360 736" role="img" aria-labelledby="dg-title dg-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="dg-title">Цикл autopilot</title>
+          <desc id="dg-desc">Discover, запис bar, проєктування архітектури, pre-mortem і walking skeleton. Далі вертикальні зрізи, кожен із тестами й gates перед своїм комітом, та суворе незалежне рев'ю, чиї знахідки повертаються до плану. Коли два суворі рев'ю поспіль знаходять лише дрібниці (останнє записане), продукт завершено в межах його обсягу, і autopilot сам вимикається. Протягом усього часу Stop hook повертає Claude до роботи, хіба що ви вимкнули його, минув дедлайн, п'ятигодинний ліміт досяг 70 відсотків або три зупинки поспіль не дали прогресу.</desc>
+          <g>
+            <rect class="dg-box" x="12" y="12" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="32">1 · Discover</text>
+            <text class="dg-sub" x="26" y="49">читає код, запускає тести</text>
+            <rect class="dg-box" x="12" y="74" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="94">2 · Bar</text>
+            <text class="dg-sub" x="26" y="111">10–30 перевірюваних критеріїв</text>
+            <rect class="dg-box" x="12" y="136" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="156">3 · Архітектура</text>
+            <text class="dg-sub" x="26" y="173">ADR зі справжніми альтернативами</text>
+            <rect class="dg-box" x="12" y="198" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="218">4 · Pre-mortem</text>
+            <text class="dg-sub" x="26" y="235">кожна критика → пункт плану</text>
+            <rect class="dg-box" x="12" y="260" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="280">5 · Walking skeleton</text>
+            <text class="dg-sub" x="26" y="297">одна команда: build, test, lint</text>
+            <rect class="dg-box-accent" x="12" y="322" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="342">6 · Вертикальний зріз</text>
+            <text class="dg-sub" x="26" y="359">дизайн → тести → gates → коміт</text>
+            <rect class="dg-box-accent" x="12" y="384" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="404">7 · Суворе рев'ю</text>
+            <text class="dg-sub" x="26" y="421">свіжий агент намагається зламати</text>
+            <rect class="dg-box" x="12" y="446" width="230" height="46" rx="10" stroke-dasharray="5 4"/>
+            <text class="dg-title" x="26" y="466">Двічі поспіль лише дрібниці?</text>
+            <text class="dg-sub" x="26" y="483">ні: підняти bar, продовжувати</text>
+            <rect class="dg-box" x="12" y="508" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="528">Завершено в межах обсягу</text>
+            <text class="dg-sub" x="26" y="545">сам вимикається й повідомляє про це</text>
+          </g>
+          <g>
+            <path class="dg-line" d="M127 58V68M127 120V130M127 182V192M127 244V254M127 306V316M127 368V378M127 430V440M127 492V502"/>
+            <path class="dg-arrow" d="M122 67h10l-5 6zM122 129h10l-5 6zM122 191h10l-5 6zM122 253h10l-5 6zM122 315h10l-5 6zM122 377h10l-5 6zM122 439h10l-5 6zM122 501h10l-5 6z"/>
+            <text class="dg-label" x="134" y="503">так</text>
+          </g>
+          <g>
+            <path class="dg-loop" d="M242 469H290V345H250M242 407H290"/>
+            <path class="dg-arrow-accent" d="M249 340v10l-7-5z"/>
+            <text class="dg-label" x="296" y="392">назад до</text>
+            <text class="dg-label" x="296" y="407">зрізів</text>
+          </g>
+          <g>
+            <rect class="dg-box-accent" x="12" y="576" width="336" height="150" rx="10"/>
+            <text class="dg-title" x="26" y="598">Stop hook</text>
+            <text class="dg-sub" x="26" y="618">щойно Claude намагається завершити хід,</text>
+            <text class="dg-sub" x="26" y="636">він повертає Claude до роботи, хіба що:</text>
+            <text class="dg-sub" x="26" y="656">• ви вимкнули його (повідомлення, панель, телефон)</text>
+            <text class="dg-sub" x="26" y="674">• минув дедлайн</text>
+            <text class="dg-sub" x="26" y="692">• п'ятигодинний ліміт досяг 70%</text>
+            <text class="dg-sub" x="26" y="710">• 3 зупинки поспіль без прогресу</text>
+          </g>
+        </svg>
+        <figcaption>Усе фіксується в <code>.claude/autopilot/log.md</code>, який переживає стиснення контексту; наступний запуск продовжує з нього.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="replay-teaser" aria-labelledby="replay-title">
+    <div class="wrap">
+      <h2 id="replay-title">У планах: «чорна скринька»</h2>
+      <p>Відтворення запуску autopilot крок за кроком: фази, gates, коміти, знахідки рев'ю, вказівки з телефона й ліміти. Її ще не створено. Демо використовує <strong>синтетичний приклад запуску</strong>, щоб показати ідею; будь-який справжній запис перед показом було б знеособлено.</p>
+      <p><a class="btn btn-secondary" href="replay.html">Відкрити приклад запису</a></p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Запитання</h2>
+      <details>
+        <summary>Скільки це коштує?</summary>
+        <p>Плагіни мають ліцензію MIT. Autopilot працює в межах вашої підписки Claude Code й стежить за її лімітами: зупиняється на 70% п'ятигодинного ліміту й питає, перш ніж використати тижневий. Правила лімітів потребують входу з обліковим записом claude.ai Pro або Max, бо лише тоді Claude Code повідомляє про використання лімітів.</p>
+      </details>
+      <details>
+        <summary>Чи може autopilot зробити push, задеплоїти або видалити мою роботу?</summary>
+        <p>Ні. Він працює у власній гілці <code>autopilot/…</code>, робить лише локальні коміти й ніколи не робить push. Push, деплой, видалення поза проєктом, покупки й повідомлення потрапляють у «Waiting for you» в лозі. Скажіть <code>roll everything back</code>, щоб повернутися до стартового тега.</p>
+      </details>
+      <details>
+        <summary>Як його зупинити?</summary>
+        <p>Надішліть <code>turn off autopilot</code> окремим повідомленням (або виконайте <code>/autopilot:stop</code>). Він зберігає, комітить і підбиває підсумок. Саме <code>stop</code> лише ставить на паузу: autopilot лишається ввімкненим, а ваше наступне повідомлення його відновлює. У панелі та застосунку для телефона є кнопка Stop, яка вимикає його на наступному кроці. Запуск із дедлайном (<code>autopilot for 3 hours</code>) вимикається сам вчасно.</p>
+      </details>
+      <details>
+        <summary>Чи може щось запустити autopilot випадково?</summary>
+        <p>Фрази без слова «autopilot» («зроби сам», «працюй самостійно») його не запускають. Про активацію вирішує Claude на підставі опису skill: надійно, але це інструкція, а не замок. Помилковий запуск очевидний («Autopilot is on») і його можна зупинити.</p>
+      </details>
+      <details>
+        <summary>Чи надсилає щось із цього мої дані кудись?</summary>
+        <p>Stop hook autopilot і панель не роблять мережевих запитів. Застосунок для телефона звертається лише до сервера на вашому власному комп'ютері. fresh-web надсилає ваші пошукові запити до пошукових систем, якими користується, і завантажує сторінки, про які ви просите. claude-arms зберігає свій журнал аудиту локально.</p>
+      </details>
+      <details>
+        <summary>Які системи підтримуються?</summary>
+        <p>Autopilot потребує bash (вбудований у macOS і Linux; у Windows — Git for Windows). fresh-web потребує Python 3.9+ і працює також в інших MCP-клієнтах. claude-arms працює лише у Windows: Windows Sandbox потребує Windows 10/11 Pro, Enterprise або Education; у Windows Home використовуйте віртуальну машину.</p>
+      </details>
+      <details>
+        <summary>Чи готовий claude-arms?</summary>
+        <p>Його запускали наживо у Windows Sandbox від початку до кінця (листопад 2026), він покритий модульними тестами; режим хоста перевірено на справжньому ПК.</p>
+      </details>
+      <details>
+        <summary>Чи справжній запуск показано в записі на цьому сайті?</summary>
+        <p>Ні. Це синтетичний приклад, написаний уручну й позначений як такий. «Чорна скринька» — у планах. Перш ніж показати будь-який справжній запис чи лог, інструмент знеособлення вилучає шляхи, імена користувачів, адреси e-mail і токени, а власник перевіряє результат.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Плагіни">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Панель</a></li>
+        <li><a href="remote.html">Застосунок для телефона</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Демо запису</a></li>
+      </ul>
+    </nav>
+    <p>Плагіни Vobank для Claude Code, ліцензія MIT. Незалежний проєкт, не пов'язаний з Anthropic.</p>
+    <p>На цьому сайті немає cookies, трекерів, аналітики, зовнішніх шрифтів і скриптів.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Вихідний код і випуски на GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

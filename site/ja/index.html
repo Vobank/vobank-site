@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Claude Code 向け Vobank プラグイン</title>
+<meta name="description" content="Autopilot、そのパネルとスマホアプリ、fresh-web、claude-arms。Claude Code に何時間も作業させ、最新のウェブを読ませ、使い捨てのデスクトップを使わせるプラグインです。すべてローカルで動作し、テレメトリはありません。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="ja" href="../ja/index.html">
+<link rel="alternate" hreflang="ko" href="../ko/index.html">
+<link rel="alternate" hreflang="tr" href="../tr/index.html">
+<link rel="alternate" hreflang="pl" href="../pl/index.html">
+<link rel="alternate" hreflang="uk" href="../uk/index.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="コピー" data-copied="コピーしました">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="#products">プラグイン</a>
+      <a href="#safety">安全性</a>
+      <a href="#how">autopilot の仕組み</a>
+      <a href="replay.html">リプレイデモ</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">言語:</span>
+      <a href="../en/index.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/index.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/index.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/index.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/index.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/index.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/index.html" hreflang="ja" lang="ja" aria-current="true">日本語</a>
+      <a href="../ko/index.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/index.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/index.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/index.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">すべての言語</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外観" data-label-auto="カラー" data-label-classic="クラシック" data-label-light="ホワイト" data-label-dark="ブラック">外観</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <span class="eyebrow">Claude Code 向けプラグイン</span>
+      <h1 id="hero-title">Claude Code に何時間も働かせても、停止ボタンはあなたの手元に。</h1>
+      <p class="lead">Vobank は Claude Code 向けの小さなプラグイン群です。Autopilot はコードを書く前に設計し、あなたが止めるまで作業を続けます。パネルとスマホアプリで進行を見守り、操作できます。fresh-web は引用付きで最新のウェブを Claude に渡し、claude-arms は使い捨ての Windows デスクトップで Claude に手と目を与えます。すべてあなたのコンピューター上で動作します。テレメトリも、ウェブ検索用の API キーも不要で、あなたの代わりに push やデプロイを行うこともありません。</p>
+      <ul class="hero-points">
+        <li><strong>止めるまで作業を続ける</strong>Stop hook がセッションを維持します。「turn off autopilot」と伝えるときれいに終了し、「stop」だけなら一時停止にとどまります。</li>
+        <li><strong>コードより先にアーキテクチャ</strong>文書化した Bar、ADR、検証済みのスライス、独立したレビュアー。</li>
+        <li><strong>デフォルトでローカル</strong>間にクラウドサービスは入りません。Autopilot はローカルでコミットし、push はしません。</li>
+        <li><strong>状況を正直に報告</strong>文書化した Bar に対する進捗率を示します。実験的な部分はそう明記します。</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#install">インストール</a>
+        <a class="btn btn-secondary" href="replay.html">サンプル実行を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">インストール</h2>
+      <p>Claude Code で共有の <code>vobank</code> マーケットプレイスを一度追加し、使いたいプラグインをインストールします。まずは Autopilot から:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot@vobank</code></pre></div>
+      <p>次に任意のプロジェクトを開き、<code>enable autopilot for 1 hour</code> と入力します。1 時間後に自動で停止します。それより早く停止するには、<code>turn off autopilot</code> を単独のメッセージとして送ってください(<code>stop</code> だけなら一時停止にとどまります)。</p>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <h2 id="products-title">5 つのプラグイン、1 つのマーケットプレイス</h2>
+      <p class="lead">5 つとも同じ <code>vobank</code> マーケットプレイスからインストールでき、MIT ライセンスです。</p>
+      <div class="cards">
+        <article class="card">
+          <h3><a href="autopilot.html">Autopilot</a></h3>
+          <div><span class="tag">スキル + Stop hook</span></div>
+          <p>Claude Code を、止めるまで働き続けるシニアエンジニアリングチームに変えます。アーキテクチャが先、検証済みの垂直スライス、変更ごとの品質ゲート、独立したレビュアー。</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot@vobank</code></pre></div>
+          <a class="more" href="autopilot.html">Autopilot について</a>
+        </article>
+        <article class="card">
+          <h3><a href="panel.html">Autopilot Panel</a></h3>
+          <div><span class="tag">オプション</span><span class="tag">ネットワーク通信なし</span></div>
+          <p>チャットの横に表示されるライブペイン。現在のステップ、進捗率、上限バー、期限、しきい値ボタン、停止ボタンを備えます。Remote Control 経由で Claude モバイルアプリにも表示できます。</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot-panel@vobank</code></pre></div>
+          <a class="more" href="panel.html">パネルについて</a>
+        </article>
+        <article class="card">
+          <h3><a href="remote.html">Autopilot Remote</a></h3>
+          <div><span class="tag">オプション</span><span class="tag">クラウド不要、アカウント不要</span></div>
+          <p>スマホから autopilot の実行を見守り、指示を送ったり停止したりできます。小さなローカルサーバーと、Android アプリまたは任意のスマホブラウザーを使います。</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot-remote@vobank</code></pre></div>
+          <a class="more" href="remote.html">スマホアプリについて</a>
+        </article>
+        <article class="card">
+          <h3><a href="fresh-web.html">fresh-web</a></h3>
+          <div><span class="tag">MCP サーバー</span><span class="tag">API キー不要</span></div>
+          <p>引用付きの最新ウェブアクセス: <code>web_search</code>、<code>web_read</code>、<code>web_research</code>。Python 標準ライブラリのみで、アカウントもテレメトリも不要です。</p>
+          <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
+          <a class="more" href="fresh-web.html">fresh-web について</a>
+        </article>
+        <article class="card">
+          <h3><a href="arms.html">claude-arms</a></h3>
+          <div><span class="tag">Windows</span><span class="tag">サンドボックスで検証済み</span></div>
+          <p>使い捨ての Windows Sandbox デスクトップで、Claude がスクリーンショット、マウス、キーボード、ウィンドウを操作します。あなた自身のマウスとキーボードはそのまま使えます。</p>
+          <div class="codeblock"><pre><code>/plugin install arms@vobank</code></pre></div>
+          <a class="more" href="arms.html">claude-arms について</a>
+        </article>
+      </div>
+      <p>各インストール行は、先にマーケットプレイスを追加してあることが前提です: <code>/plugin marketplace add Vobank/claude-code-autopilot</code>。</p>
+    </div>
+  </section>
+
+  <section id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">安全性とプライバシー</h2>
+      <p class="lead">各プラグインが何をして何をしないかを、README の記載どおりにまとめました。弱点がある場合はそれも載せています。</p>
+      <div class="grid-2">
+        <div>
+          <h3>Autopilot</h3>
+          <ul class="checklist">
+            <li>開始タグを付けた専用ブランチ <code>autopilot/…</code> で作業し、あなたのブランチには手を触れません。<code>roll everything back</code> でタグの時点に戻せます。</li>
+            <li>ローカルコミットのみ。push、デプロイ、購入、メッセージ送信は行わず、そうした手順は「Waiting for you」に回されます。</li>
+            <li>あなたの実アカウント、API キー、有料 API、本番システムは使いません。</li>
+            <li>5 時間上限の 70% で停止し、週間上限を使う前には確認します。</li>
+            <li>Stop hook は小さな状態ファイルをいくつか読むだけで、その内容を実行することも、ネットワークにアクセスすることもありません。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>パネルとスマホアプリ</h3>
+          <ul class="checklist">
+            <li>パネルはネットワーク通信を行わず、書き込むのは自身の設定、停止ファイル、上限の数値だけです。</li>
+            <li>スマホアプリが通信するのはあなた自身のコンピューター上のサーバーだけです。クラウドもアカウントも不要です。</li>
+            <li>スマホからのリクエストはすべて HMAC で署名され、トークン自体はネットワーク上を流れません。</li>
+            <li><strong>弱点:</strong> ローカルネットワーク上の通信は平文の HTTP で、同じ Wi-Fi にいる人に読み取られる可能性があります。外出先では Tailscale(暗号化)を使ってください。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>fresh-web</h3>
+          <ul class="checklist">
+            <li>テレメトリなし、アカウントなし、API キーなし。</li>
+            <li>ウェブコンテンツは信頼できないものとして包み、不可視文字は除去し、プロンプトインジェクションの疑いがあるものには印を付けます。</li>
+            <li>プライベートネットワークのアドレスはブロックし、<code>robots.txt</code> を尊重します。</li>
+            <li><strong>注意:</strong> 検索クエリの文字列は、使用する検索エンジン(README に一覧あり)に送信されます。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>claude-arms</h3>
+          <ul class="checklist">
+            <li>デフォルトでは使い捨ての Windows Sandbox(または VM)内で動作します。</li>
+            <li>実際のデスクトップを操作するのは、あなたが有効にし、同意ウィンドウで本物のマウスを使って「許可」をクリックした後だけです。</li>
+            <li>フェイルセーフ用の画面隅とホットキー、ホスト上のシェルは操作禁止、監査ログあり。</li>
+            <li><strong>実機で検証済み:</strong> Windows Sandbox でエンドツーエンドの実行を確認しました(2026 年 11 月)。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">このサイト自体は他のサーバーから何も読み込みません。Cookie、トラッカー、アナリティクス、外部フォント、外部スクリプトはなく、ブラウザーに保存されるのは選択した外観テーマだけです。</p>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">autopilot の仕組み</h2>
+      <p class="lead">まず設計し、次に小さく検証された手順を重ね、最後にレビュアーが壊しにかかります。Stop hook は、止まるべき本当の理由が生じるまでループを回し続けます。</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 360 736" role="img" aria-labelledby="dg-title dg-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="dg-title">autopilot のループ</title>
+          <desc id="dg-desc">調査し、Bar を書き、アーキテクチャを設計し、Pre-mortem を行い、Walking skeleton を作ります。続いて垂直スライスを進め、各スライスはコミット前にテストとゲートを通します。独立した厳格レビューの指摘は計画に戻されます。厳格レビューが 2 回連続で些細な指摘しか見つけなければ(最後の 1 回は記録されます)、その範囲では製品は完成とみなされ、autopilot は自分で停止します。この間ずっと、Stop hook は Claude を作業に戻し続けます。ただし、あなたが停止した場合、期限が過ぎた場合、5 時間上限が 70% に達した場合、または 3 回連続で進捗のない停止があった場合は除きます。</desc>
+          <g>
+            <rect class="dg-box" x="12" y="12" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="32">1 · 調査</text>
+            <text class="dg-sub" x="26" y="49">コードを読み、テストを実行</text>
+            <rect class="dg-box" x="12" y="74" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="94">2 · Bar</text>
+            <text class="dg-sub" x="26" y="111">確認可能な基準 10〜30 件</text>
+            <rect class="dg-box" x="12" y="136" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="156">3 · アーキテクチャ</text>
+            <text class="dg-sub" x="26" y="173">実際の選択肢を比べた ADR</text>
+            <rect class="dg-box" x="12" y="198" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="218">4 · Pre-mortem</text>
+            <text class="dg-sub" x="26" y="235">指摘はすべて計画項目に</text>
+            <rect class="dg-box" x="12" y="260" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="280">5 · Walking skeleton</text>
+            <text class="dg-sub" x="26" y="297">1 コマンドでビルド・テスト・lint</text>
+            <rect class="dg-box-accent" x="12" y="322" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="342">6 · 垂直スライス</text>
+            <text class="dg-sub" x="26" y="359">設計 → テスト → ゲート → コミット</text>
+            <rect class="dg-box-accent" x="12" y="384" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="404">7 · 厳格レビュー</text>
+            <text class="dg-sub" x="26" y="421">新しいエージェントが壊しにかかる</text>
+            <rect class="dg-box" x="12" y="446" width="230" height="46" rx="10" stroke-dasharray="5 4"/>
+            <text class="dg-title" x="26" y="466">2 回連続で些細な指摘のみ?</text>
+            <text class="dg-sub" x="26" y="483">いいえ: Bar を上げて続行</text>
+            <rect class="dg-box" x="12" y="508" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="528">範囲内で完成</text>
+            <text class="dg-sub" x="26" y="545">自分で停止し、その旨を伝える</text>
+          </g>
+          <g>
+            <path class="dg-line" d="M127 58V68M127 120V130M127 182V192M127 244V254M127 306V316M127 368V378M127 430V440M127 492V502"/>
+            <path class="dg-arrow" d="M122 67h10l-5 6zM122 129h10l-5 6zM122 191h10l-5 6zM122 253h10l-5 6zM122 315h10l-5 6zM122 377h10l-5 6zM122 439h10l-5 6zM122 501h10l-5 6z"/>
+            <text class="dg-label" x="134" y="503">はい</text>
+          </g>
+          <g>
+            <path class="dg-loop" d="M242 469H290V345H250M242 407H290"/>
+            <path class="dg-arrow-accent" d="M249 340v10l-7-5z"/>
+            <text class="dg-label" x="296" y="392">スライスへ</text>
+            <text class="dg-label" x="296" y="407">戻る</text>
+          </g>
+          <g>
+            <rect class="dg-box-accent" x="12" y="576" width="336" height="150" rx="10"/>
+            <text class="dg-title" x="26" y="598">Stop hook</text>
+            <text class="dg-sub" x="26" y="618">Claude がターンを終えようとするたびに、</text>
+            <text class="dg-sub" x="26" y="636">Claude を作業に戻します。ただし次の場合は除きます:</text>
+            <text class="dg-sub" x="26" y="656">• あなたが停止した(メッセージ、パネル、スマホ)</text>
+            <text class="dg-sub" x="26" y="674">• 期限が過ぎた</text>
+            <text class="dg-sub" x="26" y="692">• 5 時間上限が 70% に達した</text>
+            <text class="dg-sub" x="26" y="710">• 3 回連続で進捗のない停止があった</text>
+          </g>
+        </svg>
+        <figcaption>すべて <code>.claude/autopilot/log.md</code> に記録され、コンテキストの圧縮後も残ります。次の実行はここから再開します。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="replay-teaser" aria-labelledby="replay-title">
+    <div class="wrap">
+      <h2 id="replay-title">計画中: フライトレコーダー</h2>
+      <p>autopilot の実行をステップごとに再生する機能です。フェーズ、ゲート、コミット、レビューの指摘、スマホからの指示、上限を追えます。まだ実装されていません。デモでは考え方を示すために<strong>合成したサンプル実行</strong>を使っています。実際のリプレイは、表示前にマスキング処理を行います。</p>
+      <p><a class="btn btn-secondary" href="replay.html">サンプルのリプレイを開く</a></p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">FAQ</h2>
+      <details>
+        <summary>費用はかかりますか?</summary>
+        <p>プラグインは MIT ライセンスです。Autopilot はお使いの Claude Code のサブスクリプション内で動作し、上限を監視します。5 時間上限の 70% で停止し、週間上限を使う前には確認します。上限のルールには claude.ai の Pro または Max でのログインが必要です。上限の使用状況を Claude Code が報告するのは、その場合だけだからです。</p>
+      </details>
+      <details>
+        <summary>autopilot は push、デプロイ、作業内容の削除をしますか?</summary>
+        <p>いいえ。専用の <code>autopilot/…</code> ブランチで作業し、ローカルコミットのみで push はしません。push、デプロイ、プロジェクト外での削除、購入、メッセージ送信は、ログの「Waiting for you」に回されます。<code>roll everything back</code> と伝えると開始タグの時点に戻せます。</p>
+      </details>
+      <details>
+        <summary>どうやって止めますか?</summary>
+        <p><code>turn off autopilot</code> を単独のメッセージとして送ります(または <code>/autopilot:stop</code> を実行します)。保存、コミット、要約を行います。<code>stop</code> だけなら一時停止にとどまり、autopilot はオンのままで、次のメッセージで再開します。パネルとスマホアプリの停止ボタンは、次のステップで停止させます。期限付きの実行(<code>autopilot for 3 hours</code>)は、時間になると自動で停止します。</p>
+      </details>
+      <details>
+        <summary>誤って autopilot が起動することはありますか?</summary>
+        <p>「autopilot」という語を含まない言い回し(「do it yourself」「work on your own」など)では起動しません。起動はスキルの説明をもとに Claude が判断します。信頼性は高いものの、それは指示であって鍵ではありません。誤って起動した場合は「Autopilot is on」と表示されるのですぐ分かり、停止できます。</p>
+      </details>
+      <details>
+        <summary>データはどこかに送信されますか?</summary>
+        <p>autopilot の Stop hook とパネルはネットワーク通信を行いません。スマホアプリが通信するのは、あなた自身のコンピューター上のサーバーだけです。fresh-web は検索クエリを使用する検索エンジンに送信し、依頼されたページを取得します。claude-arms は監査ログをローカルに保存します。</p>
+      </details>
+      <details>
+        <summary>対応しているシステムは?</summary>
+        <p>Autopilot には bash が必要です(macOS と Linux は標準搭載、Windows では Git for Windows)。fresh-web には Python 3.9 以上が必要で、他の MCP クライアントでも動作します。claude-arms は Windows 専用です。Windows Sandbox には Windows 10/11 の Pro、Enterprise、Education が必要で、Windows Home では VM を使ってください。</p>
+      </details>
+      <details>
+        <summary>claude-arms は実用段階ですか?</summary>
+        <p>Windows Sandbox でエンドツーエンドの実機実行を行い(2026 年 11 月)、ユニットテストも備えています。ホストモードは実際の PC で確認しました。</p>
+      </details>
+      <details>
+        <summary>このサイトのリプレイは実際の実行ですか?</summary>
+        <p>いいえ。手書きの合成サンプルで、その旨を明記しています。フライトレコーダーは計画段階です。実際のリプレイやログを表示する前には、マスキングツールでパスやユーザー名、メールアドレス、トークンを取り除き、所有者が結果を確認します。</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="プラグイン">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">パネル</a></li>
+        <li><a href="remote.html">スマホアプリ</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">リプレイデモ</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code 向け Vobank プラグイン(MIT ライセンス)。Anthropic とは無関係の独立したプロジェクトです。</p>
+    <p>このサイトには、Cookie、トラッカー、アナリティクス、外部フォント、外部スクリプトはありません。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">ソースコードとリリースは GitHub で公開しています: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

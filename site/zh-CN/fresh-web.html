@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>fresh-web · Vobank</title>
+<meta name="description" content="为 Claude Code 提供带引用的最新网络搜索与网页阅读。无需 API 密钥,无账号,无遥测。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/fresh-web.html">
+<link rel="alternate" hreflang="ru" href="../ru/fresh-web.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/fresh-web.html">
+<link rel="alternate" hreflang="es" href="../es/fresh-web.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/fresh-web.html">
+<link rel="alternate" hreflang="de" href="../de/fresh-web.html">
+<link rel="alternate" hreflang="fr" href="../fr/fresh-web.html">
+<link rel="alternate" hreflang="ja" href="../ja/fresh-web.html">
+<link rel="alternate" hreflang="ko" href="../ko/fresh-web.html">
+<link rel="alternate" hreflang="tr" href="../tr/fresh-web.html">
+<link rel="alternate" hreflang="pl" href="../pl/fresh-web.html">
+<link rel="alternate" hreflang="uk" href="../uk/fresh-web.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="复制" data-copied="已复制">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="主菜单">
+      <a href="index.html#products">产品</a>
+      <a href="index.html#safety">安全</a>
+      <a href="index.html#how">Autopilot 如何工作</a>
+      <a href="replay.html">回放演示</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">语言：</span>
+      <a href="../en/fresh-web.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/fresh-web.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/fresh-web.html" hreflang="zh-CN" lang="zh-CN" aria-current="true">中文</a>
+      <a href="../es/fresh-web.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/fresh-web.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/fresh-web.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/fresh-web.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/fresh-web.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/fresh-web.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/fresh-web.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/fresh-web.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/fresh-web.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">全部语言</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外观" data-label-auto="彩色" data-label-classic="经典" data-label-light="白色" data-label-dark="黑色">外观</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="index.html">首页</a> / fresh-web</nav>
+      <h1 id="page-title">fresh-web</h1>
+      <p class="lead">为 Claude Code 提供带引用的最新网络访问。无需 API 密钥,无账号,无遥测,无需 <code>pip install</code> 任何东西。</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">stdio MCP 服务器</li>
+        <li class="tag">Python 3.9+,标准库</li>
+        <li class="tag">也适用于其他 MCP 客户端</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">安装</h2>
+      <p>通过共用的 Vobank 目录:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install fresh-web@vobank</code></pre></div>
+      <p>或者直接从它自己的仓库:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/fresh-web
+/plugin install fresh-web@vobank-web</code></pre></div>
+      <p>两种方式得到的是同一个插件。要求:<code>PATH</code> 中有 Python 3.9+。</p>
+      <p>试一试:问一个需要最新信息的问题并点名这个插件,例如 <em>"What changed in Python this month? Use fresh-web"</em>。Claude 会附上 <code>[1]</code> <code>[2]</code> 引用和日期来回答。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="tools-title">
+    <div class="wrap">
+      <h2 id="tools-title">三个工具</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">工具</th><th scope="col">作用</th></tr></thead>
+          <tbody>
+            <tr><td><code>web_search</code></td><td>搜索实时网络(网页、新闻、技术;时效范围从一天到一年)。已知时,结果会带有 ISO 日期。</td></tr>
+            <tr><td><code>web_read</code></td><td>抓取一个 URL,并返回 HTML、RSS/Atom、JSON、纯文本或简单 PDF 的干净 Markdown,附带发布和修改日期。</td></tr>
+            <tr><td><code>web_research</code></td><td>搜索,并行阅读最靠前的来源,返回最相关的原文段落,附 <code>[n]</code> 引用和日期。没有 AI 摘要:答案由 Claude 来写。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">安全与隐私</h2>
+      <ul class="checklist">
+        <li>网页或搜索引擎所控制的一切内容都视为不可信:用 <code>&lt;untrusted-web-content&gt;</code> 封装,清除不可见字符,并标记看起来像提示注入(prompt injection)的行。</li>
+        <li>屏蔽私有网络地址,遵守 <code>robots.txt</code>,每次抓取都有严格的超时。</li>
+        <li>对于只是空 JavaScript 应用外壳的页面,会用你电脑上已有的 Chrome、Edge 或 Chromium 渲染一次,使用全新的临时配置文件,并通过执行同样地址检查的代理。<code>FRESH_WEB_RENDER=off</code> 可关闭此功能。</li>
+        <li>无遥测,无账号。你的查询文本会发送给它使用的搜索引擎(DuckDuckGo、Bing News、Google News、经由 Algolia 的 Hacker News、Wikipedia);默认的 User-Agent 会标明该工具。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">局限</h2>
+      <ul class="checklist">
+        <li>搜索后端是抓取网页得到的,而不是稳定的 API,可能失效;<code>python -m fresh_web doctor</code> 会显示哪些还能响应。</li>
+        <li>研究的相关性基于词汇:<code>web_research</code> 按词项重合度而非理解来给段落排序。请把它给出的段落视为待核实的候选,而不是已验证的答案。</li>
+        <li>JavaScript 渲染只是一种后备手段,不是浏览器会话:需要点击、滚动或登录才能看到的内容无法获取。</li>
+        <li>只提取简单的文本 PDF。</li>
+      </ul>
+      <p>源代码与完整 README(包括如何衡量相关性):<a href="https://github.com/Vobank/fresh-web" rel="noopener noreferrer">github.com/Vobank/fresh-web</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="产品">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">面板</a></li>
+        <li><a href="remote.html">手机应用</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">回放演示</a></li>
+      </ul>
+    </nav>
+    <p>面向 Claude Code 的 Vobank 插件,MIT 许可。独立项目,与 Anthropic 无关联。</p>
+    <p>本站没有 cookie、跟踪器、分析工具、外部字体或脚本。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">源代码与发布版本见 GitHub:github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

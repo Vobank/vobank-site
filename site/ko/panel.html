@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot Panel · Vobank</title>
+<meta name="description" content="채팅 옆에 뜨는 실시간 창으로, autopilot 단계, 진행률, 한도 막대, 임계값 버튼, 정지 버튼을 제공합니다. 네트워크 호출은 없습니다.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/panel.html">
+<link rel="alternate" hreflang="ru" href="../ru/panel.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/panel.html">
+<link rel="alternate" hreflang="es" href="../es/panel.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/panel.html">
+<link rel="alternate" hreflang="de" href="../de/panel.html">
+<link rel="alternate" hreflang="fr" href="../fr/panel.html">
+<link rel="alternate" hreflang="ja" href="../ja/panel.html">
+<link rel="alternate" hreflang="ko" href="../ko/panel.html">
+<link rel="alternate" hreflang="tr" href="../tr/panel.html">
+<link rel="alternate" hreflang="pl" href="../pl/panel.html">
+<link rel="alternate" hreflang="uk" href="../uk/panel.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="복사" data-copied="복사됨">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="index.html#products">플러그인</a>
+      <a href="index.html#safety">안전</a>
+      <a href="index.html#how">autopilot의 작동 방식</a>
+      <a href="replay.html">리플레이 데모</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">언어:</span>
+      <a href="../en/panel.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/panel.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/panel.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/panel.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/panel.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/panel.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/panel.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/panel.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/panel.html" hreflang="ko" lang="ko" aria-current="true">한국어</a>
+      <a href="../tr/panel.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/panel.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/panel.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">모든 언어</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="화면 스타일" data-label-auto="컬러" data-label-classic="클래식" data-label-light="화이트" data-label-dark="블랙">화면 스타일</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="탐색 경로"><a href="index.html">홈</a> / Autopilot Panel</nav>
+      <h1 id="page-title">Autopilot Panel</h1>
+      <p class="lead">autopilot용 실시간 패널로, Claude Code가 채팅 옆에 그려 줍니다. 터미널, 데스크톱 앱, VS Code, Claude 모바일 앱(Remote Control 경유)에서 쓸 수 있습니다.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">선택 부가 기능</li>
+        <li class="tag">네트워크 호출 없음</li>
+        <li class="tag">Claude Code 2.1.330+</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">설치</h2>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot-panel@vobank</code></pre></div>
+      <p><code>autopilot</code> 플러그인 또는 독립 설치한 autopilot과 함께 동작합니다. autopilot이 켜진 프로젝트에서 세션을 시작하면 패널이 저절로 열리며, 언제든 <code>/autopilot-panel</code>로 열 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="shows-title">
+    <div class="wrap">
+      <h2 id="shows-title">표시하는 내용</h2>
+      <ul class="checklist">
+        <li>이 프로젝트에서 autopilot이 켜져 있는지, 어느 세션이 실행을 맡고 있는지, 마감까지 남은 시간.</li>
+        <li>목표, 지금 진행 중인 작업, 마지막으로 끝낸 단계와 진행률을 <code>.claude/autopilot/log.md</code>에서 읽어 옵니다.</li>
+        <li>5시간 및 주간 구독 한도를 막대로 보여 주며, autopilot이 멈추는 임계값과 초기화까지 남은 시간도 표시합니다.</li>
+        <li>임계값(<code>five_hour_limit</code>, <code>weekly_limit</code>, <code>idle_limit</code>)을 바꾸는 버튼으로, 변경 내용은 <code>~/.claude/autopilot.conf</code>에 바로 저장되며 주석과 다른 줄은 그대로 유지됩니다.</li>
+        <li><strong>Stop autopilot</strong> 버튼은 실행을 맡은 세션에만 표시됩니다. 다음 정지 시점에 현재 단계를 마치고, 커밋하고, 요약합니다. 편집 도중에 끊기는 일은 없습니다.</li>
+        <li>실행이 저절로 멈추거나 "Waiting for you"에 항목이 추가될 때 알림을 보냅니다.</li>
+      </ul>
+      <p>표시 문구는 <code>autopilot.conf</code>의 <code>lang=</code>을 따릅니다. 12개 언어를 지원하며 그 외에는 영어로 표시됩니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">접근하는 대상</h2>
+      <p>네트워크 호출은 하지 않습니다. 기록하는 것은 <code>autopilot.conf</code>(임계값 버튼), <code>.claude/autopilot/stop</code>(정지 버튼), <code>~/.claude/autopilot-usage</code>(한도 수치)뿐입니다.</p>
+      <p>소스: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a>(<code>panel/</code> 폴더). <a href="autopilot.html">Autopilot</a>과 <a href="remote.html">폰 앱</a>도 참고하세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="플러그인">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">패널</a></li>
+        <li><a href="remote.html">폰 앱</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">리플레이 데모</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code용 Vobank 플러그인, MIT 라이선스. Anthropic과 무관한 독립 프로젝트입니다.</p>
+    <p>이 사이트에는 쿠키, 트래커, 분석 도구, 외부 글꼴, 외부 스크립트가 없습니다.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">소스 코드와 릴리스는 GitHub에서 확인하세요: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

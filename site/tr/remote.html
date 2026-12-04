@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot Remote, telefon uygulaması · Vobank</title>
+<meta name="description" content="Bir autopilot çalıştırmasını telefonunuzdan izleyin; ona talimat veya durdurma komutu gönderin. Yerel sunucu, bulut yok, hesap yok.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/remote.html">
+<link rel="alternate" hreflang="ru" href="../ru/remote.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/remote.html">
+<link rel="alternate" hreflang="es" href="../es/remote.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/remote.html">
+<link rel="alternate" hreflang="de" href="../de/remote.html">
+<link rel="alternate" hreflang="fr" href="../fr/remote.html">
+<link rel="alternate" hreflang="ja" href="../ja/remote.html">
+<link rel="alternate" hreflang="ko" href="../ko/remote.html">
+<link rel="alternate" hreflang="tr" href="../tr/remote.html">
+<link rel="alternate" hreflang="pl" href="../pl/remote.html">
+<link rel="alternate" hreflang="uk" href="../uk/remote.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Kopyala" data-copied="Kopyalandı">
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Ana menü">
+      <a href="index.html#products">Ürünler</a>
+      <a href="index.html#safety">Güvenlik</a>
+      <a href="index.html#how">Autopilot nasıl çalışır</a>
+      <a href="replay.html">Yeniden oynatma demosu</a>
+      <a href="index.html#faq">SSS</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Dil:</span>
+      <a href="../en/remote.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/remote.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/remote.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/remote.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/remote.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/remote.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/remote.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/remote.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/remote.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/remote.html" hreflang="tr" lang="tr" aria-current="true">TR</a>
+      <a href="../pl/remote.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/remote.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Tüm diller</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Görünüm" data-label-auto="Renkli" data-label-classic="Klasik" data-label-light="Beyaz" data-label-dark="Siyah">Görünüm</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Gezinti yolu"><a href="index.html">Ana sayfa</a> / Autopilot Remote</nav>
+      <h1 id="page-title">Autopilot Remote: telefon uygulaması</h1>
+      <p class="lead">Autopilot'un ne yaptığını izleyin ve telefonunuzdan yönlendirin: geçerli adım, hazırlık, son tarih, abonelik limitleri, sizi bekleyenler, tam günlük. Claude'a bir talimat gönderin veya çalıştırmayı durdurun.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">isteğe bağlı ek bileşen</li>
+        <li class="tag">bulut yok, hesap yok</li>
+        <li class="tag">Python 3.9+, standart kütüphane</li>
+        <li class="tag">Android uygulaması veya herhangi bir telefon tarayıcısı</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Hızlı başlangıç</h2>
+      <ol class="checklist">
+        <li>Claude Code'da kurun:
+          <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot-remote@vobank</code></pre></div>
+        </li>
+        <li>Autopilot'un çalıştığı projede <strong>"start the autopilot phone app"</strong> deyin (veya <code>/autopilot-remote:start</code> çalıştırın). Claude sunucuyu arka planda başlatır.</li>
+        <li>Bilgisayardaki tarayıcıda bir eşleştirme sayfası açılır. QR kodunu telefon kamerasıyla tarayın.</li>
+      </ol>
+      <p class="note">Telefon, bilgisayarla aynı Wi-Fi ağında olmalı veya ikisi de Tailscale üzerinde olmalıdır.</p>
+      <p>Arayüz 12 dilde, telefonun diline göre seçilir; açık ve koyu tema.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="do-title">
+    <div class="wrap">
+      <h2 id="do-title">Neler yapabilirsiniz</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Telefonda</th><th scope="col">Bilgisayarda ne olur</th></tr></thead>
+          <tbody>
+            <tr><td>Durumu görme</td><td>Autopilot bayrağını, <code>log.md</code> dosyasını ve limit değerlerini okur.</td></tr>
+            <tr><td>Talimat gönderme</td><td>Proje dışına tek bir mesaj dosyası yazar. Sahibi olan oturumun Stop hook'u, bir sonraki durmasında bunu Claude'a sizden gelen bir mesaj olarak iletir.</td></tr>
+            <tr><td>Durdurma</td><td>Panelin Durdur düğmesinin kullandığı aynı dosyayı, <code>.claude/autopilot/stop</code> dosyasını yazar. Claude geçerli adımı bitirir, commit eder ve özetler.</td></tr>
+            <tr><td>Günlüğü açma</td><td><code>log.md</code> dosyasını gösterir (son 64 KB'a kadar).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Autopilot'ta olmayan bir oturumla konuşmak için resmî Claude uygulamasındaki Remote Control'ü kullanın. Autopilot Remote onu tek bakışta görülen bir gösterge paneliyle tamamlar ve telefonda Claude hesabı olmadan çalışır.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-title">
+    <div class="wrap">
+      <h2 id="sec-title">Güvenlik</h2>
+      <ul class="checklist">
+        <li><strong>İmzalı istekler, ağda token yok.</strong> 256 bitlik token eşleştirme QR kodu üzerinden bir kez paylaşılır; bundan sonra her API çağrısı 120 sn geçerli ve bir kez kabul edilen bir HMAC-SHA256 imzası taşır.</li>
+        <li><strong>Yerel ağda şifrelenmez.</strong> Durum, günlük metni ve talimatlarınız düz HTTP olarak iletilir ve Wi-Fi'yi dinleyen biri tarafından okunabilir. Evden uzakta veya güvenmediğiniz ağlarda Tailscale kullanın. Sunucuyu asla genel internete açmayın.</li>
+        <li><strong>Dar erişim.</strong> Sunucu yalnızca mesaj dosyalarını ve stop dosyasını yazar, asla komut çalıştırmaz. Token'a sahip olan herkes Claude'a talimat verebilir: eşleştirme sayfasını bir parola gibi ele alın. <code>--new-token</code> tüm telefonların erişimini iptal eder.</li>
+      </ul>
+      <p>Kaynak: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a> (<code>remote/</code> klasörü). Android APK'sı o deponun GitHub Releases bölümüne eklenmiştir.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Ürünler">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Telefon uygulaması</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Yeniden oynatma demosu</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code için Vobank eklentileri, MIT lisanslı. Bağımsız bir proje; Anthropic ile bağlantısı yoktur.</p>
+    <p>Bu sitede çerez, izleyici, analiz aracı, harici yazı tipi veya betik yoktur.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">GitHub'da kaynak kod ve sürümler: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

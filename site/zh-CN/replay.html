@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>飞行记录仪回放演示 · Vobank</title>
+<meta name="description" content="计划中的 autopilot 运行回放,以一份合成示例展示。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/replay.html">
+<link rel="alternate" hreflang="ru" href="../ru/replay.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/replay.html">
+<link rel="alternate" hreflang="es" href="../es/replay.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/replay.html">
+<link rel="alternate" hreflang="de" href="../de/replay.html">
+<link rel="alternate" hreflang="fr" href="../fr/replay.html">
+<link rel="alternate" hreflang="ja" href="../ja/replay.html">
+<link rel="alternate" hreflang="ko" href="../ko/replay.html">
+<link rel="alternate" hreflang="tr" href="../tr/replay.html">
+<link rel="alternate" hreflang="pl" href="../pl/replay.html">
+<link rel="alternate" hreflang="uk" href="../uk/replay.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/replay.js" defer></script>
+</head>
+<body data-copy="复制" data-copied="已复制">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="主菜单">
+      <a href="index.html#products">产品</a>
+      <a href="index.html#safety">安全</a>
+      <a href="index.html#how">Autopilot 如何工作</a>
+      <a href="replay.html" aria-current="page">回放演示</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">语言：</span>
+      <a href="../en/replay.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/replay.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/replay.html" hreflang="zh-CN" lang="zh-CN" aria-current="true">中文</a>
+      <a href="../es/replay.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/replay.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/replay.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/replay.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/replay.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/replay.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/replay.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/replay.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/replay.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">全部语言</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外观" data-label-auto="彩色" data-label-classic="经典" data-label-light="白色" data-label-dark="黑色">外观</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="index.html">首页</a> / 回放演示</nav>
+      <h1 id="page-title">飞行记录仪回放(计划中)</h1>
+      <p class="lead">构想:逐步回放一次 autopilot 运行,包括它的阶段、门禁、提交、评审发现、手机指令和限额。飞行记录仪尚未实现。本页展示回放可能的样子。</p>
+      <div class="sample-banner" role="note">
+        <p><strong>示例运行。</strong>下面的一切都是为本演示手写的合成数据。它不是真实的项目、运行、人或电脑,其中的数字是为说明而虚构的。</p>
+        <p id="replay-notice"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="player-title">
+    <div class="wrap">
+      <h2 id="player-title">示例:<span id="replay-goal">一个小型命令行笔记应用</span></h2>
+      <div id="replay" data-src="../assets/replay/sample-run.json" data-play="播放" data-pause="暂停">
+        <noscript><p class="note">回放播放器需要 JavaScript。原始示例在这里:<a href="../assets/replay/sample-run.json">sample-run.json</a>。</p></noscript>
+        <p id="replay-error" class="note note-warn" hidden>无法加载示例。请通过本地 Web 服务器打开本站(见 README:<code>python -m http.server</code>),而不是作为文件打开。原始示例:<a href="../assets/replay/sample-run.json">sample-run.json</a>。</p>
+        <div id="replay-controls" hidden>
+          <div class="replay-controls" role="group" aria-label="回放控制">
+            <button type="button" id="replay-play" aria-pressed="false">播放</button>
+            <button type="button" id="replay-prev">上一步</button>
+            <button type="button" id="replay-next">下一步</button>
+            <button type="button" id="replay-reset">回到开头</button>
+            <label for="replay-speed">速度</label>
+            <select id="replay-speed">
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+          <label for="replay-scrub" class="visually-hidden">运行中的位置</label>
+          <input type="range" id="replay-scrub" class="replay-scrub" min="0" max="0" step="1" value="0">
+          <div class="replay">
+            <div class="replay-panel">
+              <h3>此步骤的状态</h3>
+              <p>步骤:<strong id="replay-phase"></strong> · 自开始起的时间 <strong id="replay-clock"></strong></p>
+              <div class="meter">
+                <div class="meter-label"><span>对照 bar 的就绪度</span><span id="replay-ready-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill" id="replay-ready-fill"></div></div>
+              </div>
+              <div class="meter">
+                <div class="meter-label"><span>已用 5 小时限额(autopilot 在 70% 时停止)</span><span id="replay-limit-text"></span></div>
+                <div class="meter-bar" aria-hidden="true"><div class="meter-fill limit" id="replay-limit-fill"></div></div>
+              </div>
+              <p class="visually-hidden" id="replay-live" aria-live="polite"></p>
+            </div>
+            <div class="replay-panel">
+              <h3>已记录的事件</h3>
+              <ol class="replay-log" id="replay-log" tabindex="0" aria-label="截至此步骤已记录的事件"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">展示真实回放之前</h2>
+      <p>真实的运行日志包含路径、用户名和机器名,可能还有电子邮件或令牌。这些内容一律不会放到本站。每份回放或日志都要先经过脱敏工具,再由所有者审阅差异(diff):</p>
+      <div class="codeblock"><pre><code>python tools/redact.py run.json --preview
+python tools/redact.py run.json -o site/assets/replay/run.json</code></pre></div>
+      <p>该工具会把绝对路径、用户名、电子邮件、令牌和密钥、IP 地址以及会话 id 替换为 <code>&lt;path&gt;</code>、<code>&lt;user&gt;</code> 之类的占位符。它是一道安全网,而不是保证:结果仍需由人来阅读。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="产品">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">面板</a></li>
+        <li><a href="remote.html">手机应用</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">回放演示</a></li>
+      </ul>
+    </nav>
+    <p>面向 Claude Code 的 Vobank 插件,MIT 许可。独立项目,与 Anthropic 无关联。</p>
+    <p>本站没有 cookie、跟踪器、分析工具、外部字体或脚本。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">源代码与发布版本见 GitHub:github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

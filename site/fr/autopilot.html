@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot pour Claude Code · Vobank</title>
+<meta name="description" content="Autopilot transforme Claude Code en une boucle d'ingénierie qui conçoit d'abord, construit des tranches vérifiées, obtient une relecture indépendante et travaille jusqu'à ce que vous l'éteigniez.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/autopilot.html">
+<link rel="alternate" hreflang="ru" href="../ru/autopilot.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/autopilot.html">
+<link rel="alternate" hreflang="es" href="../es/autopilot.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/autopilot.html">
+<link rel="alternate" hreflang="de" href="../de/autopilot.html">
+<link rel="alternate" hreflang="fr" href="../fr/autopilot.html">
+<link rel="alternate" hreflang="ja" href="../ja/autopilot.html">
+<link rel="alternate" hreflang="ko" href="../ko/autopilot.html">
+<link rel="alternate" hreflang="tr" href="../tr/autopilot.html">
+<link rel="alternate" hreflang="pl" href="../pl/autopilot.html">
+<link rel="alternate" hreflang="uk" href="../uk/autopilot.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Copier" data-copied="Copié">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Menu principal">
+      <a href="index.html#products">Produits</a>
+      <a href="index.html#safety">Sécurité</a>
+      <a href="index.html#how">Comment fonctionne autopilot</a>
+      <a href="replay.html">Démo de relecture</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Langue :</span>
+      <a href="../en/autopilot.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/autopilot.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/autopilot.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/autopilot.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/autopilot.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/autopilot.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/autopilot.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      <a href="../ja/autopilot.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/autopilot.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/autopilot.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/autopilot.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/autopilot.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Toutes les langues</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Apparence" data-label-auto="Couleur" data-label-classic="Classique" data-label-light="Blanc" data-label-dark="Noir">Apparence</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / Autopilot</nav>
+      <h1 id="page-title">Autopilot pour Claude Code</h1>
+      <p class="lead">Transformez Claude Code en une équipe d'ingénierie senior qui travaille jusqu'à ce que vous l'éteigniez. Autopilot planifie l'architecture avant d'écrire du code, construit par tranches verticales vérifiées, exécute vos quality gates à chaque changement, fait appel à un relecteur indépendant qui démonte le travail et continue pendant des heures.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">skill + Stop hook + ligne d'état</li>
+        <li class="tag">nécessite bash</li>
+        <li class="tag">git facultatif (point de retour)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Installation</h2>
+      <p>Dans Claude Code :</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot@vobank</code></pre></div>
+      <p>Depuis un shell :</p>
+      <div class="codeblock"><pre><code>claude plugin marketplace add Vobank/claude-code-autopilot &amp;&amp; claude plugin install autopilot@vobank</code></pre></div>
+      <p>Ouvrez ensuite n'importe quel projet et tapez <code>enable autopilot for 1 hour</code>. Vous voyez "Autopilot is on", puis les étapes de l'exécution et une ligne d'état comme <code>5h: 23% · week: 41% · ▶ autopilot</code>. Il s'arrête de lui-même au bout d'une heure ; pour l'éteindre plus tôt, envoyez <code>turn off autopilot</code> dans un message à part (un simple <code>stop</code> ne fait que mettre en pause ; votre message suivant le relance).</p>
+      <p><strong>Prérequis :</strong> Claude Code avec prise en charge des plugins ; bash (intégré à macOS et Linux ; sous Windows, Git for Windows) ; git est facultatif. Les règles de limites exigent une connexion claude.ai Pro ou Max.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="run-title">
+    <div class="wrap">
+      <h2 id="run-title">À quoi ressemble une exécution</h2>
+      <ol class="checklist">
+        <li><strong>Explorer.</strong> Lit le code, lance le build et les tests, compare 2 à 3 projets similaires, détecte les quality gates de votre stack.</li>
+        <li><strong>Bar.</strong> Écrit 10 à 30 critères vérifiables d'un produit terminé : "chaque formulaire affiche une erreur claire en cas de saisie invalide", et non "bonne interface".</li>
+        <li><strong>Architecture</strong>, proportionnée au projet : attributs de qualité hiérarchisés, composants, risques et au moins deux vraies options pour chaque décision difficile à inverser.</li>
+        <li><strong>Pre-mortem.</strong> "Dans trois mois, des ingénieurs seniors démontent ce travail : que disent-ils ?" Chaque réponse devient un point du plan.</li>
+        <li><strong>Walking skeleton, puis tranches verticales.</strong> Chaque tranche reçoit une micro-conception et doit respecter la Definition of Done avant son commit.</li>
+        <li><strong>Relecture stricte</strong> dès que le plan se vide et toutes les quelques heures. Quand deux relectures strictes de suite ne trouvent que des broutilles, le produit est terminé pour son périmètre et autopilot s'éteint de lui-même.</li>
+      </ol>
+      <p>Tout est consigné dans <code>.claude/autopilot/log.md</code> : objectif, bar, gates, plan, estimations, décisions à revoir, ce qui vous attend. Le journal survit à la compaction du contexte. <a href="index.html#how">Voir le schéma</a> ou <a href="replay.html">un exemple d'exécution synthétique</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="use-title">
+    <div class="wrap">
+      <h2 id="use-title">Ce que vous dites</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Commande</th><th scope="col">Ce qui se passe</th></tr></thead>
+          <tbody>
+            <tr><td><code>enable autopilot</code></td><td>Démarre. S'il existe un journal, reprend là où il s'était arrêté.</td></tr>
+            <tr><td><code>autopilot for 3 hours</code></td><td>Démarre avec une échéance ; le hook l'éteint à l'heure.</td></tr>
+            <tr><td>Échap → <code>how much is left?</code></td><td>Maturité en %, heures restantes sous forme de fourchette, ce qui vous attend, limites. Le travail continue.</td></tr>
+            <tr><td>Échap → <code>stop</code></td><td>Met seulement la réponse en pause : autopilot reste actif et votre message suivant le relance.</td></tr>
+            <tr><td><code>turn off autopilot</code> (le message entier) ou <code>/autopilot:stop</code></td><td>Enregistre, commite et résume ; écrit un dossier de relecture avec une description de PR prête à coller.</td></tr>
+            <tr><td><code>/autopilot:doctor</code></td><td>Vérifie l'installation et propose une correction pour chaque problème. Ne modifie rien.</td></tr>
+            <tr><td><code>roll everything back</code></td><td>Montre ce qui serait perdu puis, après votre confirmation, ramène la branche propre à l'exécution au tag de départ.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Les formulations sans le mot "autopilot" ("do it yourself", "work on your own") ne le démarrent pas.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Sécurité</h2>
+      <ul class="checklist">
+        <li><strong>Rien d'irréversible.</strong> Pas de push, de déploiement, de suppressions hors du projet, d'achats ni de messages. Ces étapes atterrissent dans "Waiting for you".</li>
+        <li><strong>Retour en arrière et branche.</strong> Crée la branche <code>autopilot/YYYYMMDD-HHMM</code>, y commite vos modifications non commitées des fichiers suivis, pose un tag au départ. Votre branche reste intacte. Chaque étape est son propre commit local, limité aux fichiers qu'autopilot a modifiés.</li>
+        <li><strong>Isolation (sur demande).</strong> Avec <code>isolation=worktree</code>, il travaille dans un git worktree à part, ce qui vous permet de continuer à coder pendant ce temps.</li>
+        <li><strong>Limites.</strong> Ne démarre pas à 70 % de la limite de 5 heures ; demande avant d'entamer la limite hebdomadaire.</li>
+        <li><strong>Protection contre le surplace.</strong> Trois tentatives d'arrêt de suite sans progrès l'éteignent. Il s'éteint aussi de lui-même quand le produit est terminé pour son périmètre : après une relecture stricte consignée qui ne trouve que des broutilles.</li>
+        <li><strong>Règles d'honnêteté.</strong> Affaiblir des tests ou des gates, cocher des cases sans vérification et gonfler la maturité sont explicitement interdits.</li>
+      </ul>
+      <h3>Réglages qu'il modifie</h3>
+      <p><code>~/.claude/settings.json</code> (ligne d'état) et le <code>.claude/settings.local.json</code> du projet (la limite de blocages du Stop hook). Le <code>.claude/settings.json</code> partagé d'un projet n'est jamais modifié. <code>remove autopilot completely</code> annule tout.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">Limites</h2>
+      <ul class="checklist">
+        <li>L'activation est décidée par Claude à partir de la description du skill : très fiable, mais c'est une instruction, pas un verrou.</li>
+        <li>Le tout premier lancement peut s'arrêter après environ 8 tours, car le réglage de la limite de blocages ne s'applique qu'aux nouvelles sessions : <code>claude --continue</code> reprend.</li>
+        <li>Les pourcentages de limites arrivent par la ligne d'état ou le panneau ; un seuil peut donc se déclencher une étape trop tard.</li>
+        <li>Un seul autopilot à la fois par dossier de projet.</li>
+        <li>L'évaluation à ce jour est un signal précoce : 0,80 avec le plugin contre 0,20 sans, sur une tâche où l'architecture passe d'abord, n=1 par configuration. Pas un benchmark.</li>
+      </ul>
+      <p>Compléments : <a href="panel.html">Autopilot Panel</a> et <a href="remote.html">Autopilot Remote</a>. Code source et README complet : <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Produits">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panneau</a></li>
+        <li><a href="remote.html">Application mobile</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Démo de relecture</a></li>
+      </ul>
+    </nav>
+    <p>Plugins Vobank pour Claude Code, sous licence MIT. Un projet indépendant, non affilié à Anthropic.</p>
+    <p>Pas de cookies, de traceurs, d'analyses, de polices ni de scripts externes sur ce site.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Code source et versions sur GitHub : github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

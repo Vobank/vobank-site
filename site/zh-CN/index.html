@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>面向 Claude Code 的 Vobank 插件</title>
+<meta name="description" content="Autopilot、它的面板和手机应用、fresh-web 与 claude-arms:这些插件让 Claude Code 连续工作数小时、读取最新的网络内容,并使用一个用完即弃的桌面,全部在本地运行,没有遥测。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="ja" href="../ja/index.html">
+<link rel="alternate" hreflang="ko" href="../ko/index.html">
+<link rel="alternate" hreflang="tr" href="../tr/index.html">
+<link rel="alternate" hreflang="pl" href="../pl/index.html">
+<link rel="alternate" hreflang="uk" href="../uk/index.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="复制" data-copied="已复制">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="主菜单">
+      <a href="#products">产品</a>
+      <a href="#safety">安全</a>
+      <a href="#how">Autopilot 如何工作</a>
+      <a href="replay.html">回放演示</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">语言：</span>
+      <a href="../en/index.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/index.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/index.html" hreflang="zh-CN" lang="zh-CN" aria-current="true">中文</a>
+      <a href="../es/index.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/index.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/index.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/index.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/index.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/index.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/index.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/index.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">全部语言</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外观" data-label-auto="彩色" data-label-classic="经典" data-label-light="白色" data-label-dark="黑色">外观</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <span class="eyebrow">Claude Code 插件</span>
+      <h1 id="hero-title">让 Claude Code 连续工作数小时,停止按钮始终在你手中。</h1>
+      <p class="lead">Vobank 是一个小型的 Claude Code 插件家族。Autopilot 先设计再写代码,并一直工作到你把它关掉;面板和手机应用让你查看并掌控它;fresh-web 为 Claude 提供带引用的最新网络内容;claude-arms 则让它在一个用完即弃的 Windows 桌面里拥有手和眼睛。一切都在你的电脑上运行:没有遥测,网络搜索不需要 API 密钥,也不会替你推送或部署任何东西。</p>
+      <ul class="hero-points">
+        <li><strong>一直工作到你关掉为止</strong>由 Stop hook 保持会话不中断。说“turn off autopilot”即可干净地结束;单独一句“stop”只是暂停。</li>
+        <li><strong>先架构,后代码</strong>书面的 bar、ADR、经过验证的切片,以及独立的评审者。</li>
+        <li><strong>默认本地</strong>中间没有云服务。Autopilot 只在本地提交,从不推送。</li>
+        <li><strong>如实说明状态</strong>就绪度对照书面的 bar 衡量。实验性的部分会明确标注。</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#install">安装</a>
+        <a class="btn btn-secondary" href="replay.html">查看示例运行</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">安装</h2>
+      <p>在 Claude Code 中,先添加一次共用的 <code>vobank</code> marketplace,再安装你需要的插件。先装 Autopilot:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot@vobank</code></pre></div>
+      <p>然后打开任意项目,输入 <code>enable autopilot for 1 hour</code>。一小时后它会自行停止;如需提前关闭,请把 <code>turn off autopilot</code> 作为单独一条消息发送(单独的 <code>stop</code> 只是暂停)。</p>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <h2 id="products-title">五个插件,一个 marketplace</h2>
+      <p class="lead">五个插件都从同一个 <code>vobank</code> marketplace 安装,均采用 MIT 许可。</p>
+      <div class="cards">
+        <article class="card">
+          <h3><a href="autopilot.html">Autopilot</a></h3>
+          <div><span class="tag">skill + Stop hook</span></div>
+          <p>把 Claude Code 变成一支一直工作到你关掉为止的资深工程团队:架构优先、经过验证的垂直切片、每次改动都过质量门禁,并有独立的评审者。</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot@vobank</code></pre></div>
+          <a class="more" href="autopilot.html">了解 Autopilot</a>
+        </article>
+        <article class="card">
+          <h3><a href="panel.html">Autopilot Panel</a></h3>
+          <div><span class="tag">可选</span><span class="tag">无网络调用</span></div>
+          <p>聊天旁边的实时窗格:当前步骤、就绪度、限额条、截止时间、阈值按钮和停止按钮。通过 Remote Control,也可在 Claude 手机应用中使用。</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot-panel@vobank</code></pre></div>
+          <a class="more" href="panel.html">了解面板</a>
+        </article>
+        <article class="card">
+          <h3><a href="remote.html">Autopilot Remote</a></h3>
+          <div><span class="tag">可选</span><span class="tag">无云端,无账号</span></div>
+          <p>在手机上查看 autopilot 的运行,向它发送指令或将其关闭。一个小型本地服务器,加上 Android 应用或任意手机浏览器。</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot-remote@vobank</code></pre></div>
+          <a class="more" href="remote.html">了解手机应用</a>
+        </article>
+        <article class="card">
+          <h3><a href="fresh-web.html">fresh-web</a></h3>
+          <div><span class="tag">MCP 服务器</span><span class="tag">无需 API 密钥</span></div>
+          <p>带引用的最新网络访问:<code>web_search</code>、<code>web_read</code> 和 <code>web_research</code>。仅用 Python 标准库,无账号,无遥测。</p>
+          <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
+          <a class="more" href="fresh-web.html">了解 fresh-web</a>
+        </article>
+        <article class="card">
+          <h3><a href="arms.html">claude-arms</a></h3>
+          <div><span class="tag">Windows</span><span class="tag">已在沙盒中验证</span></div>
+          <p>让 Claude 在用完即弃的 Windows Sandbox 桌面中截屏、操作鼠标、键盘和窗口,你仍可继续使用自己的鼠标和键盘。</p>
+          <div class="codeblock"><pre><code>/plugin install arms@vobank</code></pre></div>
+          <a class="more" href="arms.html">了解 claude-arms</a>
+        </article>
+      </div>
+      <p>每条安装命令都假定已先添加 marketplace:<code>/plugin marketplace add Vobank/claude-code-autopilot</code>。</p>
+    </div>
+  </section>
+
+  <section id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">安全与隐私</h2>
+      <p class="lead">按各插件 README 的说明,列出它做什么、不做什么。存在薄弱环节的地方也会列出。</p>
+      <div class="grid-2">
+        <div>
+          <h3>Autopilot</h3>
+          <ul class="checklist">
+            <li>在自己的分支 <code>autopilot/…</code> 上工作并打起始标签;你的分支不受影响。<code>roll everything back</code> 会回到该标签。</li>
+            <li>只做本地提交。不 push、不部署、不购买、不发消息:这类步骤会记入“Waiting for you”。</li>
+            <li>不使用你的真实账号、API 密钥、付费 API 或生产系统。</li>
+            <li>在 5 小时限额用到 70% 时停止,使用每周限额之前会先询问。</li>
+            <li>Stop hook 只读取几个小的状态文件,从不执行其内容,也从不访问网络。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>面板和手机应用</h3>
+          <ul class="checklist">
+            <li>面板不发起网络调用;它只写入自己的配置、一个 stop 文件和限额数值。</li>
+            <li>手机应用只与你自己电脑上的服务器通信:无云端,无账号。</li>
+            <li>每个手机请求都带 HMAC 签名;令牌从不在网络上传输。</li>
+            <li><strong>薄弱环节:</strong>在局域网中,流量是明文 HTTP,同一 Wi-Fi 下的人可以读取。离开家时请使用 Tailscale(加密)。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>fresh-web</h3>
+          <ul class="checklist">
+            <li>无遥测,无账号,无需 API 密钥。</li>
+            <li>网页内容按不可信内容包装,清除不可见字符,并标记疑似提示注入(prompt injection)。</li>
+            <li>屏蔽私有网络地址;遵守 <code>robots.txt</code>。</li>
+            <li><strong>注意:</strong>你的查询文本会发送给它使用的搜索引擎(列在其 README 中)。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>claude-arms</h3>
+          <ul class="checklist">
+            <li>默认在用完即弃的 Windows Sandbox(或虚拟机)中工作。</li>
+            <li>只有在你启用,并在同意窗口中用真实鼠标点击 Allow 之后,才会使用你的真实桌面。</li>
+            <li>屏幕角落与热键的故障保护,主机上禁止使用 shell,并有审计日志。</li>
+            <li><strong>已实机验证:</strong>在 Windows Sandbox 中端到端运行(2026 年 11 月)。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">本站自身不从其他服务器加载任何内容:没有 cookie、跟踪器、分析工具、外部字体或脚本。浏览器中保存的唯一内容是你选择的主题。</p>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Autopilot 如何工作</h2>
+      <p class="lead">先设计,再做小而经过验证的步骤,然后由评审者设法挑出问题。Stop hook 让循环一直进行,直到出现真正的停止理由。</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 360 736" role="img" aria-labelledby="dg-title dg-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="dg-title">Autopilot 循环</title>
+          <desc id="dg-desc">调研、撰写 bar、设计架构、做 pre-mortem,并搭建 walking skeleton。接着是垂直切片,每个切片在提交前都有测试和门禁,再加一次严格的独立评审,其发现会回流到计划中。当连续两次严格评审只发现细枝末节(nit,且最后一次已记录)时,产品就其范围而言已完成,autopilot 会自行关闭。在整个过程中,Stop hook 会把 Claude 送回去继续工作,除非你已将其关闭、截止时间已过、5 小时限额已达 70%,或连续三次停止都没有进展。</desc>
+          <g>
+            <rect class="dg-box" x="12" y="12" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="32">1 · 调研</text>
+            <text class="dg-sub" x="26" y="49">阅读代码,运行测试</text>
+            <rect class="dg-box" x="12" y="74" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="94">2 · Bar</text>
+            <text class="dg-sub" x="26" y="111">10–30 条可检查的标准</text>
+            <rect class="dg-box" x="12" y="136" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="156">3 · 架构</text>
+            <text class="dg-sub" x="26" y="173">带真实备选方案的 ADR</text>
+            <rect class="dg-box" x="12" y="198" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="218">4 · Pre-mortem</text>
+            <text class="dg-sub" x="26" y="235">每条批评 → 一项计划</text>
+            <rect class="dg-box" x="12" y="260" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="280">5 · Walking skeleton</text>
+            <text class="dg-sub" x="26" y="297">一条命令:构建、测试、lint</text>
+            <rect class="dg-box-accent" x="12" y="322" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="342">6 · 垂直切片</text>
+            <text class="dg-sub" x="26" y="359">设计 → 测试 → 门禁 → 提交</text>
+            <rect class="dg-box-accent" x="12" y="384" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="404">7 · 严格评审</text>
+            <text class="dg-sub" x="26" y="421">一个全新的 agent 设法挑错</text>
+            <rect class="dg-box" x="12" y="446" width="230" height="46" rx="10" stroke-dasharray="5 4"/>
+            <text class="dg-title" x="26" y="466">连续两次只有 nit?</text>
+            <text class="dg-sub" x="26" y="483">否:提高 bar,继续</text>
+            <rect class="dg-box" x="12" y="508" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="528">就其范围而言已完成</text>
+            <text class="dg-sub" x="26" y="545">自行关闭并说明</text>
+          </g>
+          <g>
+            <path class="dg-line" d="M127 58V68M127 120V130M127 182V192M127 244V254M127 306V316M127 368V378M127 430V440M127 492V502"/>
+            <path class="dg-arrow" d="M122 67h10l-5 6zM122 129h10l-5 6zM122 191h10l-5 6zM122 253h10l-5 6zM122 315h10l-5 6zM122 377h10l-5 6zM122 439h10l-5 6zM122 501h10l-5 6z"/>
+            <text class="dg-label" x="134" y="503">是</text>
+          </g>
+          <g>
+            <path class="dg-loop" d="M242 469H290V345H250M242 407H290"/>
+            <path class="dg-arrow-accent" d="M249 340v10l-7-5z"/>
+            <text class="dg-label" x="296" y="392">回到</text>
+            <text class="dg-label" x="296" y="407">切片</text>
+          </g>
+          <g>
+            <rect class="dg-box-accent" x="12" y="576" width="336" height="150" rx="10"/>
+            <text class="dg-title" x="26" y="598">Stop hook</text>
+            <text class="dg-sub" x="26" y="618">每当 Claude 试图结束本轮,</text>
+            <text class="dg-sub" x="26" y="636">它就把 Claude 送回去继续工作,除非:</text>
+            <text class="dg-sub" x="26" y="656">• 你已将其关闭(消息、面板、手机)</text>
+            <text class="dg-sub" x="26" y="674">• 截止时间已过</text>
+            <text class="dg-sub" x="26" y="692">• 5 小时限额已达 70%</text>
+            <text class="dg-sub" x="26" y="710">• 连续 3 次停止都没有进展</text>
+          </g>
+        </svg>
+        <figcaption>一切都记录在 <code>.claude/autopilot/log.md</code> 中,它能在上下文压缩后保留;下一次运行从这里继续。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="replay-teaser" aria-labelledby="replay-title">
+    <div class="wrap">
+      <h2 id="replay-title">计划中:飞行记录仪</h2>
+      <p>逐步回放一次 autopilot 运行:阶段、门禁、提交、评审发现、手机指令和限额。目前尚未实现。演示使用一份<strong>合成的示例运行</strong>来展示这一想法;任何真实回放在展示之前都会先做脱敏处理。</p>
+      <p><a class="btn btn-secondary" href="replay.html">打开示例回放</a></p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">常见问题</h2>
+      <details>
+        <summary>要花多少钱?</summary>
+        <p>这些插件采用 MIT 许可。Autopilot 在你的 Claude Code 订阅内运行并关注其限额:在 5 小时限额用到 70% 时停止,使用每周限额之前会先询问。限额规则需要 claude.ai Pro 或 Max 登录,因为只有这样 Claude Code 才会报告限额用量。</p>
+      </details>
+      <details>
+        <summary>autopilot 会推送、部署或删除我的工作吗?</summary>
+        <p>不会。它在自己的 <code>autopilot/…</code> 分支上工作,只做本地提交,从不推送。推送、部署、删除项目之外的内容、购买和发消息都会记入日志中的“Waiting for you”。说 <code>roll everything back</code> 即可回到起始标签。</p>
+      </details>
+      <details>
+        <summary>如何停止它?</summary>
+        <p>把 <code>turn off autopilot</code> 作为单独一条消息发送(或运行 <code>/autopilot:stop</code>)。它会保存、提交并总结。单独的 <code>stop</code> 只是暂停:autopilot 仍保持开启,你的下一条消息会让它继续。面板和手机应用都有停止按钮,会在下一步把它关闭。带截止时间的运行(<code>autopilot for 3 hours</code>)会按时自行关闭。</p>
+      </details>
+      <details>
+        <summary>会不会不小心启动 autopilot?</summary>
+        <p>不含“autopilot”一词的说法(“do it yourself”“work on your own”)不会启动它。是否激活由 Claude 根据 skill 描述判断:可靠,但它是一条指令,不是一把锁。误启动很容易发现(“Autopilot is on”),并且可以停止。</p>
+      </details>
+      <details>
+        <summary>这些内容会把我的数据发到别处吗?</summary>
+        <p>Autopilot 的 Stop hook 和面板不发起网络调用。手机应用只与你自己电脑上的服务器通信。fresh-web 会把你的搜索查询发送给它使用的搜索引擎,并抓取你要求的页面。claude-arms 的审计日志保存在本地。</p>
+      </details>
+      <details>
+        <summary>支持哪些系统?</summary>
+        <p>Autopilot 需要 bash(macOS 和 Linux 内置;Windows 上需要 Git for Windows)。fresh-web 需要 Python 3.9+,也可用于其他 MCP 客户端。claude-arms 仅支持 Windows:Windows Sandbox 需要 Windows 10/11 专业版、企业版或教育版;Windows 家庭版请使用虚拟机。</p>
+      </details>
+      <details>
+        <summary>claude-arms 可以用了吗?</summary>
+        <p>它已在 Windows Sandbox 中端到端实机运行(2026 年 11 月),并有单元测试覆盖;主机模式在一台真实电脑上检查过。</p>
+      </details>
+      <details>
+        <summary>本站的回放是真实运行吗?</summary>
+        <p>不是。它是手写的合成示例,并已如此标注。飞行记录仪仍在计划中。在展示任何真实回放或日志之前,会先用脱敏工具清除路径、用户名、电子邮件和令牌,再由所有者审阅结果。</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="产品">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">面板</a></li>
+        <li><a href="remote.html">手机应用</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">回放演示</a></li>
+      </ul>
+    </nav>
+    <p>面向 Claude Code 的 Vobank 插件,MIT 许可。独立项目,与 Anthropic 无关联。</p>
+    <p>本站没有 cookie、跟踪器、分析工具、外部字体或脚本。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">源代码与发布版本见 GitHub:github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

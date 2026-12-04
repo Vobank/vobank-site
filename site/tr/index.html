@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Claude Code için Vobank eklentileri</title>
+<meta name="description" content="Autopilot, paneli ve telefon uygulaması, fresh-web ve claude-arms: Claude Code'un saatlerce çalışmasını, güncel web'i okumasını ve atılabilir bir masaüstünü kullanmasını sağlayan eklentiler; yerel çalışır, telemetri yoktur.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="ja" href="../ja/index.html">
+<link rel="alternate" hreflang="ko" href="../ko/index.html">
+<link rel="alternate" hreflang="tr" href="../tr/index.html">
+<link rel="alternate" hreflang="pl" href="../pl/index.html">
+<link rel="alternate" hreflang="uk" href="../uk/index.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Kopyala" data-copied="Kopyalandı">
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Ana menü">
+      <a href="#products">Ürünler</a>
+      <a href="#safety">Güvenlik</a>
+      <a href="#how">Autopilot nasıl çalışır</a>
+      <a href="replay.html">Yeniden oynatma demosu</a>
+      <a href="#faq">SSS</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Dil:</span>
+      <a href="../en/index.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/index.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/index.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/index.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/index.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/index.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/index.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/index.html" hreflang="tr" lang="tr" aria-current="true">TR</a>
+      <a href="../pl/index.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/index.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Tüm diller</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Görünüm" data-label-auto="Renkli" data-label-classic="Klasik" data-label-light="Beyaz" data-label-dark="Siyah">Görünüm</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <span class="eyebrow">Claude Code için eklentiler</span>
+      <h1 id="hero-title">Claude Code saatlerce çalışsın. Durdurma düğmesi sizin elinizde kalsın.</h1>
+      <p class="lead">Vobank, Claude Code için küçük bir eklenti ailesidir. Autopilot kod yazmadan önce tasarlar ve siz kapatana kadar çalışmayı sürdürür; bir panel ve bir telefon uygulaması onu izlemenizi ve yönlendirmenizi sağlar; fresh-web, Claude'a kaynak göstererek güncel web erişimi verir; claude-arms ise ona atılabilir bir Windows masaüstünde eller ve gözler kazandırır. Her şey kendi bilgisayarınızda çalışır: telemetri yok, web araması için API anahtarı yok, sizin yerinize hiçbir şey push edilmez veya dağıtılmaz.</p>
+      <ul class="hero-points">
+        <li><strong>Siz kapatana kadar çalışır</strong>Bir Stop hook oturumu açık tutar. «turn off autopilot» deyin, temiz biçimde sona erer; tek başına «stop» yalnızca duraklatır.</li>
+        <li><strong>Koddan önce mimari</strong>Yazılı bir bar, ADR'ler, doğrulanmış dilimler ve bağımsız bir gözden geçirici.</li>
+        <li><strong>Varsayılan olarak yerel</strong>Arada bulut hizmeti yok. Autopilot yerelde commit eder ve asla push etmez.</li>
+        <li><strong>Durum konusunda dürüst</strong>Hazırlık, yazılı bir bara göre ölçülür. Deneysel bölümler öyle olduğu belirtilerek etiketlenir.</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#install">Kurulum</a>
+        <a class="btn btn-secondary" href="replay.html">Örnek bir çalıştırmayı gör</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Kurulum</h2>
+      <p>Claude Code'da ortak <code>vobank</code> marketplace'ini bir kez ekleyin, sonra istediğiniz eklentileri kurun. Önce Autopilot:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot@vobank</code></pre></div>
+      <p>Ardından herhangi bir projeyi açın ve <code>enable autopilot for 1 hour</code> yazın. Bir saat sonra kendiliğinden durur; daha erken kapatmak için <code>turn off autopilot</code> ifadesini tek başına bir mesaj olarak gönderin (tek başına <code>stop</code> yalnızca duraklatır).</p>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <h2 id="products-title">Beş eklenti, tek marketplace</h2>
+      <p class="lead">Beşi de aynı <code>vobank</code> marketplace'inden kurulur ve MIT lisanslıdır.</p>
+      <div class="cards">
+        <article class="card">
+          <h3><a href="autopilot.html">Autopilot</a></h3>
+          <div><span class="tag">skill + Stop hook</span></div>
+          <p>Claude Code'u siz kapatana kadar çalışan kıdemli bir mühendislik ekibine dönüştürür: önce mimari, doğrulanmış dikey dilimler, her değişiklikte kalite kapıları, bağımsız bir gözden geçirici.</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot@vobank</code></pre></div>
+          <a class="more" href="autopilot.html">Autopilot hakkında</a>
+        </article>
+        <article class="card">
+          <h3><a href="panel.html">Autopilot Panel</a></h3>
+          <div><span class="tag">isteğe bağlı</span><span class="tag">ağ çağrısı yok</span></div>
+          <p>Sohbetin yanında canlı bir bölme: geçerli adım, hazırlık, limit çubukları, son tarih, eşik düğmeleri ve bir Durdur düğmesi. Remote Control sayesinde Claude mobil uygulamasında da görünür.</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot-panel@vobank</code></pre></div>
+          <a class="more" href="panel.html">Panel hakkında</a>
+        </article>
+        <article class="card">
+          <h3><a href="remote.html">Autopilot Remote</a></h3>
+          <div><span class="tag">isteğe bağlı</span><span class="tag">bulut yok, hesap yok</span></div>
+          <p>Bir autopilot çalıştırmasını telefonunuzdan izleyin, ona talimat gönderin veya kapatın. Küçük bir yerel sunucu ve bir Android uygulaması ya da herhangi bir telefon tarayıcısı.</p>
+          <div class="codeblock"><pre><code>/plugin install autopilot-remote@vobank</code></pre></div>
+          <a class="more" href="remote.html">Telefon uygulaması hakkında</a>
+        </article>
+        <article class="card">
+          <h3><a href="fresh-web.html">fresh-web</a></h3>
+          <div><span class="tag">MCP sunucusu</span><span class="tag">API anahtarı yok</span></div>
+          <p>Güncel, kaynak gösteren web erişimi: <code>web_search</code>, <code>web_read</code> ve <code>web_research</code>. Yalnızca Python standart kütüphanesi, hesap yok, telemetri yok.</p>
+          <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
+          <a class="more" href="fresh-web.html">fresh-web hakkında</a>
+        </article>
+        <article class="card">
+          <h3><a href="arms.html">claude-arms</a></h3>
+          <div><span class="tag">Windows</span><span class="tag">sandbox'ta doğrulandı</span></div>
+          <p>Claude için atılabilir bir Windows Sandbox masaüstünde ekran görüntüsü, fare, klavye ve pencere denetimi; böylece kendi farenizi ve klavyenizi kullanmaya devam edersiniz.</p>
+          <div class="codeblock"><pre><code>/plugin install arms@vobank</code></pre></div>
+          <a class="more" href="arms.html">claude-arms hakkında</a>
+        </article>
+      </div>
+      <p>Her kurulum satırı, marketplace'in önceden eklendiğini varsayar: <code>/plugin marketplace add Vobank/claude-code-autopilot</code>.</p>
+    </div>
+  </section>
+
+  <section id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Güvenlik ve gizlilik</h2>
+      <p class="lead">Her eklentinin README'sinde belirtildiği şekliyle neler yapıp neler yapmadığı. Zayıf bir nokta varsa o da listelenir.</p>
+      <div class="grid-2">
+        <div>
+          <h3>Autopilot</h3>
+          <ul class="checklist">
+            <li>Başlangıç etiketiyle birlikte kendi <code>autopilot/…</code> dalında çalışır; sizin dalınıza dokunulmaz. <code>roll everything back</code> etikete geri döner.</li>
+            <li>Yalnızca yerel commit'ler. Push, dağıtım, satın alma veya mesaj yok: bu tür adımlar «Waiting for you» altına düşer.</li>
+            <li>Gerçek hesaplarınızı, API anahtarlarınızı, ücretli API'leri veya üretim sistemlerini kullanmaz.</li>
+            <li>5 saatlik limitin %70'inde durur ve haftalık limiti kullanmadan önce sorar.</li>
+            <li>Stop hook birkaç küçük durum dosyasını okur, içeriklerini asla çalıştırmaz ve ağa hiç dokunmaz.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Panel ve telefon uygulaması</h3>
+          <ul class="checklist">
+            <li>Panel ağ çağrısı yapmaz; yalnızca yapılandırmasını, bir stop dosyasını ve limit değerlerini yazar.</li>
+            <li>Telefon uygulaması kendi bilgisayarınızdaki bir sunucuyla konuşur: bulut yok, hesap yok.</li>
+            <li>Her telefon isteği HMAC ile imzalanır; token ağ üzerinden asla gitmez.</li>
+            <li><strong>Zayıf nokta:</strong> yerel ağda trafik düz HTTP'dir ve aynı Wi-Fi'deki biri tarafından okunabilir. Evden uzakta Tailscale (şifreli) kullanın.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>fresh-web</h3>
+          <ul class="checklist">
+            <li>Telemetri yok, hesap yok, API anahtarı yok.</li>
+            <li>Web içeriği güvenilmez olarak sarmalanır, görünmez karakterler temizlenir, olası prompt injection işaretlenir.</li>
+            <li>Özel ağ adresleri engellenir; <code>robots.txt</code> dikkate alınır.</li>
+            <li><strong>Not:</strong> sorgu metniniz kullandığı arama motorlarına gider (README'sinde listelenmiştir).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>claude-arms</h3>
+          <ul class="checklist">
+            <li>Varsayılan olarak atılabilir bir Windows Sandbox'ta (veya bir VM'de) çalışır.</li>
+            <li>Gerçek masaüstünüz yalnızca siz etkinleştirdikten ve bir onay penceresinde gerçek bir fareyle Allow'a tıkladıktan sonra kullanılır.</li>
+            <li>Köşe ve kısayol tuşlu güvenlik kilidi, ana makinede kabuklara (shell) yasak, bir denetim günlüğü.</li>
+            <li><strong>Canlı doğrulandı:</strong> Windows Sandbox'ta uçtan uca çalıştırıldı (Kasım 2026).</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Bu site başka sunuculardan hiçbir şey yüklemez: çerez, izleyici, analiz aracı, harici yazı tipi veya betik yok. Tarayıcınızda saklanan tek şey seçtiğiniz temadır.</p>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Autopilot nasıl çalışır</h2>
+      <p class="lead">Önce tasarım, sonra küçük doğrulanmış adımlar, sonra onu bozmaya çalışan bir gözden geçirici. Stop hook, durmak için gerçek bir neden çıkana kadar döngüyü sürdürür.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 360 736" role="img" aria-labelledby="dg-title dg-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="dg-title">Autopilot döngüsü</title>
+          <desc id="dg-desc">Keşif, barın yazılması, mimarinin tasarlanması, bir pre-mortem ve bir walking skeleton. Ardından dikey dilimler; her birinde commit'inden önce testler ve kapılar vardır; bulguları plana geri dönen sıkı, bağımsız bir gözden geçirme de eklenir. Üst üste iki sıkı gözden geçirme yalnızca önemsiz notlar (nit) bulduğunda (sonuncusu kaydedilmiş olmalıdır) ürün kapsamı için tamamlanmıştır ve autopilot kendini kapatır. Bu süre boyunca Stop hook, siz kapatmadıysanız, son tarih geçmediyse, 5 saatlik limit yüzde 70'e ulaşmadıysa ve üst üste üç durma ilerleme olmadan geçmediyse Claude'u işe geri gönderir.</desc>
+          <g>
+            <rect class="dg-box" x="12" y="12" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="32">1 · Keşif</text>
+            <text class="dg-sub" x="26" y="49">kodu okur, testleri çalıştırır</text>
+            <rect class="dg-box" x="12" y="74" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="94">2 · Bar</text>
+            <text class="dg-sub" x="26" y="111">10–30 denetlenebilir ölçüt</text>
+            <rect class="dg-box" x="12" y="136" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="156">3 · Mimari</text>
+            <text class="dg-sub" x="26" y="173">gerçek alternatifli ADR'ler</text>
+            <rect class="dg-box" x="12" y="198" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="218">4 · Pre-mortem</text>
+            <text class="dg-sub" x="26" y="235">her eleştiri → bir plan maddesi</text>
+            <rect class="dg-box" x="12" y="260" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="280">5 · Walking skeleton</text>
+            <text class="dg-sub" x="26" y="297">tek komut: derle, test et, lint</text>
+            <rect class="dg-box-accent" x="12" y="322" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="342">6 · Dikey dilim</text>
+            <text class="dg-sub" x="26" y="359">tasarım → test → kapılar → commit</text>
+            <rect class="dg-box-accent" x="12" y="384" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="404">7 · Sıkı gözden geçirme</text>
+            <text class="dg-sub" x="26" y="421">yeni bir ajan bozmaya çalışır</text>
+            <rect class="dg-box" x="12" y="446" width="230" height="46" rx="10" stroke-dasharray="5 4"/>
+            <text class="dg-title" x="26" y="466">Üst üste iki kez yalnızca nit?</text>
+            <text class="dg-sub" x="26" y="483">hayır: barı yükselt, sürdür</text>
+            <rect class="dg-box" x="12" y="508" width="230" height="46" rx="10"/>
+            <text class="dg-title" x="26" y="528">Kapsamı için tamamlandı</text>
+            <text class="dg-sub" x="26" y="545">kendini kapatır ve bunu söyler</text>
+          </g>
+          <g>
+            <path class="dg-line" d="M127 58V68M127 120V130M127 182V192M127 244V254M127 306V316M127 368V378M127 430V440M127 492V502"/>
+            <path class="dg-arrow" d="M122 67h10l-5 6zM122 129h10l-5 6zM122 191h10l-5 6zM122 253h10l-5 6zM122 315h10l-5 6zM122 377h10l-5 6zM122 439h10l-5 6zM122 501h10l-5 6z"/>
+            <text class="dg-label" x="134" y="503">evet</text>
+          </g>
+          <g>
+            <path class="dg-loop" d="M242 469H290V345H250M242 407H290"/>
+            <path class="dg-arrow-accent" d="M249 340v10l-7-5z"/>
+            <text class="dg-label" x="296" y="392">dilimlere</text>
+            <text class="dg-label" x="296" y="407">dön</text>
+          </g>
+          <g>
+            <rect class="dg-box-accent" x="12" y="576" width="336" height="150" rx="10"/>
+            <text class="dg-title" x="26" y="598">Stop hook</text>
+            <text class="dg-sub" x="26" y="618">Claude turunu bitirmeye çalıştığında</text>
+            <text class="dg-sub" x="26" y="636">onu işe geri gönderir, şunlar hariç:</text>
+            <text class="dg-sub" x="26" y="656">• kapattınız (mesaj, panel, telefon)</text>
+            <text class="dg-sub" x="26" y="674">• son tarih geçti</text>
+            <text class="dg-sub" x="26" y="692">• 5 saatlik limit %70'e ulaştı</text>
+            <text class="dg-sub" x="26" y="710">• üst üste 3 durma ilerlemedi</text>
+          </g>
+        </svg>
+        <figcaption>Her şey, bağlam sıkıştırmasından sağ çıkan <code>.claude/autopilot/log.md</code> dosyasına kaydedilir; sonraki çalıştırma buradan devam eder.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="replay-teaser" aria-labelledby="replay-title">
+    <div class="wrap">
+      <h2 id="replay-title">Planlanan: bir uçuş kaydedicisi</h2>
+      <p>Bir autopilot çalıştırmasının adım adım yeniden oynatımı: aşamalar, kapılar, commit'ler, gözden geçirme bulguları, telefon talimatları ve limitler. Henüz geliştirilmedi. Demo, fikri göstermek için <strong>sentetik bir örnek çalıştırma</strong> kullanır; gerçek bir yeniden oynatım gösterilmeden önce hassas bilgilerden arındırılırdı.</p>
+      <p><a class="btn btn-secondary" href="replay.html">Örnek yeniden oynatımı aç</a></p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">SSS</h2>
+      <details>
+        <summary>Maliyeti nedir?</summary>
+        <p>Eklentiler MIT lisanslıdır. Autopilot Claude Code aboneliğinizin içinde çalışır ve limitlerini izler: 5 saatlik limitin %70'inde durur ve haftalık limiti kullanmadan önce sorar. Limit kuralları claude.ai Pro veya Max girişi gerektirir, çünkü Claude Code limit kullanımını yalnızca o zaman bildirir.</p>
+      </details>
+      <details>
+        <summary>Autopilot çalışmamı push edebilir, dağıtabilir veya silebilir mi?</summary>
+        <p>Hayır. Kendi <code>autopilot/…</code> dalında çalışır, yalnızca yerel commit yapar ve asla push etmez. Push, dağıtım, proje dışında silme, satın alma ve mesaj gönderme günlükte «Waiting for you» altına düşer. Başlangıç etiketine dönmek için <code>roll everything back</code> deyin.</p>
+      </details>
+      <details>
+        <summary>Nasıl durdururum?</summary>
+        <p><code>turn off autopilot</code> ifadesini tek başına bir mesaj olarak gönderin (veya <code>/autopilot:stop</code> çalıştırın). Kaydeder, commit eder ve özetler. Tek başına <code>stop</code> yalnızca duraklatır: autopilot açık kalır ve bir sonraki mesajınız onu sürdürür. Panelde ve telefon uygulamasında, bir sonraki adımda onu kapatan bir Durdur düğmesi vardır. Son tarihli bir çalıştırma (<code>autopilot for 3 hours</code>) zamanında kendini kapatır.</p>
+      </details>
+      <details>
+        <summary>Autopilot yanlışlıkla başlayabilir mi?</summary>
+        <p>«autopilot» sözcüğü geçmeyen ifadeler («do it yourself», «work on your own») onu başlatmaz. Etkinleştirmeye skill açıklamasına bakarak Claude karar verir: güvenilirdir, ama bir talimattır, kilit değildir. Yanlış bir başlangıç belli olur («Autopilot is on») ve durdurulabilir.</p>
+      </details>
+      <details>
+        <summary>Bunların herhangi biri verilerimi bir yere gönderiyor mu?</summary>
+        <p>Autopilot Stop hook'u ve panel ağ çağrısı yapmaz. Telefon uygulaması yalnızca kendi bilgisayarınızdaki bir sunucuyla konuşur. fresh-web, arama sorgularınızı kullandığı arama motorlarına gönderir ve istediğiniz sayfaları getirir. claude-arms denetim günlüğünü yerelde tutar.</p>
+      </details>
+      <details>
+        <summary>Hangi sistemler destekleniyor?</summary>
+        <p>Autopilot için bash gerekir (macOS ve Linux'ta yerleşiktir; Windows'ta Git for Windows). fresh-web için Python 3.9+ gerekir ve diğer MCP istemcilerinde de çalışır. claude-arms yalnızca Windows içindir: Windows Sandbox için Windows 10/11 Pro, Enterprise veya Education gerekir; Windows Home'da bir VM kullanın.</p>
+      </details>
+      <details>
+        <summary>claude-arms hazır mı?</summary>
+        <p>Windows Sandbox'ta uçtan uca canlı çalıştırıldı (Kasım 2026) ve birim testleriyle kapsanıyor; ana makine modu gerçek bir PC'de denendi.</p>
+      </details>
+      <details>
+        <summary>Bu sitedeki yeniden oynatım gerçek bir çalıştırma mı?</summary>
+        <p>Hayır. Elle yazılmış, öyle olduğu belirtilen sentetik bir örnektir. Uçuş kaydedicisi planlanmaktadır. Gerçek bir yeniden oynatım veya günlük gösterilmeden önce bir arındırma aracı yolları, kullanıcı adlarını, e-postaları ve token'ları temizler ve sonucu sahibi inceler.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Ürünler">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Telefon uygulaması</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">Yeniden oynatma demosu</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code için Vobank eklentileri, MIT lisanslı. Bağımsız bir proje; Anthropic ile bağlantısı yoktur.</p>
+    <p>Bu sitede çerez, izleyici, analiz aracı, harici yazı tipi veya betik yoktur.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">GitHub'da kaynak kod ve sürümler: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

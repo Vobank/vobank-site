@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Claude Code용 Autopilot · Vobank</title>
+<meta name="description" content="Autopilot은 Claude Code를 먼저 설계하고, 검증된 슬라이스를 쌓고, 독립적인 리뷰를 받으며, 끌 때까지 일하는 엔지니어링 루프로 바꿔 줍니다.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/autopilot.html">
+<link rel="alternate" hreflang="ru" href="../ru/autopilot.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/autopilot.html">
+<link rel="alternate" hreflang="es" href="../es/autopilot.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/autopilot.html">
+<link rel="alternate" hreflang="de" href="../de/autopilot.html">
+<link rel="alternate" hreflang="fr" href="../fr/autopilot.html">
+<link rel="alternate" hreflang="ja" href="../ja/autopilot.html">
+<link rel="alternate" hreflang="ko" href="../ko/autopilot.html">
+<link rel="alternate" hreflang="tr" href="../tr/autopilot.html">
+<link rel="alternate" hreflang="pl" href="../pl/autopilot.html">
+<link rel="alternate" hreflang="uk" href="../uk/autopilot.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="복사" data-copied="복사됨">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="index.html#products">플러그인</a>
+      <a href="index.html#safety">안전</a>
+      <a href="index.html#how">autopilot의 작동 방식</a>
+      <a href="replay.html">리플레이 데모</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">언어:</span>
+      <a href="../en/autopilot.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/autopilot.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/autopilot.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/autopilot.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/autopilot.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/autopilot.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/autopilot.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/autopilot.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/autopilot.html" hreflang="ko" lang="ko" aria-current="true">한국어</a>
+      <a href="../tr/autopilot.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/autopilot.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/autopilot.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">모든 언어</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="화면 스타일" data-label-auto="컬러" data-label-classic="클래식" data-label-light="화이트" data-label-dark="블랙">화면 스타일</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="탐색 경로"><a href="index.html">홈</a> / Autopilot</nav>
+      <h1 id="page-title">Claude Code용 Autopilot</h1>
+      <p class="lead">Claude Code를 끌 때까지 일하는 시니어 엔지니어링 팀으로 바꿔 보세요. Autopilot은 코드를 쓰기 전에 아키텍처를 계획하고, 검증된 수직 슬라이스 단위로 구축하며, 모든 변경마다 품질 게이트를 실행하고, 독립적인 리뷰어를 불러 작업을 철저히 점검하게 하며, 몇 시간이고 계속 일합니다.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">스킬 + Stop hook + 상태 표시줄</li>
+        <li class="tag">bash 필요</li>
+        <li class="tag">git은 선택(롤백 지점)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">설치</h2>
+      <p>Claude Code에서:</p>
+      <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot@vobank</code></pre></div>
+      <p>셸에서:</p>
+      <div class="codeblock"><pre><code>claude plugin marketplace add Vobank/claude-code-autopilot &amp;&amp; claude plugin install autopilot@vobank</code></pre></div>
+      <p>그런 다음 아무 프로젝트나 열고 <code>enable autopilot for 1 hour</code>라고 입력하세요. "Autopilot is on"이 표시되고, 이어서 실행 단계와 <code>5h: 23% · week: 41% · ▶ autopilot</code> 같은 상태 표시줄이 나타납니다. 1시간 뒤에 저절로 멈춥니다. 더 일찍 끄려면 <code>turn off autopilot</code>을 단독 메시지로 보내세요(<code>stop</code>만 쓰면 일시 정지일 뿐이며 다음 메시지로 다시 시작됩니다).</p>
+      <p><strong>요구 사항:</strong> 플러그인을 지원하는 Claude Code, bash(macOS와 Linux에는 기본 포함, Windows는 Git for Windows). git은 선택 사항입니다. 한도 규칙에는 claude.ai Pro 또는 Max 로그인이 필요합니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="run-title">
+    <div class="wrap">
+      <h2 id="run-title">실행은 이렇게 진행됩니다</h2>
+      <ol class="checklist">
+        <li><strong>조사.</strong> 코드를 읽고, 빌드와 테스트를 실행하고, 비슷한 프로젝트 2~3개를 비교하고, 사용 중인 스택에 맞는 품질 게이트를 찾아냅니다.</li>
+        <li><strong>Bar.</strong> 완성된 제품에 대해 검증 가능한 기준을 10~30개 작성합니다. "좋은 UI"가 아니라 "모든 폼은 잘못된 입력에 명확한 오류를 보여 준다" 같은 기준입니다.</li>
+        <li><strong>아키텍처</strong>는 프로젝트 규모에 맞춰 작성합니다. 우선순위를 매긴 품질 속성, 구성 요소, 위험, 그리고 되돌리기 어려운 결정마다 최소 두 가지의 실제 대안을 담습니다.</li>
+        <li><strong>Pre-mortem.</strong> "석 달 뒤 시니어 엔지니어들이 이 결과물을 혹독하게 비판하고 있다. 뭐라고 말하고 있을까?" 나온 답변은 모두 계획 항목이 됩니다.</li>
+        <li><strong>Walking skeleton, 그다음 수직 슬라이스.</strong> 각 슬라이스에는 마이크로 설계가 있고, 커밋 전에 Definition of Done을 충족해야 합니다.</li>
+        <li><strong>엄격한 리뷰</strong>는 계획이 비었을 때와 몇 시간마다 진행합니다. 엄격한 리뷰가 연속 두 번 사소한 지적만 찾으면 해당 범위에서 제품이 완성된 것으로 보고 autopilot이 스스로 꺼집니다.</li>
+      </ol>
+      <p>모든 내용은 <code>.claude/autopilot/log.md</code>에 기록됩니다. 목표, Bar, 게이트, 계획, 추정치, 검토할 결정, 사용자를 기다리는 항목이 들어 있습니다. 로그는 컨텍스트가 압축되어도 남습니다. <a href="index.html#how">다이어그램 보기</a> 또는 <a href="replay.html">합성 샘플 실행</a>을 확인하세요.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="use-title">
+    <div class="wrap">
+      <h2 id="use-title">사용자가 하는 말</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">입력</th><th scope="col">동작</th></tr></thead>
+          <tbody>
+            <tr><td><code>enable autopilot</code></td><td>시작합니다. 로그가 있으면 중단한 지점부터 이어 갑니다.</td></tr>
+            <tr><td><code>autopilot for 3 hours</code></td><td>마감을 두고 시작합니다. 마감이 되면 hook이 끕니다.</td></tr>
+            <tr><td>Esc → <code>how much is left?</code></td><td>진행률(%), 남은 시간(범위), 사용자를 기다리는 항목, 한도를 보여 줍니다. 작업은 계속됩니다.</td></tr>
+            <tr><td>Esc → <code>stop</code></td><td>답변만 일시 정지합니다. autopilot은 켜진 채로 있고 다음 메시지로 다시 시작됩니다.</td></tr>
+            <tr><td><code>turn off autopilot</code>(메시지 전체) 또는 <code>/autopilot:stop</code></td><td>저장하고, 커밋하고, 요약하며, 그대로 붙여 넣을 수 있는 PR 설명이 담긴 리뷰 패킷을 작성합니다.</td></tr>
+            <tr><td><code>/autopilot:doctor</code></td><td>설치 상태를 점검하고 문제마다 해결 방법을 보여 줍니다. 아무것도 바꾸지 않습니다.</td></tr>
+            <tr><td><code>roll everything back</code></td><td>잃게 될 내용을 보여 준 뒤, 확인하면 실행 전용 브랜치를 시작 태그로 되돌립니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>"autopilot"이라는 단어가 없는 표현("do it yourself", "work on your own")으로는 시작되지 않습니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">안전</h2>
+      <ul class="checklist">
+        <li><strong>되돌릴 수 없는 일은 하지 않습니다.</strong> push, 배포, 프로젝트 밖 삭제, 구매, 메시지 전송을 하지 않습니다. 이런 단계는 "Waiting for you"에 기록됩니다.</li>
+        <li><strong>롤백과 브랜치.</strong> <code>autopilot/YYYYMMDD-HHMM</code> 브랜치를 만들고, 추적 중인 파일의 커밋되지 않은 변경 사항을 거기에 커밋한 뒤 시작 지점에 태그를 붙입니다. 사용자의 브랜치는 건드리지 않습니다. 각 단계는 autopilot이 변경한 파일만 담은 독립적인 로컬 커밋입니다.</li>
+        <li><strong>격리(선택 사항).</strong> <code>isolation=worktree</code>를 쓰면 전용 git worktree에서 작업하므로 그동안 사용자는 계속 코딩할 수 있습니다.</li>
+        <li><strong>한도.</strong> 5시간 한도가 70%이면 시작하지 않고, 주간 한도를 쓰기 전에는 먼저 묻습니다.</li>
+        <li><strong>공회전 방지.</strong> 진행 없는 정지 시도가 연속 세 번이면 꺼집니다. 해당 범위에서 제품이 완성되었을 때도 스스로 꺼집니다. 기록된 엄격한 리뷰가 사소한 지적만 찾은 경우입니다.</li>
+        <li><strong>정직성 규칙.</strong> 테스트나 게이트를 약화하거나, 검증 없이 체크하거나, 진행률을 부풀리는 일은 명시적으로 금지됩니다.</li>
+      </ul>
+      <h3>수정하는 설정</h3>
+      <p><code>~/.claude/settings.json</code>(상태 표시줄)과 프로젝트의 <code>.claude/settings.local.json</code>(Stop hook 차단 횟수 상한)입니다. 프로젝트에서 공유하는 <code>.claude/settings.json</code>은 수정하지 않습니다. <code>remove autopilot completely</code>로 되돌릴 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">한계</h2>
+      <ul class="checklist">
+        <li>시작 여부는 Claude가 스킬 설명을 보고 판단합니다. 매우 신뢰할 만하지만 잠금장치가 아니라 지시입니다.</li>
+        <li>차단 횟수 상한 설정은 새 세션부터만 적용되므로, 첫 실행은 약 8라운드 뒤에 멈출 수 있습니다. <code>claude --continue</code>로 이어서 진행하세요.</li>
+        <li>한도 비율은 상태 표시줄이나 패널을 통해 전달되므로 임계값 판정이 한 단계 늦을 수 있습니다.</li>
+        <li>프로젝트 폴더 하나당 한 번에 autopilot 하나만 실행할 수 있습니다.</li>
+        <li>지금까지의 평가는 초기 신호일 뿐입니다. 아키텍처 우선 과제 하나에서 플러그인이 있을 때 0.80, 없을 때 0.20이었고(구성마다 n=1), 벤치마크는 아닙니다.</li>
+      </ul>
+      <p>부가 기능: <a href="panel.html">Autopilot Panel</a>과 <a href="remote.html">Autopilot Remote</a>. 소스와 전체 README: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="플러그인">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">패널</a></li>
+        <li><a href="remote.html">폰 앱</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">리플레이 데모</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code용 Vobank 플러그인, MIT 라이선스. Anthropic과 무관한 독립 프로젝트입니다.</p>
+    <p>이 사이트에는 쿠키, 트래커, 분석 도구, 외부 글꼴, 외부 스크립트가 없습니다.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">소스 코드와 릴리스는 GitHub에서 확인하세요: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>claude-arms · Vobank</title>
+<meta name="description" content="让 Claude 在 Windows 上、在用完即弃的 Windows Sandbox 桌面中使用截屏、鼠标和键盘。已在 Windows Sandbox 中实机验证。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/arms.html">
+<link rel="alternate" hreflang="ru" href="../ru/arms.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/arms.html">
+<link rel="alternate" hreflang="es" href="../es/arms.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/arms.html">
+<link rel="alternate" hreflang="de" href="../de/arms.html">
+<link rel="alternate" hreflang="fr" href="../fr/arms.html">
+<link rel="alternate" hreflang="ja" href="../ja/arms.html">
+<link rel="alternate" hreflang="ko" href="../ko/arms.html">
+<link rel="alternate" hreflang="tr" href="../tr/arms.html">
+<link rel="alternate" hreflang="pl" href="../pl/arms.html">
+<link rel="alternate" hreflang="uk" href="../uk/arms.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="复制" data-copied="已复制">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="主菜单">
+      <a href="index.html#products">产品</a>
+      <a href="index.html#safety">安全</a>
+      <a href="index.html#how">Autopilot 如何工作</a>
+      <a href="replay.html">回放演示</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">语言：</span>
+      <a href="../en/arms.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/arms.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/arms.html" hreflang="zh-CN" lang="zh-CN" aria-current="true">中文</a>
+      <a href="../es/arms.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/arms.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/arms.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/arms.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/arms.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/arms.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/arms.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/arms.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/arms.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">全部语言</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外观" data-label-auto="彩色" data-label-classic="经典" data-label-light="白色" data-label-dark="黑色">外观</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="index.html">首页</a> / claude-arms</nav>
+      <h1 id="page-title">claude-arms</h1>
+      <p class="lead">Windows 上 Claude Code 的手和眼睛:让 Claude 在一个用完即弃的 Windows 桌面中截屏、操作鼠标、键盘和窗口,你仍可继续使用自己的鼠标和键盘。</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">Windows</li>
+        <li class="tag">Python 3.9+,标准库</li>
+        <li class="tag">已在 Windows Sandbox 中验证</li>
+      </ul>
+      <p class="note"><strong>已实机验证。</strong>在 Windows Sandbox(Windows 11 24H2,2026 年 11 月)中,通过 MCP 服务器、按 Claude Code 驱动它的方式进行了一次实机运行 - 启动、截屏、按键、输入文字、按 id 操作界面元素和点击、停止并立即重启 - 发现并修复了两个只在沙盒中才会出现的 bug。主机模式在一台真实电脑上检查过。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">快速开始</h2>
+      <ol class="checklist">
+        <li>安装插件:
+          <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install arms@vobank</code></pre></div>
+          或者从它自己的 marketplace 安装:<code>/plugin marketplace add Vobank/claude-arms</code>,然后 <code>/plugin install arms@vobank-arms</code>。
+        </li>
+        <li>启用一次 Windows Sandbox:以管理员身份在 PowerShell 中运行
+          <div class="codeblock"><pre><code>Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All</code></pre></div>
+          然后重启。
+        </li>
+        <li>对 Claude 说:"open Notepad in the sandbox and type hello"。它会启动这个“世界”(30–90 秒),并在其中工作,而你继续使用自己的鼠标和键盘。</li>
+      </ol>
+      <p><strong>需要</strong>:Windows Sandbox 需要 Windows 10/11 专业版、企业版或教育版,并且已启用 CPU 虚拟化。Windows 家庭版请使用虚拟机。需要来自 python.org 的 Python 3.9+(不是 Microsoft Store 版本)。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">为什么要有一个平行世界</h2>
+      <p>大多数桌面控制工具操作的是你真实的桌面:模型点击时你不能碰鼠标,而一次误点就会落在你真实的文件和账号上。claude-arms 则把操作发送到 Windows Sandbox(一个关闭后即被丢弃的全新桌面)或虚拟机。你继续工作;Claude 使用它自己的屏幕。</p>
+      <p>工具包括 <code>screenshot</code>、<code>click</code>、<code>type_text</code>、<code>press_keys</code>、<code>list_windows</code>、<code>list_elements</code> 和 <code>click_element</code>(使用 Windows UI Automation,而不是靠像素猜测),以及 <code>world_start</code> / <code>world_stop</code>。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">安全</h2>
+      <ul class="checklist">
+        <li><strong>默认是平行世界。</strong>要使用你真实的桌面,需要你在服务器启动前自行设置 <code>ARMS_ALLOW_HOST=1</code> 和 <code>ARMS_TARGET=host</code>,并在同意窗口中用真实鼠标点击 Allow。模型无法自行切换过去。</li>
+        <li><strong>故障保护。</strong>把鼠标移到任一屏幕角落,或按 <code>ctrl+alt+f12</code>,即可停止主机控制。</li>
+        <li><strong>主机上的 shell 禁止使用。</strong>对真实桌面上的命令行 shell、终端和启动器的键盘输入和点击会被拒绝;电源键和键入的关机命令同样会被拒绝。</li>
+        <li><strong>让位于人。</strong>你自己的输入会使下一次主机操作被拒绝,并停止正在运行的操作。</li>
+        <li>每个操作都有<strong>审计日志</strong>;在主机上,键入的文本只保存其长度和带密钥的指纹。</li>
+      </ul>
+      <p class="note note-warn"><strong>威胁模型简述。</strong>主机防护能阻止模型的意外破坏和明显失误,但挡不住一个有决心的攻击者。对于不可信的任务或内容,请使用平行世界:它才是真正的隔离边界。有些操作防护是看不到的,例如应用自带的重启按钮。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">局限</h2>
+      <ul class="checklist">
+        <li>主机和沙盒仅支持 Windows;没有 macOS 或 Linux 的主机后端。</li>
+        <li>Windows Sandbox 可以访问网络,且同一时间只能运行一个实例。</li>
+        <li>启发式方法(机密信息、人的活动)能降低风险,但不能消除风险。</li>
+      </ul>
+      <p>源代码、配置和完整的威胁模型:<a href="https://github.com/Vobank/claude-arms" rel="noopener noreferrer">github.com/Vobank/claude-arms</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="产品">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">面板</a></li>
+        <li><a href="remote.html">手机应用</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="replay.html">回放演示</a></li>
+      </ul>
+    </nav>
+    <p>面向 Claude Code 的 Vobank 插件,MIT 许可。独立项目,与 Anthropic 无关联。</p>
+    <p>本站没有 cookie、跟踪器、分析工具、外部字体或脚本。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">源代码与发布版本见 GitHub:github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>
