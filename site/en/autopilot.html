@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Autopilot for Claude Code · Vobank</title>
-<meta name="description" content="Autopilot turns Claude Code into an engineering loop that designs first, builds verified slices, gets an independent review and works until you say stop.">
+<meta name="description" content="Autopilot turns Claude Code into an engineering loop that designs first, builds verified slices, gets an independent review and works until you switch it off.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="alternate" hreflang="en" href="../en/autopilot.html">
@@ -41,7 +41,7 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Autopilot</nav>
       <h1 id="page-title">Autopilot for Claude Code</h1>
-      <p class="lead">Turn Claude Code into a senior engineering team that works until you say "stop". Autopilot plans the architecture before writing code, builds in verified vertical slices, runs your quality gates on every change, calls an independent reviewer to tear the work apart, and keeps going for hours.</p>
+      <p class="lead">Turn Claude Code into a senior engineering team that works until you switch it off. Autopilot plans the architecture before writing code, builds in verified vertical slices, runs your quality gates on every change, calls an independent reviewer to tear the work apart, and keeps going for hours.</p>
       <ul class="facts">
         <li class="tag">MIT</li>
         <li class="tag">skill + Stop hook + status line</li>
@@ -59,7 +59,7 @@
 /plugin install autopilot@vobank</code></pre></div>
       <p>From a shell:</p>
       <div class="codeblock"><pre><code>claude plugin marketplace add Vobank/claude-code-autopilot &amp;&amp; claude plugin install autopilot@vobank</code></pre></div>
-      <p>Then open any project and type <code>enable autopilot for 1 hour</code>. You see "Autopilot is on", then the run's steps and a status line such as <code>5h: 23% · week: 41% · ▶ autopilot</code>. It stops by itself after an hour; to end it sooner press Esc and say <code>stop</code>.</p>
+      <p>Then open any project and type <code>enable autopilot for 1 hour</code>. You see "Autopilot is on", then the run's steps and a status line such as <code>5h: 23% · week: 41% · ▶ autopilot</code>. It stops by itself after an hour; to switch it off sooner, send <code>turn off autopilot</code> as a message of its own (a bare <code>stop</code> only pauses; your next message resumes it).</p>
       <p><strong>Requirements:</strong> Claude Code with plugin support; bash (built into macOS and Linux; on Windows, Git for Windows); git is optional. The limit rules need a claude.ai Pro or Max login.</p>
     </div>
   </section>
@@ -89,7 +89,8 @@
             <tr><td><code>enable autopilot</code></td><td>Starts. If a log exists, continues where it left off.</td></tr>
             <tr><td><code>autopilot for 3 hours</code></td><td>Starts with a deadline; the hook switches it off on time.</td></tr>
             <tr><td>Esc → <code>how much is left?</code></td><td>Readiness %, hours left as a range, what waits for you, limits. Work continues.</td></tr>
-            <tr><td>Esc → <code>stop</code></td><td>Saves, commits and summarises; writes a review packet with a ready-to-paste PR description.</td></tr>
+            <tr><td>Esc → <code>stop</code></td><td>Only pauses the answer: autopilot stays on and your next message resumes it.</td></tr>
+            <tr><td><code>turn off autopilot</code> (the whole message) or <code>/autopilot:stop</code></td><td>Saves, commits and summarises; writes a review packet with a ready-to-paste PR description.</td></tr>
             <tr><td><code>/autopilot:doctor</code></td><td>Checks the installation and shows a fix for each problem. Changes nothing.</td></tr>
             <tr><td><code>roll everything back</code></td><td>Shows what would be lost, then, after you confirm, resets the run's own branch to the start tag.</td></tr>
           </tbody>
@@ -107,7 +108,7 @@
         <li><strong>Rollback and branch.</strong> Creates the branch <code>autopilot/YYYYMMDD-HHMM</code>, commits your uncommitted changes to tracked files there, tags the start. Your branch is untouched. Each step is its own local commit of only the files autopilot changed.</li>
         <li><strong>Isolation (opt-in).</strong> With <code>isolation=worktree</code> it works in a git worktree of its own, so you can keep coding meanwhile.</li>
         <li><strong>Limits.</strong> Does not start at 70% of the 5-hour limit; asks before eating the weekly one.</li>
-        <li><strong>Spin protection.</strong> Six stop attempts in a row without progress switch it off.</li>
+        <li><strong>Spin protection.</strong> Three stop attempts in a row without progress switch it off. It also switches itself off when the product is finished for its scope: after a recorded strict review that finds only nits.</li>
         <li><strong>Honesty rules.</strong> Weakening tests or gates, ticking boxes without verification and inflating readiness are explicitly forbidden.</li>
       </ul>
       <h3>Settings it edits</h3>

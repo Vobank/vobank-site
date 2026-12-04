@@ -41,9 +41,9 @@
     <div class="wrap">
       <span class="eyebrow">Plugins for Claude Code</span>
       <h1 id="hero-title">Let Claude Code work for hours. Keep the stop button in your hand.</h1>
-      <p class="lead">Vobank is a small family of Claude Code plugins. Autopilot designs before it codes and keeps going until you say "stop"; a panel and a phone app let you watch and steer it; fresh-web gives Claude the current web with citations; claude-arms gives it hands and eyes in a disposable Windows desktop. Everything runs on your computer: no telemetry, no API keys for web search, nothing pushed or deployed for you.</p>
+      <p class="lead">Vobank is a small family of Claude Code plugins. Autopilot designs before it codes and keeps going until you switch it off; a panel and a phone app let you watch and steer it; fresh-web gives Claude the current web with citations; claude-arms gives it hands and eyes in a disposable Windows desktop. Everything runs on your computer: no telemetry, no API keys for web search, nothing pushed or deployed for you.</p>
       <ul class="hero-points">
-        <li><strong>Works until you say stop</strong>A Stop hook holds the session. Esc, then "stop", ends it cleanly.</li>
+        <li><strong>Works until you switch it off</strong>A Stop hook holds the session. Say "turn off autopilot" and it ends cleanly; a bare "stop" only pauses.</li>
         <li><strong>Architecture before code</strong>A written bar, ADRs, verified slices and an independent reviewer.</li>
         <li><strong>Local by default</strong>No cloud service in between. Autopilot commits locally and never pushes.</li>
         <li><strong>Honest about status</strong>Readiness against a written bar. Experimental parts are labelled as such.</li>
@@ -61,7 +61,7 @@
       <p>In Claude Code, add the shared <code>vobank</code> marketplace once, then install the plugins you want. Autopilot first:</p>
       <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
 /plugin install autopilot@vobank</code></pre></div>
-      <p>Then open any project and type <code>enable autopilot for 1 hour</code>. It stops by itself after the hour; to end it sooner press Esc and say <code>stop</code>.</p>
+      <p>Then open any project and type <code>enable autopilot for 1 hour</code>. It stops by itself after the hour; to switch it off sooner, send <code>turn off autopilot</code> as a message of its own (a bare <code>stop</code> only pauses).</p>
     </div>
   </section>
 
@@ -73,7 +73,7 @@
         <article class="card">
           <h3><a href="autopilot.html">Autopilot</a></h3>
           <div><span class="tag">skill + Stop hook</span></div>
-          <p>Turns Claude Code into a senior engineering team that works until you say "stop": architecture first, verified vertical slices, quality gates on every change, an independent reviewer.</p>
+          <p>Turns Claude Code into a senior engineering team that works until you switch it off: architecture first, verified vertical slices, quality gates on every change, an independent reviewer.</p>
           <div class="codeblock"><pre><code>/plugin install autopilot@vobank</code></pre></div>
           <a class="more" href="autopilot.html">About Autopilot</a>
         </article>
@@ -87,7 +87,7 @@
         <article class="card">
           <h3><a href="remote.html">Autopilot Remote</a></h3>
           <div><span class="tag">optional</span><span class="tag">no cloud, no account</span></div>
-          <p>Watch an autopilot run from your phone and send it an instruction or a stop. A small local server and an Android app or any phone browser.</p>
+          <p>Watch an autopilot run from your phone and send it an instruction or switch it off. A small local server and an Android app or any phone browser.</p>
           <div class="codeblock"><pre><code>/plugin install autopilot-remote@vobank</code></pre></div>
           <a class="more" href="remote.html">About the phone app</a>
         </article>
@@ -164,7 +164,7 @@
       <figure class="diagram">
         <svg viewBox="0 0 360 736" role="img" aria-labelledby="dg-title dg-desc" xmlns="http://www.w3.org/2000/svg">
           <title id="dg-title">The autopilot loop</title>
-          <desc id="dg-desc">Discover, write the bar, design the architecture, run a pre-mortem and build a walking skeleton. Then vertical slices, each with tests and gates before its commit, and a strict independent review whose findings go back into the plan. When two strict reviews in a row find only nits, the product is finished for its scope and autopilot switches itself off. Throughout, the Stop hook sends Claude back to work unless you said stop, the deadline passed, the 5-hour limit reached 70 percent, or six stops in a row made no progress.</desc>
+          <desc id="dg-desc">Discover, write the bar, design the architecture, run a pre-mortem and build a walking skeleton. Then vertical slices, each with tests and gates before its commit, and a strict independent review whose findings go back into the plan. When two strict reviews in a row find only nits (the last one recorded), the product is finished for its scope and autopilot switches itself off. Throughout, the Stop hook sends Claude back to work unless you switched it off, the deadline passed, the 5-hour limit reached 70 percent, or three stops in a row made no progress.</desc>
           <g>
             <rect class="dg-box" x="12" y="12" width="230" height="46" rx="10"/>
             <text class="dg-title" x="26" y="32">1 · Discover</text>
@@ -210,10 +210,10 @@
             <text class="dg-title" x="26" y="598">The Stop hook</text>
             <text class="dg-sub" x="26" y="618">whenever Claude tries to end its turn,</text>
             <text class="dg-sub" x="26" y="636">it sends Claude back to work, unless:</text>
-            <text class="dg-sub" x="26" y="656">• you said stop (Esc → stop, panel or phone)</text>
+            <text class="dg-sub" x="26" y="656">• you switched it off (message, panel, phone)</text>
             <text class="dg-sub" x="26" y="674">• the deadline passed</text>
             <text class="dg-sub" x="26" y="692">• the 5-hour limit reached 70%</text>
-            <text class="dg-sub" x="26" y="710">• 6 stops in a row made no progress</text>
+            <text class="dg-sub" x="26" y="710">• 3 stops in a row made no progress</text>
           </g>
         </svg>
         <figcaption>Everything is recorded in <code>.claude/autopilot/log.md</code>, which survives context compaction; the next run continues from it.</figcaption>
@@ -242,7 +242,7 @@
       </details>
       <details>
         <summary>How do I stop it?</summary>
-        <p>Press Esc and say <code>stop</code>. It saves, commits and summarises. The panel and the phone app have a Stop button that does the same at the next step. A run with a deadline (<code>autopilot for 3 hours</code>) switches itself off on time.</p>
+        <p>Send <code>turn off autopilot</code> as a message of its own (or run <code>/autopilot:stop</code>). It saves, commits and summarises. A bare <code>stop</code> only pauses: autopilot stays on and your next message resumes it. The panel and the phone app have a Stop button that switches it off at the next step. A run with a deadline (<code>autopilot for 3 hours</code>) switches itself off on time.</p>
       </details>
       <details>
         <summary>Could something start autopilot by accident?</summary>
