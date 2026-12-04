@@ -78,6 +78,7 @@
       <div class="codeblock"><pre><code>phone / laptop --Tailscale--> relay at home (always on) --Wake-on-LAN--> PC
 phone / laptop ==== Remote Desktop over Tailscale (you type the password) ====> PC</code></pre></div>
       <ul class="checklist">
+        <li><strong>No device at home: Sleep + check-in.</strong> Put the PC to Sleep (not Shut down) and turn on check-in mode: a scheduled task wakes it every N minutes and reads a private ntfy.sh topic. If you pressed the phone button (a home-screen bookmark), the PC stays awake; otherwise it falls asleep again within seconds. Nothing has to run at home, but the PC wakes up to N minutes after you press, and it must be allowed to sleep.</li>
         <li>A powered-off PC wakes only on a <em>magic packet</em> sent inside your home network. So something at home that is always on sends it: your router (many have a Wake-on-LAN button in their app) or a tiny relay on an old Android phone, a Raspberry Pi or a NAS.</li>
         <li>Remote Desktop runs only inside Tailscale, a private network between your own devices. It is never opened to the internet: the firewall rule allows Remote Desktop only on the Tailscale interface, from Tailscale addresses.</li>
         <li>When you sign in, Visual Studio (or VS Code) opens with your project.</li>
@@ -130,7 +131,7 @@ claude plugin install wake@vobank-wake</code></pre></div>
         <li><a href="panel.html">Panel</a></li>
         <li><a href="remote.html">Phone app</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
-        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
         <li><a href="replay.html">Replay demo</a></li>
       </ul>
     </nav>

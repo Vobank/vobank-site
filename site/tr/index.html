@@ -114,7 +114,7 @@
         <article class="card">
           <h3><a href="fresh-web.html">fresh-web</a></h3>
           <div><span class="tag">MCP sunucusu</span><span class="tag">API anahtarı yok</span></div>
-          <p>Güncel, kaynak gösteren web erişimi: <code>web_search</code>, <code>web_read</code> ve <code>web_research</code>. Yalnızca Python standart kütüphanesi, hesap yok, telemetri yok.</p>
+          <p>Güncel, kaynak gösteren web erişimi: <code>web_search</code>, <code>web_read</code>, <code>web_research</code>, <code>web_verify</code> ve <code>package_intel</code>. Yalnızca Python standart kütüphanesi, hesap yok, telemetri yok.</p>
           <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
           <a class="more" href="fresh-web.html">fresh-web hakkında</a>
         </article>
@@ -129,7 +129,7 @@
           <h3><a href="wake.html">Wake</a></h3>
           <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
           <p>Evden uzaktayken bilgisayarınızı telefondan açın, sonra Tailscale üzerinden Uzak Masaüstü ile bağlanın. Yalnızca Python standart kitaplığı, hesap ve bulut yok.</p>
-          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank</code></pre></div>
           <a class="more" href="wake.html">Wake hakkında</a>
         </article>
       </div>
@@ -258,8 +258,8 @@
 
   <section id="replay-teaser" aria-labelledby="replay-title">
     <div class="wrap">
-      <h2 id="replay-title">Planlanan: bir uçuş kaydedicisi</h2>
-      <p>Bir autopilot çalıştırmasının adım adım yeniden oynatımı: aşamalar, kapılar, commit'ler, gözden geçirme bulguları, telefon talimatları ve limitler. Henüz geliştirilmedi. Demo, fikri göstermek için <strong>sentetik bir örnek çalıştırma</strong> kullanır; gerçek bir yeniden oynatım gösterilmeden önce hassas bilgilerden arındırılırdı.</p>
+      <h2 id="replay-title">Uçuş kaydedicisi</h2>
+      <p>autopilot'un Stop hook'u her durduğunda <code>.claude/autopilot/flight.jsonl</code> dosyasına bir satır ekler (<code>autopilot.conf</code> içindeki <code>flight_recorder=1</code> ile açılır) ve <code>tools/replay.py</code> bunu çevrimdışı bir yeniden oynatıma dönüştürür: aşamalar, kapılar, commit'ler, gözden geçirme bulguları, telefon talimatları ve limitler. Buradaki demo <strong>sentetik bir örnek çalıştırma</strong> kullanır; gerçek bir yeniden oynatım gösterilmeden önce hassas bilgilerden arındırılırdı.</p>
       <p><a class="btn btn-secondary" href="replay.html">Örnek yeniden oynatımı aç</a></p>
     </div>
   </section>
@@ -297,7 +297,7 @@
       </details>
       <details>
         <summary>Bu sitedeki yeniden oynatım gerçek bir çalıştırma mı?</summary>
-        <p>Hayır. Elle yazılmış, öyle olduğu belirtilen sentetik bir örnektir. Uçuş kaydedicisi planlanmaktadır. Gerçek bir yeniden oynatım veya günlük gösterilmeden önce bir arındırma aracı yolları, kullanıcı adlarını, e-postaları ve token'ları temizler ve sonucu sahibi inceler.</p>
+        <p>Hayır. Elle yazılmış, öyle olduğu belirtilen sentetik bir örnektir. Uçuş kaydedicisinin kendisi hazırdır. Gerçek bir yeniden oynatım veya günlük gösterilmeden önce bir arındırma aracı yolları, kullanıcı adlarını, e-postaları ve token'ları temizler ve sonucu sahibi inceler.</p>
       </details>
     </div>
   </section>

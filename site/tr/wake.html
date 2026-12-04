@@ -78,6 +78,7 @@
       <div class="codeblock"><pre><code>telefon / dizüstü --Tailscale--> evdeki röle (hep açık) --Wake-on-LAN--> PC
 telefon / dizüstü ==== Tailscale üzerinden Uzak Masaüstü (parolayı siz yazarsınız) ====> PC</code></pre></div>
       <ul class="checklist">
+        <li><strong>Evde cihaz yoksa: Uyku + check-in.</strong> Bilgisayarı Uyku moduna alın (Kapat değil) ve check-in modunu açın: zamanlanmış bir görev onu her N dakikada bir uyandırır ve özel bir ntfy.sh konusunu okur. Telefondaki düğmeye bastıysanız (ana ekranda bir yer imi) açık kalır; basmadıysanız birkaç saniye içinde yeniden uyur. Evde çalışması gereken bir şey yoktur, ancak bilgisayar bastıktan sonra en fazla N dakika içinde uyanır ve uykuya geçmesine izin verilmelidir.</li>
         <li>Kapalı bir bilgisayar yalnızca ev ağınızın içinde gönderilen bir <em>sihirli pakete</em> uyanır. Bu yüzden onu evde hep açık olan bir şey gönderir: yönlendiriciniz (çoğunun uygulamasında Wake-on-LAN düğmesi vardır) ya da eski bir Android telefondaki, bir Raspberry Pi'deki veya bir NAS'taki küçük bir röle.</li>
         <li>Uzak Masaüstü yalnızca kendi cihazlarınız arasındaki özel bir ağ olan Tailscale içinde çalışır. İnternete asla açılmaz: güvenlik duvarı kuralı Uzak Masaüstü'ne yalnızca Tailscale arayüzünde ve Tailscale adreslerinden izin verir.</li>
         <li>Oturum açtığınızda Visual Studio (veya VS Code) projenizle açılır.</li>
@@ -130,7 +131,7 @@ claude plugin install wake@vobank-wake</code></pre></div>
         <li><a href="panel.html">Panel</a></li>
         <li><a href="remote.html">Telefon uygulaması</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
-        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
         <li><a href="replay.html">Yeniden oynatma demosu</a></li>
       </ul>
     </nav>

@@ -114,7 +114,7 @@
         <article class="card">
           <h3><a href="fresh-web.html">fresh-web</a></h3>
           <div><span class="tag">serwer MCP</span><span class="tag">bez kluczy API</span></div>
-          <p>Aktualny dostęp do sieci ze źródłami: <code>web_search</code>, <code>web_read</code> i <code>web_research</code>. Tylko biblioteka standardowa Pythona, bez kont, bez telemetrii.</p>
+          <p>Aktualny dostęp do sieci ze źródłami: <code>web_search</code>, <code>web_read</code>, <code>web_research</code>, <code>web_verify</code> i <code>package_intel</code>. Tylko biblioteka standardowa Pythona, bez kont, bez telemetrii.</p>
           <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
           <a class="more" href="fresh-web.html">O fresh-web</a>
         </article>
@@ -129,7 +129,7 @@
           <h3><a href="wake.html">Wake</a></h3>
           <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
           <p>Włącz komputer z telefonu, gdy cię nie ma, i połącz się przez Pulpit zdalny przez Tailscale. Tylko biblioteka standardowa Pythona, bez kont i chmury.</p>
-          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank</code></pre></div>
           <a class="more" href="wake.html">O Wake</a>
         </article>
       </div>
@@ -258,8 +258,8 @@
 
   <section id="replay-teaser" aria-labelledby="replay-title">
     <div class="wrap">
-      <h2 id="replay-title">W planach: rejestrator przebiegu</h2>
-      <p>Odtwarzanie przebiegu autopilota krok po kroku: fazy, gates, commity, ustalenia przeglądu, polecenia z telefonu i limity. Jeszcze go nie ma. Demo używa <strong>syntetycznego przykładowego przebiegu</strong>, by pokazać pomysł; każde prawdziwe nagranie zostałoby przed pokazaniem zanonimizowane.</p>
+      <h2 id="replay-title">Rejestrator przebiegu</h2>
+      <p>Hak Stop autopilota dopisuje po jednej linii przy każdym zatrzymaniu do <code>.claude/autopilot/flight.jsonl</code> (włączane przez <code>flight_recorder=1</code> w <code>autopilot.conf</code>), a <code>tools/replay.py</code> zamienia je w odtwarzanie offline: fazy, gates, commity, ustalenia przeglądu, polecenia z telefonu i limity. Demo tutaj używa <strong>syntetycznego przykładowego przebiegu</strong>; każde prawdziwe nagranie zostałoby przed pokazaniem zanonimizowane.</p>
       <p><a class="btn btn-secondary" href="replay.html">Otwórz przykładowe nagranie</a></p>
     </div>
   </section>
@@ -297,7 +297,7 @@
       </details>
       <details>
         <summary>Czy nagranie na tej stronie to prawdziwy przebieg?</summary>
-        <p>Nie. To ręcznie napisany syntetyczny przykład, tak oznaczony. Rejestrator przebiegu jest w planach. Zanim pokażemy jakiekolwiek prawdziwe nagranie lub log, narzędzie do anonimizacji usuwa ścieżki, nazwy użytkowników, adresy e-mail i tokeny, a właściciel sprawdza wynik.</p>
+        <p>Nie. To ręcznie napisany syntetyczny przykład, tak oznaczony. Sam rejestrator przebiegu już działa. Zanim pokażemy jakiekolwiek prawdziwe nagranie lub log, narzędzie do anonimizacji usuwa ścieżki, nazwy użytkowników, adresy e-mail i tokeny, a właściciel sprawdza wynik.</p>
       </details>
     </div>
   </section>

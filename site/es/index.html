@@ -114,7 +114,7 @@
         <article class="card">
           <h3><a href="fresh-web.html">fresh-web</a></h3>
           <div><span class="tag">servidor MCP</span><span class="tag">sin claves de API</span></div>
-          <p>Acceso a la web actual, con citas: <code>web_search</code>, <code>web_read</code> y <code>web_research</code>. Solo la biblioteca estándar de Python, sin cuentas, sin telemetría.</p>
+          <p>Acceso a la web actual, con citas: <code>web_search</code>, <code>web_read</code>, <code>web_research</code>, <code>web_verify</code> y <code>package_intel</code>. Solo la biblioteca estándar de Python, sin cuentas, sin telemetría.</p>
           <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
           <a class="more" href="fresh-web.html">Sobre fresh-web</a>
         </article>
@@ -129,7 +129,7 @@
           <h3><a href="wake.html">Wake</a></h3>
           <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
           <p>Enciende tu PC desde el móvil cuando no estés en casa y conéctate con Escritorio remoto por Tailscale. Solo biblioteca estándar de Python, sin cuentas ni nube.</p>
-          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank</code></pre></div>
           <a class="more" href="wake.html">Sobre Wake</a>
         </article>
       </div>
@@ -258,8 +258,8 @@
 
   <section id="replay-teaser" aria-labelledby="replay-title">
     <div class="wrap">
-      <h2 id="replay-title">Previsto: una caja negra</h2>
-      <p>Una reproducción de una ejecución de autopilot, paso a paso: fases, gates, commits, hallazgos de revisión, instrucciones desde el móvil y límites. Aún no está construida. La demo usa una <strong>ejecución de ejemplo sintética</strong> para mostrar la idea; cualquier reproducción real se depuraría de datos sensibles antes de mostrarse.</p>
+      <h2 id="replay-title">La caja negra</h2>
+      <p>El hook Stop de autopilot añade una línea por parada a <code>.claude/autopilot/flight.jsonl</code> (se activa con <code>flight_recorder=1</code> en <code>autopilot.conf</code>) y <code>tools/replay.py</code> la convierte en una reproducción sin conexión: fases, gates, commits, hallazgos de revisión, instrucciones desde el móvil y límites. La demo de aquí usa una <strong>ejecución de ejemplo sintética</strong>; cualquier reproducción real se depuraría de datos sensibles antes de mostrarse.</p>
       <p><a class="btn btn-secondary" href="replay.html">Abrir la reproducción de ejemplo</a></p>
     </div>
   </section>
@@ -297,7 +297,7 @@
       </details>
       <details>
         <summary>¿La reproducción de este sitio es una ejecución real?</summary>
-        <p>No. Es un ejemplo sintético escrito a mano, etiquetado como tal. La caja negra está prevista. Antes de mostrar cualquier reproducción o log real, una herramienta de depuración elimina rutas, nombres de usuario, correos y tokens, y el propietario revisa el resultado.</p>
+        <p>No. Es un ejemplo sintético escrito a mano, etiquetado como tal. La caja negra en sí ya existe. Antes de mostrar cualquier reproducción o log real, una herramienta de depuración elimina rutas, nombres de usuario, correos y tokens, y el propietario revisa el resultado.</p>
       </details>
     </div>
   </section>

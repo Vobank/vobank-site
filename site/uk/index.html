@@ -114,7 +114,7 @@
         <article class="card">
           <h3><a href="fresh-web.html">fresh-web</a></h3>
           <div><span class="tag">MCP-сервер</span><span class="tag">без API-ключів</span></div>
-          <p>Актуальний доступ до вебу з посиланнями на джерела: <code>web_search</code>, <code>web_read</code> і <code>web_research</code>. Лише стандартна бібліотека Python, без облікових записів, без телеметрії.</p>
+          <p>Актуальний доступ до вебу з посиланнями на джерела: <code>web_search</code>, <code>web_read</code>, <code>web_research</code>, <code>web_verify</code> і <code>package_intel</code>. Лише стандартна бібліотека Python, без облікових записів, без телеметрії.</p>
           <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
           <a class="more" href="fresh-web.html">Про fresh-web</a>
         </article>
@@ -129,7 +129,7 @@
           <h3><a href="wake.html">Wake</a></h3>
           <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
           <p>Вмикайте ПК з телефона, коли вас немає вдома, і підключайтеся через Віддалений робочий стіл по Tailscale. Лише стандартна бібліотека Python, без акаунтів і хмари.</p>
-          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank</code></pre></div>
           <a class="more" href="wake.html">Про Wake</a>
         </article>
       </div>
@@ -258,8 +258,8 @@
 
   <section id="replay-teaser" aria-labelledby="replay-title">
     <div class="wrap">
-      <h2 id="replay-title">У планах: «чорна скринька»</h2>
-      <p>Відтворення запуску autopilot крок за кроком: фази, gates, коміти, знахідки рев'ю, вказівки з телефона й ліміти. Її ще не створено. Демо використовує <strong>синтетичний приклад запуску</strong>, щоб показати ідею; будь-який справжній запис перед показом було б знеособлено.</p>
+      <h2 id="replay-title">«Чорна скринька»</h2>
+      <p>Stop-хук autopilot записує по одному рядку на кожну зупинку в <code>.claude/autopilot/flight.jsonl</code> (вмикається <code>flight_recorder=1</code> в <code>autopilot.conf</code>), а <code>tools/replay.py</code> перетворює його на офлайн-відтворення: фази, gates, коміти, знахідки рев'ю, вказівки з телефона й ліміти. Демо тут використовує <strong>синтетичний приклад запуску</strong>; будь-який справжній запис перед показом було б знеособлено.</p>
       <p><a class="btn btn-secondary" href="replay.html">Відкрити приклад запису</a></p>
     </div>
   </section>
@@ -297,7 +297,7 @@
       </details>
       <details>
         <summary>Чи справжній запуск показано в записі на цьому сайті?</summary>
-        <p>Ні. Це синтетичний приклад, написаний уручну й позначений як такий. «Чорна скринька» — у планах. Перш ніж показати будь-який справжній запис чи лог, інструмент знеособлення вилучає шляхи, імена користувачів, адреси e-mail і токени, а власник перевіряє результат.</p>
+        <p>Ні. Це синтетичний приклад, написаний уручну й позначений як такий. Сама «чорна скринька» вже працює. Перш ніж показати будь-який справжній запис чи лог, інструмент знеособлення вилучає шляхи, імена користувачів, адреси e-mail і токени, а власник перевіряє результат.</p>
       </details>
     </div>
   </section>

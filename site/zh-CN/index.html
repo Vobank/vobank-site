@@ -114,7 +114,7 @@
         <article class="card">
           <h3><a href="fresh-web.html">fresh-web</a></h3>
           <div><span class="tag">MCP 服务器</span><span class="tag">无需 API 密钥</span></div>
-          <p>带引用的最新网络访问:<code>web_search</code>、<code>web_read</code> 和 <code>web_research</code>。仅用 Python 标准库,无账号,无遥测。</p>
+          <p>带引用的最新网络访问:<code>web_search</code>、<code>web_read</code>、<code>web_research</code>、<code>web_verify</code> 和 <code>package_intel</code>。仅用 Python 标准库,无账号,无遥测。</p>
           <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
           <a class="more" href="fresh-web.html">了解 fresh-web</a>
         </article>
@@ -129,7 +129,7 @@
           <h3><a href="wake.html">Wake</a></h3>
           <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
           <p>你不在家时用手机给电脑开机,然后通过 Tailscale 上的远程桌面连接。仅用 Python 标准库,无需账号和云。</p>
-          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank</code></pre></div>
           <a class="more" href="wake.html">关于 Wake</a>
         </article>
       </div>
@@ -258,8 +258,8 @@
 
   <section id="replay-teaser" aria-labelledby="replay-title">
     <div class="wrap">
-      <h2 id="replay-title">计划中:飞行记录仪</h2>
-      <p>逐步回放一次 autopilot 运行:阶段、门禁、提交、评审发现、手机指令和限额。目前尚未实现。演示使用一份<strong>合成的示例运行</strong>来展示这一想法;任何真实回放在展示之前都会先做脱敏处理。</p>
+      <h2 id="replay-title">飞行记录仪</h2>
+      <p>autopilot 的 Stop 钩子每次停止时会向 <code>.claude/autopilot/flight.jsonl</code> 追加一行(在 <code>autopilot.conf</code> 中用 <code>flight_recorder=1</code> 启用),<code>tools/replay.py</code> 再把它生成离线回放:阶段、门禁、提交、评审发现、手机指令和限额。这里的演示使用一份<strong>合成的示例运行</strong>;任何真实回放在展示之前都会先做脱敏处理。</p>
       <p><a class="btn btn-secondary" href="replay.html">打开示例回放</a></p>
     </div>
   </section>
@@ -297,7 +297,7 @@
       </details>
       <details>
         <summary>本站的回放是真实运行吗?</summary>
-        <p>不是。它是手写的合成示例,并已如此标注。飞行记录仪仍在计划中。在展示任何真实回放或日志之前,会先用脱敏工具清除路径、用户名、电子邮件和令牌,再由所有者审阅结果。</p>
+        <p>不是。它是手写的合成示例,并已如此标注。飞行记录仪本身已经可用。在展示任何真实回放或日志之前,会先用脱敏工具清除路径、用户名、电子邮件和令牌,再由所有者审阅结果。</p>
       </details>
     </div>
   </section>

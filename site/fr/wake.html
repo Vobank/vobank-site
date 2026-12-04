@@ -78,6 +78,7 @@
       <div class="codeblock"><pre><code>téléphone / portable --Tailscale--> relais à la maison (toujours allumé) --Wake-on-LAN--> PC
 téléphone / portable ==== Bureau à distance via Tailscale (vous saisissez le mot de passe) ====> PC</code></pre></div>
       <ul class="checklist">
+        <li><strong>Pas d'appareil à la maison : veille + check-in.</strong> Mettez le PC en veille (pas à l'arrêt) et activez le mode check-in : une tâche planifiée le réveille toutes les N minutes et lit un sujet ntfy.sh privé. Si vous avez appuyé sur le bouton du téléphone (un favori sur l'écran d'accueil), il reste allumé ; sinon il se rendort en quelques secondes. Rien ne doit tourner à la maison, mais le PC se réveille jusqu'à N minutes après l'appui et doit être autorisé à se mettre en veille.</li>
         <li>Un PC éteint ne se réveille que sur un <em>paquet magique</em> envoyé à l'intérieur de votre réseau domestique. C'est donc quelque chose de toujours allumé chez vous qui l'envoie : votre routeur (beaucoup ont un bouton Wake-on-LAN dans leur appli) ou un petit relais sur un vieux téléphone Android, un Raspberry Pi ou un NAS.</li>
         <li>Le Bureau à distance ne fonctionne qu'à l'intérieur de Tailscale, un réseau privé entre vos propres appareils. Il n'est jamais ouvert à internet : la règle du pare-feu n'autorise le Bureau à distance que sur l'interface Tailscale, depuis des adresses Tailscale.</li>
         <li>Quand vous vous connectez, Visual Studio (ou VS Code) s'ouvre avec votre projet.</li>
@@ -130,7 +131,7 @@ claude plugin install wake@vobank-wake</code></pre></div>
         <li><a href="panel.html">Panneau</a></li>
         <li><a href="remote.html">Application mobile</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
-        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
         <li><a href="replay.html">Démo de relecture</a></li>
       </ul>
     </nav>

@@ -78,6 +78,7 @@
       <div class="codeblock"><pre><code>Handy / Laptop --Tailscale--> Relay zu Hause (immer an) --Wake-on-LAN--> PC
 Handy / Laptop ==== Remotedesktop über Tailscale (du gibst das Passwort ein) ====> PC</code></pre></div>
       <ul class="checklist">
+        <li><strong>Kein Gerät zu Hause: Energiesparmodus + Check-in.</strong> Versetze den PC in den Energiesparmodus (nicht Herunterfahren) und aktiviere den Check-in-Modus: Eine geplante Aufgabe weckt ihn alle N Minuten und liest ein privates ntfy.sh-Topic. Hast du die Handy-Taste gedrückt (ein Lesezeichen auf dem Startbildschirm), bleibt er wach; sonst schläft er nach wenigen Sekunden wieder ein. Zu Hause muss nichts laufen, aber der PC wacht bis zu N Minuten nach dem Drücken auf und muss schlafen dürfen.</li>
         <li>Ein ausgeschalteter PC wacht nur durch ein <em>Magic Packet</em> auf, das im Heimnetz gesendet wird. Also sendet es etwas, das zu Hause immer läuft: dein Router (viele haben in ihrer App eine Wake-on-LAN-Taste) oder ein kleines Relay auf einem alten Android-Handy, einem Raspberry Pi oder einem NAS.</li>
         <li>Remotedesktop läuft nur innerhalb von Tailscale, einem privaten Netzwerk zwischen deinen eigenen Geräten. Er wird nie ins Internet geöffnet: Die Firewall-Regel erlaubt Remotedesktop nur auf der Tailscale-Schnittstelle und nur von Tailscale-Adressen.</li>
         <li>Wenn du dich anmeldest, öffnet sich Visual Studio (oder VS Code) mit deinem Projekt.</li>
@@ -130,7 +131,7 @@ claude plugin install wake@vobank-wake</code></pre></div>
         <li><a href="panel.html">Panel</a></li>
         <li><a href="remote.html">Handy-App</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
-        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
         <li><a href="replay.html">Replay-Demo</a></li>
       </ul>
     </nav>

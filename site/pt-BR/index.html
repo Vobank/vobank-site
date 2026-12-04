@@ -114,7 +114,7 @@
         <article class="card">
           <h3><a href="fresh-web.html">fresh-web</a></h3>
           <div><span class="tag">servidor MCP</span><span class="tag">sem chaves de API</span></div>
-          <p>Acesso à web atual, com citações: <code>web_search</code>, <code>web_read</code> e <code>web_research</code>. Somente a biblioteca padrão do Python, sem contas, sem telemetria.</p>
+          <p>Acesso à web atual, com citações: <code>web_search</code>, <code>web_read</code>, <code>web_research</code>, <code>web_verify</code> e <code>package_intel</code>. Somente a biblioteca padrão do Python, sem contas, sem telemetria.</p>
           <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
           <a class="more" href="fresh-web.html">Sobre o fresh-web</a>
         </article>
@@ -129,7 +129,7 @@
           <h3><a href="wake.html">Wake</a></h3>
           <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
           <p>Ligue seu PC pelo celular quando estiver fora e conecte-se pela Área de Trabalho Remota via Tailscale. Só a biblioteca padrão do Python, sem contas nem nuvem.</p>
-          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank</code></pre></div>
           <a class="more" href="wake.html">Sobre o Wake</a>
         </article>
       </div>
@@ -258,8 +258,8 @@
 
   <section id="replay-teaser" aria-labelledby="replay-title">
     <div class="wrap">
-      <h2 id="replay-title">Planejado: uma caixa-preta</h2>
-      <p>Uma reprodução de uma execução do autopilot, passo a passo: fases, gates, commits, achados de revisão, instruções do celular e limites. Ainda não foi construída. A demo usa uma <strong>execução de exemplo sintética</strong> para mostrar a ideia; qualquer reprodução real seria higienizada antes de ser exibida.</p>
+      <h2 id="replay-title">A caixa-preta</h2>
+      <p>O hook Stop do autopilot acrescenta uma linha a cada parada em <code>.claude/autopilot/flight.jsonl</code> (ativado por <code>flight_recorder=1</code> em <code>autopilot.conf</code>), e <code>tools/replay.py</code> a transforma em uma reprodução offline: fases, gates, commits, achados de revisão, instruções do celular e limites. A demo aqui usa uma <strong>execução de exemplo sintética</strong>; qualquer reprodução real seria higienizada antes de ser exibida.</p>
       <p><a class="btn btn-secondary" href="replay.html">Abrir a reprodução de exemplo</a></p>
     </div>
   </section>
@@ -297,7 +297,7 @@
       </details>
       <details>
         <summary>A reprodução deste site é uma execução real?</summary>
-        <p>Não. É um exemplo sintético escrito à mão, identificado como tal. A caixa-preta está planejada. Antes de qualquer reprodução ou log real ser exibido, uma ferramenta de higienização remove caminhos, nomes de usuário, e-mails e tokens, e o proprietário revisa o resultado.</p>
+        <p>Não. É um exemplo sintético escrito à mão, identificado como tal. A caixa-preta em si já existe. Antes de qualquer reprodução ou log real ser exibido, uma ferramenta de higienização remove caminhos, nomes de usuário, e-mails e tokens, e o proprietário revisa o resultado.</p>
       </details>
     </div>
   </section>

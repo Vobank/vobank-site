@@ -78,6 +78,7 @@
       <div class="codeblock"><pre><code>폰 / 노트북 --Tailscale--> 집의 릴레이(항상 켜짐) --Wake-on-LAN--> PC
 폰 / 노트북 ==== Tailscale을 통한 원격 데스크톱(비밀번호는 직접 입력) ====> PC</code></pre></div>
       <ul class="checklist">
+        <li><strong>집에 기기가 없다면: 절전 + 체크인.</strong> PC를 절전 상태(종료 아님)로 두고 체크인 모드를 켭니다. 예약 작업이 N분마다 PC를 깨워 비공개 ntfy.sh 토픽을 확인합니다. 폰의 버튼(홈 화면 북마크)을 눌렀다면 켜진 채로 있고, 아니면 몇 초 만에 다시 잠듭니다. 집에서 계속 켜 둘 것은 없지만, 누른 뒤 최대 N분 후에 깨어나며 PC가 절전 상태로 들어갈 수 있어야 합니다.</li>
         <li>꺼진 PC는 집 네트워크 안에서 보낸 <em>매직 패킷</em>에만 깨어납니다. 그래서 집에서 항상 켜져 있는 무언가가 이를 보냅니다. 공유기(앱에 Wake-on-LAN 버튼이 있는 경우가 많습니다) 또는 오래된 Android 폰, Raspberry Pi, NAS 위의 작은 릴레이입니다.</li>
         <li>원격 데스크톱은 내 기기들 사이의 사설 네트워크인 Tailscale 안에서만 동작합니다. 인터넷에는 절대 열리지 않습니다. 방화벽 규칙은 Tailscale 인터페이스에서 Tailscale 주소로부터 오는 연결에만 원격 데스크톱을 허용합니다.</li>
         <li>로그인하면 Visual Studio(또는 VS Code)가 프로젝트를 연 상태로 열립니다.</li>
@@ -130,7 +131,7 @@ claude plugin install wake@vobank-wake</code></pre></div>
         <li><a href="panel.html">패널</a></li>
         <li><a href="remote.html">폰 앱</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
-        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
         <li><a href="replay.html">리플레이 데모</a></li>
       </ul>
     </nav>

@@ -114,7 +114,7 @@
         <article class="card">
           <h3><a href="fresh-web.html">fresh-web</a></h3>
           <div><span class="tag">MCP サーバー</span><span class="tag">API キー不要</span></div>
-          <p>引用付きの最新ウェブアクセス: <code>web_search</code>、<code>web_read</code>、<code>web_research</code>。Python 標準ライブラリのみで、アカウントもテレメトリも不要です。</p>
+          <p>引用付きの最新ウェブアクセス: <code>web_search</code>、<code>web_read</code>、<code>web_research</code>、<code>web_verify</code>、<code>package_intel</code>。Python 標準ライブラリのみで、アカウントもテレメトリも不要です。</p>
           <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
           <a class="more" href="fresh-web.html">fresh-web について</a>
         </article>
@@ -129,7 +129,7 @@
           <h3><a href="wake.html">Wake</a></h3>
           <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
           <p>外出先でもスマホから PC の電源を入れ、Tailscale 経由のリモート デスクトップで接続します。Python 標準ライブラリのみ、アカウントもクラウドも不要です。</p>
-          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank</code></pre></div>
           <a class="more" href="wake.html">Wake について</a>
         </article>
       </div>
@@ -258,8 +258,8 @@
 
   <section id="replay-teaser" aria-labelledby="replay-title">
     <div class="wrap">
-      <h2 id="replay-title">計画中: フライトレコーダー</h2>
-      <p>autopilot の実行をステップごとに再生する機能です。フェーズ、ゲート、コミット、レビューの指摘、スマホからの指示、上限を追えます。まだ実装されていません。デモでは考え方を示すために<strong>合成したサンプル実行</strong>を使っています。実際のリプレイは、表示前にマスキング処理を行います。</p>
+      <h2 id="replay-title">フライトレコーダー</h2>
+      <p>autopilot の Stop フックは、停止のたびに <code>.claude/autopilot/flight.jsonl</code> へ 1 行を追記し(<code>autopilot.conf</code> の <code>flight_recorder=1</code> で有効)、<code>tools/replay.py</code> がそれをオフラインのリプレイに変換します。フェーズ、ゲート、コミット、レビューの指摘、スマホからの指示、上限を追えます。ここのデモは<strong>合成したサンプル実行</strong>を使っています。実際のリプレイは、表示前にマスキング処理を行います。</p>
       <p><a class="btn btn-secondary" href="replay.html">サンプルのリプレイを開く</a></p>
     </div>
   </section>
@@ -297,7 +297,7 @@
       </details>
       <details>
         <summary>このサイトのリプレイは実際の実行ですか?</summary>
-        <p>いいえ。手書きの合成サンプルで、その旨を明記しています。フライトレコーダーは計画段階です。実際のリプレイやログを表示する前には、マスキングツールでパスやユーザー名、メールアドレス、トークンを取り除き、所有者が結果を確認します。</p>
+        <p>いいえ。手書きの合成サンプルで、その旨を明記しています。フライトレコーダー自体は提供済みです。実際のリプレイやログを表示する前には、マスキングツールでパスやユーザー名、メールアドレス、トークンを取り除き、所有者が結果を確認します。</p>
       </details>
     </div>
   </section>

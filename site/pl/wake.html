@@ -78,6 +78,7 @@
       <div class="codeblock"><pre><code>telefon / laptop --Tailscale--> przekaźnik w domu (zawsze włączony) --Wake-on-LAN--> komputer
 telefon / laptop ==== Pulpit zdalny przez Tailscale (hasło wpisujesz ty) ====> komputer</code></pre></div>
       <ul class="checklist">
+        <li><strong>Brak urządzenia w domu: uśpienie + check-in.</strong> Uśpij komputer (nie wyłączaj go) i włącz tryb check-in: zaplanowane zadanie budzi go co N minut i odczytuje prywatny temat ntfy.sh. Jeśli użyjesz przycisku na telefonie (zakładki na ekranie głównym), komputer zostaje włączony; w przeciwnym razie po kilku sekundach znów zasypia. W domu nic nie musi działać, ale komputer budzi się do N minut po naciśnięciu i musi mieć zezwolenie na uśpienie.</li>
         <li>Wyłączony komputer budzi się tylko na <em>magiczny pakiet</em> wysłany wewnątrz twojej sieci domowej. Wysyła go więc coś, co w domu jest zawsze włączone: router (wiele ma w aplikacji przycisk Wake-on-LAN) albo mały przekaźnik na starym telefonie z Androidem, Raspberry Pi lub NAS-ie.</li>
         <li>Pulpit zdalny działa tylko wewnątrz Tailscale, prywatnej sieci między twoimi własnymi urządzeniami. Nigdy nie jest otwierany na internet: reguła zapory zezwala na Pulpit zdalny tylko na interfejsie Tailscale i tylko z adresów Tailscale.</li>
         <li>Gdy się zalogujesz, Visual Studio (lub VS Code) otwiera się z twoim projektem.</li>
@@ -130,7 +131,7 @@ claude plugin install wake@vobank-wake</code></pre></div>
         <li><a href="panel.html">Panel</a></li>
         <li><a href="remote.html">Aplikacja na telefon</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
-        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
         <li><a href="replay.html">Demo nagrania</a></li>
       </ul>
     </nav>

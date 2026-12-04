@@ -114,7 +114,7 @@
         <article class="card">
           <h3><a href="fresh-web.html">fresh-web</a></h3>
           <div><span class="tag">serveur MCP</span><span class="tag">pas de clés API</span></div>
-          <p>Accès web actuel et cité : <code>web_search</code>, <code>web_read</code> et <code>web_research</code>. Bibliothèque standard de Python uniquement, pas de comptes, pas de télémétrie.</p>
+          <p>Accès web actuel et cité : <code>web_search</code>, <code>web_read</code>, <code>web_research</code>, <code>web_verify</code> et <code>package_intel</code>. Bibliothèque standard de Python uniquement, pas de comptes, pas de télémétrie.</p>
           <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
           <a class="more" href="fresh-web.html">À propos de fresh-web</a>
         </article>
@@ -129,7 +129,7 @@
           <h3><a href="wake.html">Wake</a></h3>
           <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
           <p>Allumez votre PC depuis votre téléphone quand vous êtes absent, puis connectez-vous avec le Bureau à distance via Tailscale. Bibliothèque standard Python seule, sans compte ni cloud.</p>
-          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank</code></pre></div>
           <a class="more" href="wake.html">À propos de Wake</a>
         </article>
       </div>
@@ -258,8 +258,8 @@
 
   <section id="replay-teaser" aria-labelledby="replay-title">
     <div class="wrap">
-      <h2 id="replay-title">Prévu : une boîte noire</h2>
-      <p>Une relecture d'une exécution d'autopilot, pas à pas : phases, gates, commits, constats de relecture, instructions envoyées depuis le téléphone et limites. Elle n'est pas encore construite. La démo utilise une <strong>exécution d'exemple synthétique</strong> pour montrer l'idée ; toute vraie relecture serait expurgée avant d'être montrée.</p>
+      <h2 id="replay-title">La boîte noire</h2>
+      <p>Le hook Stop d'autopilot ajoute une ligne à chaque arrêt dans <code>.claude/autopilot/flight.jsonl</code> (activé par <code>flight_recorder=1</code> dans <code>autopilot.conf</code>), et <code>tools/replay.py</code> en fait une relecture hors ligne : phases, gates, commits, constats de relecture, instructions envoyées depuis le téléphone et limites. La démo ici utilise une <strong>exécution d'exemple synthétique</strong> ; toute vraie relecture serait expurgée avant d'être montrée.</p>
       <p><a class="btn btn-secondary" href="replay.html">Ouvrir la relecture d'exemple</a></p>
     </div>
   </section>
@@ -297,7 +297,7 @@
       </details>
       <details>
         <summary>La relecture de ce site est-elle une vraie exécution ?</summary>
-        <p>Non. C'est un exemple synthétique écrit à la main, signalé comme tel. La boîte noire est prévue. Avant d'afficher une vraie relecture ou un vrai journal, un outil d'expurgation supprime les chemins, noms d'utilisateur, e-mails et jetons, et le propriétaire vérifie le résultat.</p>
+        <p>Non. C'est un exemple synthétique écrit à la main, signalé comme tel. La boîte noire elle-même existe déjà. Avant d'afficher une vraie relecture ou un vrai journal, un outil d'expurgation supprime les chemins, noms d'utilisateur, e-mails et jetons, et le propriétaire vérifie le résultat.</p>
       </details>
     </div>
   </section>

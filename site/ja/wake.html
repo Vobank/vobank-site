@@ -78,6 +78,7 @@
       <div class="codeblock"><pre><code>スマホ / ノート PC --Tailscale--> 自宅のリレー(常時オン) --Wake-on-LAN--> PC
 スマホ / ノート PC ==== Tailscale 経由のリモート デスクトップ(パスワードはあなたが入力) ====> PC</code></pre></div>
       <ul class="checklist">
+        <li><strong>自宅にデバイスがない場合: スリープ + チェックイン。</strong> PC をスリープ(シャットダウンではなく)にしてチェックインモードを有効にします。スケジュールされたタスクが N 分ごとに PC を起こし、専用の ntfy.sh トピックを確認します。スマホのボタン(ホーム画面のブックマーク)を押していれば起動したままになり、押していなければ数秒でまたスリープします。自宅で常時動かすものはありませんが、押してから最大 N 分後に起動し、PC がスリープできる設定である必要があります。</li>
         <li>電源が切れた PC は、自宅ネットワーク内で送られる<em>マジックパケット</em>でのみ起動します。そのため、自宅で常にオンのものが送ります。ルーター(アプリに Wake-on-LAN ボタンがあるものが多い)か、古い Android スマホ、Raspberry Pi、NAS 上の小さなリレーです。</li>
         <li>リモート デスクトップは、自分のデバイス同士の専用ネットワークである Tailscale の中だけで動きます。インターネットには公開されません。ファイアウォールのルールは、Tailscale インターフェイス上で Tailscale アドレスからの接続にだけリモート デスクトップを許可します。</li>
         <li>サインインすると、Visual Studio(または VS Code)がプロジェクトを開いた状態で起動します。</li>
@@ -130,7 +131,7 @@ claude plugin install wake@vobank-wake</code></pre></div>
         <li><a href="panel.html">パネル</a></li>
         <li><a href="remote.html">スマホアプリ</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
-        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
         <li><a href="replay.html">リプレイデモ</a></li>
       </ul>
     </nav>

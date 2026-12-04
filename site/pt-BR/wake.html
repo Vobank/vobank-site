@@ -78,6 +78,7 @@
       <div class="codeblock"><pre><code>celular / notebook --Tailscale--> relay em casa (sempre ligado) --Wake-on-LAN--> PC
 celular / notebook ==== Área de Trabalho Remota pelo Tailscale (você digita a senha) ====> PC</code></pre></div>
       <ul class="checklist">
+        <li><strong>Sem dispositivo em casa: Suspensão + check-in.</strong> Coloque o PC em suspensão (não desligue) e ative o modo check-in: uma tarefa agendada o acorda a cada N minutos e lê um tópico privado do ntfy.sh. Se você tocou no botão do celular (um favorito na tela inicial), ele continua ligado; se não, volta a dormir em segundos. Nada precisa ficar ligado em casa, mas o PC acorda até N minutos depois do toque e precisa ter permissão para entrar em suspensão.</li>
         <li>Um PC desligado só acorda com um <em>pacote mágico</em> enviado dentro da sua rede doméstica. Por isso quem o envia é algo que fica sempre ligado em casa: seu roteador (muitos têm um botão de Wake-on-LAN no app) ou um pequeno relay num celular Android antigo, num Raspberry Pi ou num NAS.</li>
         <li>A Área de Trabalho Remota roda apenas dentro do Tailscale, uma rede privada entre os seus próprios dispositivos. Ela nunca é aberta para a internet: a regra do firewall permite a Área de Trabalho Remota só na interface do Tailscale, a partir de endereços do Tailscale.</li>
         <li>Quando você entra, o Visual Studio (ou o VS Code) abre com o seu projeto.</li>
@@ -130,7 +131,7 @@ claude plugin install wake@vobank-wake</code></pre></div>
         <li><a href="panel.html">Painel</a></li>
         <li><a href="remote.html">App para celular</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
-        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
         <li><a href="replay.html">Demo de reprodução</a></li>
       </ul>
     </nav>

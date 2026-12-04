@@ -78,6 +78,7 @@
       <div class="codeblock"><pre><code>手机 / 笔记本 --Tailscale--> 家中的中继(常开) --Wake-on-LAN--> 电脑
 手机 / 笔记本 ==== 经 Tailscale 的远程桌面(密码由你输入) ====> 电脑</code></pre></div>
       <ul class="checklist">
+        <li><strong>家里没有设备:睡眠 + 签到。</strong> 让电脑进入睡眠(不要关机)并开启签到模式:计划任务每 N 分钟唤醒电脑一次,读取一个私有的 ntfy.sh 主题。如果你按过手机上的按钮(主屏幕书签),电脑会保持开机;否则几秒后再次睡眠。家里无需常开任何设备,但电脑最多会在按下后 N 分钟才醒来,且必须允许它睡眠。</li>
         <li>关机的电脑只会被在家庭网络内部发出的<em>魔术包</em>唤醒。所以由家里一直开着的设备来发送:你的路由器(很多路由器的 App 里有 Wake-on-LAN 按钮),或者旧安卓手机、树莓派、NAS 上的小型中继。</li>
         <li>远程桌面只在 Tailscale 内运行,这是你自己设备之间的私有网络。它绝不会向互联网开放:防火墙规则只允许在 Tailscale 接口上、来自 Tailscale 地址的远程桌面连接。</li>
         <li>登录后,Visual Studio(或 VS Code)会带着你的项目打开。</li>
@@ -130,7 +131,7 @@ claude plugin install wake@vobank-wake</code></pre></div>
         <li><a href="panel.html">面板</a></li>
         <li><a href="remote.html">手机应用</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
-        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
         <li><a href="replay.html">回放演示</a></li>
       </ul>
     </nav>

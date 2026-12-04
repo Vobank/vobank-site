@@ -78,6 +78,7 @@
       <div class="codeblock"><pre><code>móvil / portátil --Tailscale--> relé en casa (siempre encendido) --Wake-on-LAN--> PC
 móvil / portátil ==== Escritorio remoto por Tailscale (la contraseña la escribes tú) ====> PC</code></pre></div>
       <ul class="checklist">
+        <li><strong>Sin dispositivo en casa: Suspensión + check-in.</strong> Pon el PC en suspensión (no lo apagues) y activa el modo check-in: una tarea programada lo despierta cada N minutos y lee un tema privado de ntfy.sh. Si pulsaste el botón del móvil (un marcador en la pantalla de inicio), se queda encendido; si no, vuelve a dormirse en segundos. No hace falta nada en casa, pero el PC despierta hasta N minutos después de pulsar y debe poder entrar en suspensión.</li>
         <li>Un PC apagado solo despierta con un <em>paquete mágico</em> enviado dentro de tu red doméstica. Por eso lo envía algo que siempre está encendido en casa: tu router (muchos tienen un botón de Wake-on-LAN en su app) o un pequeño relé en un móvil Android viejo, una Raspberry Pi o un NAS.</li>
         <li>Escritorio remoto funciona solo dentro de Tailscale, una red privada entre tus propios dispositivos. Nunca se abre a internet: la regla del cortafuegos permite Escritorio remoto solo en la interfaz de Tailscale y desde direcciones de Tailscale.</li>
         <li>Cuando inicias sesión, Visual Studio (o VS Code) se abre con tu proyecto.</li>
@@ -130,7 +131,7 @@ claude plugin install wake@vobank-wake</code></pre></div>
         <li><a href="panel.html">Panel</a></li>
         <li><a href="remote.html">App móvil</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
-        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
         <li><a href="replay.html">Demo de reproducción</a></li>
       </ul>
     </nav>

@@ -114,7 +114,7 @@
         <article class="card">
           <h3><a href="fresh-web.html">fresh-web</a></h3>
           <div><span class="tag">MCP-Server</span><span class="tag">keine API-Schlüssel</span></div>
-          <p>Aktueller Webzugriff mit Quellenangaben: <code>web_search</code>, <code>web_read</code> und <code>web_research</code>. Nur die Python-Standardbibliothek, keine Konten, keine Telemetrie.</p>
+          <p>Aktueller Webzugriff mit Quellenangaben: <code>web_search</code>, <code>web_read</code>, <code>web_research</code>, <code>web_verify</code> und <code>package_intel</code>. Nur die Python-Standardbibliothek, keine Konten, keine Telemetrie.</p>
           <div class="codeblock"><pre><code>/plugin install fresh-web@vobank</code></pre></div>
           <a class="more" href="fresh-web.html">Mehr zu fresh-web</a>
         </article>
@@ -129,7 +129,7 @@
           <h3><a href="wake.html">Wake</a></h3>
           <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
           <p>Schalte deinen PC vom Handy aus ein, wenn du unterwegs bist, und verbinde dich per Remotedesktop über Tailscale. Nur Python-Standardbibliothek, keine Konten, keine Cloud.</p>
-          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank</code></pre></div>
           <a class="more" href="wake.html">Mehr zu Wake</a>
         </article>
       </div>
@@ -258,8 +258,8 @@
 
   <section id="replay-teaser" aria-labelledby="replay-title">
     <div class="wrap">
-      <h2 id="replay-title">Geplant: ein Flugschreiber</h2>
-      <p>Ein Replay eines Autopilot-Laufs, Schritt für Schritt: Phasen, Gates, Commits, Review-Befunde, Handy-Anweisungen und Limits. Er ist noch nicht gebaut. Die Demo nutzt einen <strong>synthetischen Beispiellauf</strong>, um die Idee zu zeigen; ein echtes Replay würde vor der Anzeige geschwärzt.</p>
+      <h2 id="replay-title">Der Flugschreiber</h2>
+      <p>Der Stop-Hook von Autopilot schreibt bei jedem Halt eine Zeile nach <code>.claude/autopilot/flight.jsonl</code> (aktiv mit <code>flight_recorder=1</code> in <code>autopilot.conf</code>), und <code>tools/replay.py</code> macht daraus ein Offline-Replay: Phasen, Gates, Commits, Review-Befunde, Handy-Anweisungen und Limits. Die Demo hier nutzt einen <strong>synthetischen Beispiellauf</strong>; ein echtes Replay würde vor der Anzeige geschwärzt.</p>
       <p><a class="btn btn-secondary" href="replay.html">Beispiel-Replay öffnen</a></p>
     </div>
   </section>
@@ -297,7 +297,7 @@
       </details>
       <details>
         <summary>Ist das Replay auf dieser Website ein echter Lauf?</summary>
-        <p>Nein. Es ist ein handgeschriebenes synthetisches Beispiel und als solches gekennzeichnet. Der Flugschreiber ist geplant. Bevor ein echtes Replay oder Log gezeigt wird, entfernt ein Schwärzungswerkzeug Pfade, Benutzernamen, E-Mail-Adressen und Tokens, und der Eigentümer prüft das Ergebnis.</p>
+        <p>Nein. Es ist ein handgeschriebenes synthetisches Beispiel und als solches gekennzeichnet. Den Flugschreiber selbst gibt es bereits. Bevor ein echtes Replay oder Log gezeigt wird, entfernt ein Schwärzungswerkzeug Pfade, Benutzernamen, E-Mail-Adressen und Tokens, und der Eigentümer prüft das Ergebnis.</p>
       </details>
     </div>
   </section>
