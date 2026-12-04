@@ -87,8 +87,8 @@
 
   <section id="products" aria-labelledby="products-title">
     <div class="wrap">
-      <h2 id="products-title">五个插件,一个 marketplace</h2>
-      <p class="lead">五个插件都从同一个 <code>vobank</code> marketplace 安装,均采用 MIT 许可。</p>
+      <h2 id="products-title">六个插件,一个 marketplace</h2>
+      <p class="lead">六个插件都从同一个 <code>vobank</code> marketplace 安装,均采用 MIT 许可。</p>
       <div class="cards">
         <article class="card">
           <h3><a href="autopilot.html">Autopilot</a></h3>
@@ -124,6 +124,13 @@
           <p>让 Claude 在用完即弃的 Windows Sandbox 桌面中截屏、操作鼠标、键盘和窗口,你仍可继续使用自己的鼠标和键盘。</p>
           <div class="codeblock"><pre><code>/plugin install arms@vobank</code></pre></div>
           <a class="more" href="arms.html">了解 claude-arms</a>
+        </article>
+        <article class="card">
+          <h3><a href="wake.html">Wake</a></h3>
+          <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
+          <p>你不在家时用手机给电脑开机,然后通过 Tailscale 上的远程桌面连接。仅用 Python 标准库,无需账号和云。</p>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <a class="more" href="wake.html">关于 Wake</a>
         </article>
       </div>
       <p>每条安装命令都假定已先添加 marketplace:<code>/plugin marketplace add Vobank/claude-code-autopilot</code>。</p>
@@ -170,6 +177,14 @@
             <li>只有在你启用,并在同意窗口中用真实鼠标点击 Allow 之后,才会使用你的真实桌面。</li>
             <li>屏幕角落与热键的故障保护,主机上禁止使用 shell,并有审计日志。</li>
             <li><strong>已实机验证:</strong>在 Windows Sandbox 中端到端运行(2026 年 11 月)。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Wake</h3>
+          <ul class="checklist">
+            <li>远程桌面只通过 Tailscale,绝不向互联网开放。</li>
+            <li>唤醒请求带签名,重放会被拒绝,每 10 分钟最多唤醒 6 次。</li>
+            <li>设置会先保存每一个旧值,<code>undo</code> 会精确恢复。</li>
           </ul>
         </div>
       </div>
@@ -297,6 +312,7 @@
         <li><a href="remote.html">手机应用</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
         <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="wake.html">Wake</a></li>
         <li><a href="replay.html">回放演示</a></li>
       </ul>
     </nav>

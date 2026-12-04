@@ -87,8 +87,8 @@
 
   <section id="products" aria-labelledby="products-title">
     <div class="wrap">
-      <h2 id="products-title">Fünf Plugins, ein Marketplace</h2>
-      <p class="lead">Alle fünf werden aus demselben <code>vobank</code>-Marketplace installiert und stehen unter der MIT-Lizenz.</p>
+      <h2 id="products-title">Sechs Plugins, ein Marketplace</h2>
+      <p class="lead">Alle sechs werden aus demselben <code>vobank</code>-Marketplace installiert und stehen unter der MIT-Lizenz.</p>
       <div class="cards">
         <article class="card">
           <h3><a href="autopilot.html">Autopilot</a></h3>
@@ -124,6 +124,13 @@
           <p>Screenshots, Maus, Tastatur und Fenstersteuerung für Claude auf einem Wegwerf-Desktop in der Windows Sandbox, sodass du deine eigene Maus und Tastatur behältst.</p>
           <div class="codeblock"><pre><code>/plugin install arms@vobank</code></pre></div>
           <a class="more" href="arms.html">Mehr zu claude-arms</a>
+        </article>
+        <article class="card">
+          <h3><a href="wake.html">Wake</a></h3>
+          <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
+          <p>Schalte deinen PC vom Handy aus ein, wenn du unterwegs bist, und verbinde dich per Remotedesktop über Tailscale. Nur Python-Standardbibliothek, keine Konten, keine Cloud.</p>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <a class="more" href="wake.html">Mehr zu Wake</a>
         </article>
       </div>
       <p>Jede Installationszeile setzt voraus, dass zuvor der Marketplace hinzugefügt wurde: <code>/plugin marketplace add Vobank/claude-code-autopilot</code>.</p>
@@ -170,6 +177,14 @@
             <li>Dein echter Desktop erst, nachdem du ihn aktiviert und in einem Zustimmungsfenster mit einer echten Maus auf Allow geklickt hast.</li>
             <li>Fail-safe-Ecken und Hotkey, Shells auf dem Host tabu, ein Audit-Log.</li>
             <li><strong>Live geprüft:</strong> Durchlauf von Anfang bis Ende in der Windows Sandbox (November 2026).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Wake</h3>
+          <ul class="checklist">
+            <li>Remotedesktop nur über Tailscale, nie ins Internet geöffnet.</li>
+            <li>Aufwecken-Anfragen sind signiert, Wiederholungen werden abgewiesen, 6 Aufwecken pro 10 Minuten.</li>
+            <li>Das Setup sichert zuerst jeden alten Wert; <code>undo</code> stellt sie exakt wieder her.</li>
           </ul>
         </div>
       </div>
@@ -297,6 +312,7 @@
         <li><a href="remote.html">Handy-App</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
         <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="wake.html">Wake</a></li>
         <li><a href="replay.html">Replay-Demo</a></li>
       </ul>
     </nav>

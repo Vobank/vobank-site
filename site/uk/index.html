@@ -88,7 +88,7 @@
   <section id="products" aria-labelledby="products-title">
     <div class="wrap">
       <h2 id="products-title">П'ять плагінів, один marketplace</h2>
-      <p class="lead">Усі п'ять встановлюються з того самого marketplace <code>vobank</code> і мають ліцензію MIT.</p>
+      <p class="lead">Усі шість встановлюються з того самого marketplace <code>vobank</code> і мають ліцензію MIT.</p>
       <div class="cards">
         <article class="card">
           <h3><a href="autopilot.html">Autopilot</a></h3>
@@ -124,6 +124,13 @@
           <p>Знімки екрана, миша, клавіатура й керування вікнами для Claude в одноразовому робочому столі Windows Sandbox, тож ви зберігаєте власні мишу та клавіатуру.</p>
           <div class="codeblock"><pre><code>/plugin install arms@vobank</code></pre></div>
           <a class="more" href="arms.html">Про claude-arms</a>
+        </article>
+        <article class="card">
+          <h3><a href="wake.html">Wake</a></h3>
+          <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
+          <p>Вмикайте ПК з телефона, коли вас немає вдома, і підключайтеся через Віддалений робочий стіл по Tailscale. Лише стандартна бібліотека Python, без акаунтів і хмари.</p>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <a class="more" href="wake.html">Про Wake</a>
         </article>
       </div>
       <p>Кожен рядок встановлення передбачає, що marketplace уже додано: <code>/plugin marketplace add Vobank/claude-code-autopilot</code>.</p>
@@ -170,6 +177,14 @@
             <li>На вашому справжньому робочому столі лише після того, як ви ввімкнете це й клацнете Allow справжньою мишею у вікні згоди.</li>
             <li>Запобіжні кути екрана й гаряча клавіша, оболонки на хості під забороною, журнал аудиту.</li>
             <li><strong>Перевірено наживо:</strong> запуск від початку до кінця в Windows Sandbox (листопад 2026).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Wake</h3>
+          <ul class="checklist">
+            <li>Віддалений робочий стіл лише через Tailscale, в інтернет не відкривається.</li>
+            <li>Запити на вмикання підписані, повтори відхиляються, не більше 6 вмикань за 10 хвилин.</li>
+            <li>Налаштування спершу зберігає кожне старе значення; <code>undo</code> точно їх повертає.</li>
           </ul>
         </div>
       </div>
@@ -297,6 +312,7 @@
         <li><a href="remote.html">Застосунок для телефона</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
         <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="wake.html">Wake</a></li>
         <li><a href="replay.html">Демо запису</a></li>
       </ul>
     </nav>

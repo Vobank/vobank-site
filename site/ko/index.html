@@ -87,8 +87,8 @@
 
   <section id="products" aria-labelledby="products-title">
     <div class="wrap">
-      <h2 id="products-title">플러그인 다섯 개, 마켓플레이스 하나</h2>
-      <p class="lead">다섯 개 모두 같은 <code>vobank</code> 마켓플레이스에서 설치하며 MIT 라이선스입니다.</p>
+      <h2 id="products-title">플러그인 여섯 개, 마켓플레이스 하나</h2>
+      <p class="lead">여섯 개 모두 같은 <code>vobank</code> 마켓플레이스에서 설치하며 MIT 라이선스입니다.</p>
       <div class="cards">
         <article class="card">
           <h3><a href="autopilot.html">Autopilot</a></h3>
@@ -124,6 +124,13 @@
           <p>일회용 Windows Sandbox 데스크톱에서 Claude가 스크린샷, 마우스, 키보드, 창 제어를 수행합니다. 사용자는 자기 마우스와 키보드를 그대로 쓸 수 있습니다.</p>
           <div class="codeblock"><pre><code>/plugin install arms@vobank</code></pre></div>
           <a class="more" href="arms.html">claude-arms 소개</a>
+        </article>
+        <article class="card">
+          <h3><a href="wake.html">Wake</a></h3>
+          <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
+          <p>집을 비웠을 때 폰으로 PC를 켜고 Tailscale을 통한 원격 데스크톱으로 접속합니다. Python 표준 라이브러리만 사용하며 계정도 클라우드도 필요 없습니다.</p>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <a class="more" href="wake.html">Wake 소개</a>
         </article>
       </div>
       <p>각 설치 명령은 마켓플레이스를 먼저 추가했다고 가정합니다: <code>/plugin marketplace add Vobank/claude-code-autopilot</code>.</p>
@@ -170,6 +177,14 @@
             <li>실제 데스크톱은 사용자가 활성화하고 동의 창에서 실제 마우스로 허용을 클릭한 뒤에만 쓸 수 있습니다.</li>
             <li>페일세이프 화면 모서리와 단축키, 호스트의 셸 사용 금지, 감사 로그.</li>
             <li><strong>실제 구동 검증:</strong> Windows Sandbox에서 처음부터 끝까지 실행했습니다(2026년 11월).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Wake</h3>
+          <ul class="checklist">
+            <li>원격 데스크톱은 Tailscale을 통해서만 연결되며 인터넷에는 열리지 않습니다.</li>
+            <li>깨우기 요청은 서명되고, 재전송은 거부되며, 10분에 6회까지입니다.</li>
+            <li>설정은 기존 값을 먼저 모두 저장하고, <code>undo</code>가 정확히 복원합니다.</li>
           </ul>
         </div>
       </div>
@@ -297,6 +312,7 @@
         <li><a href="remote.html">폰 앱</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
         <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="wake.html">Wake</a></li>
         <li><a href="replay.html">리플레이 데모</a></li>
       </ul>
     </nav>

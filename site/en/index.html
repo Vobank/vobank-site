@@ -87,8 +87,8 @@
 
   <section id="products" aria-labelledby="products-title">
     <div class="wrap">
-      <h2 id="products-title">Five plugins, one marketplace</h2>
-      <p class="lead">All five install from the same <code>vobank</code> marketplace and are MIT-licensed.</p>
+      <h2 id="products-title">Six plugins, one marketplace</h2>
+      <p class="lead">All six install from the same <code>vobank</code> marketplace and are MIT-licensed.</p>
       <div class="cards">
         <article class="card">
           <h3><a href="autopilot.html">Autopilot</a></h3>
@@ -124,6 +124,13 @@
           <p>Screenshots, mouse, keyboard and window control for Claude in a disposable Windows Sandbox desktop, so you keep your own mouse and keyboard.</p>
           <div class="codeblock"><pre><code>/plugin install arms@vobank</code></pre></div>
           <a class="more" href="arms.html">About claude-arms</a>
+        </article>
+        <article class="card">
+          <h3><a href="wake.html">Wake</a></h3>
+          <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
+          <p>Turn your PC on from your phone while you are away, then connect with Remote Desktop over Tailscale. Python standard library, no accounts or cloud.</p>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <a class="more" href="wake.html">About Wake</a>
         </article>
       </div>
       <p>Each install line assumes the marketplace was added first: <code>/plugin marketplace add Vobank/claude-code-autopilot</code>.</p>
@@ -170,6 +177,14 @@
             <li>Your real desktop only after you enable it and click Allow with a real mouse in a consent window.</li>
             <li>Fail-safe corners and hotkey, shells off-limits on the host, an audit log.</li>
             <li><strong>Verified live:</strong> run end to end in Windows Sandbox (November 2026).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Wake</h3>
+          <ul class="checklist">
+            <li>Remote Desktop only through Tailscale, never opened to the internet.</li>
+            <li>Wake requests are signed, replays are refused, 6 wakes per 10 minutes.</li>
+            <li>Setup saves every old value first; <code>undo</code> restores them exactly.</li>
           </ul>
         </div>
       </div>
@@ -297,6 +312,7 @@
         <li><a href="remote.html">Phone app</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
         <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="wake.html">Wake</a></li>
         <li><a href="replay.html">Replay demo</a></li>
       </ul>
     </nav>

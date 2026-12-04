@@ -28,7 +28,7 @@ tests/                      redaction tests and static checks of the site
 
 Pages in each language: `index.html` (hero, install, the five products, safety and privacy, the
 "how autopilot works" diagram as inline SVG, the flight recorder teaser, FAQ), `autopilot.html`,
-`panel.html`, `remote.html`, `fresh-web.html`, `arms.html`, `replay.html`.
+`panel.html`, `remote.html`, `fresh-web.html`, `arms.html`, `wake.html`, `replay.html`.
 
 Every statement about the plugins comes from their READMEs. There are no star counts, download
 numbers or benchmarks; the only figure of that kind is the README's own early eval result, quoted

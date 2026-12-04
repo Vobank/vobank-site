@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wake · Vobank</title>
+<meta name="description" content="Включайте ПК из любого места и продолжайте работать: Wake-on-LAN через Tailscale, затем Удалённый рабочий стол с уже открытым проектом.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/wake.html">
+<link rel="alternate" hreflang="ru" href="../ru/wake.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/wake.html">
+<link rel="alternate" hreflang="es" href="../es/wake.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/wake.html">
+<link rel="alternate" hreflang="de" href="../de/wake.html">
+<link rel="alternate" hreflang="fr" href="../fr/wake.html">
+<link rel="alternate" hreflang="ja" href="../ja/wake.html">
+<link rel="alternate" hreflang="ko" href="../ko/wake.html">
+<link rel="alternate" hreflang="tr" href="../tr/wake.html">
+<link rel="alternate" hreflang="pl" href="../pl/wake.html">
+<link rel="alternate" hreflang="uk" href="../uk/wake.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Копировать" data-copied="Скопировано">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="index.html#products">Плагины</a>
+      <a href="index.html#safety">Безопасность</a>
+      <a href="index.html#how">Как работает автопилот</a>
+      <a href="replay.html">Демо записи</a>
+      <a href="index.html#faq">Вопросы</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Язык:</span>
+      <a href="../en/wake.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/wake.html" hreflang="ru" lang="ru" aria-current="true">RU</a>
+      <a href="../zh-CN/wake.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/wake.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/wake.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/wake.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/wake.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/wake.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/wake.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/wake.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/wake.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/wake.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Все языки</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Оформление" data-label-auto="Цветное" data-label-classic="Классическое" data-label-light="Белое" data-label-dark="Чёрное">Оформление</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Навигационная цепочка"><a href="index.html">Главная</a> / Wake</nav>
+      <h1 id="page-title">Wake</h1>
+      <p class="lead">ПК выключен, а вы не дома. Нажмите на телефоне <strong>Включить ПК</strong>, дождитесь статуса <em>up</em>, подключитесь через Удалённый рабочий стол, введите пароль Windows, и Visual Studio уже открыта с вашим проектом.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">Windows</li>
+        <li class="tag">Tailscale</li>
+        <li class="tag">Python 3.9+</li>
+        <li class="tag">без аккаунтов и нашего облака</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Как это работает</h2>
+      <div class="codeblock"><pre><code>телефон / ноутбук --Tailscale--> реле дома (всегда включено) --Wake-on-LAN--> ПК
+телефон / ноутбук ==== Удалённый рабочий стол через Tailscale (пароль вводите вы) ====> ПК</code></pre></div>
+      <ul class="checklist">
+        <li>Выключенный ПК просыпается только от <em>magic-пакета</em>, отправленного внутри домашней сети. Поэтому его отправляет что-то всегда включённое дома: ваш роутер (во многих в приложении есть кнопка Wake-on-LAN) или крошечное реле на старом Android-телефоне, Raspberry Pi или NAS.</li>
+        <li>Удалённый рабочий стол работает только внутри Tailscale — частной сети между вашими устройствами. В интернет он не открывается: правило брандмауэра разрешает Удалённый рабочий стол только на интерфейсе Tailscale и только с адресов Tailscale.</li>
+        <li>Когда вы входите, Visual Studio (или VS Code) открывается с вашим проектом.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="setup-title">
+    <div class="wrap">
+      <h2 id="setup-title">Что настраивается один раз</h2>
+      <ol class="checklist">
+        <li><strong>BIOS/UEFI:</strong> включите Wake on LAN (он же Power On By PCI-E или Resume by PME); выключите ErP / EuP / Deep Sleep.</li>
+        <li><strong>Кабель:</strong> пробуждение по Wi-Fi работает редко; используйте проводную сетевую карту.</li>
+        <li><strong>Tailscale</strong> на ПК и на телефоне или ноутбуке, один и тот же аккаунт.</li>
+        <li><strong>Роутер или реле:</strong> если в приложении роутера есть Wake-on-LAN, добавьте MAC-адрес ПК (его выводит <code>doctor</code>). Если нет, запустите реле на всегда включённом устройстве (Android с Termux, Raspberry Pi, NAS).</li>
+        <li><strong>Приложение Удалённого рабочего стола:</strong> Windows App (Android, iOS, macOS) или <code>mstsc</code> в Windows; адрес — имя ПК в Tailscale. На ПК нужна Windows Pro или Enterprise.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Безопасность</h2>
+      <ul class="checklist">
+        <li><strong>В интернет ничего не открывается.</strong> Правило брандмауэра разрешает Удалённый рабочий стол только на интерфейсе Tailscale и только с адресов Tailscale. Реле привязано к своему адресу Tailscale.</li>
+        <li><strong>Реле умеет две вещи:</strong> отправить magic-пакет и сказать, включён ли ПК. Запросы подписаны, повторы отклоняются, включений не больше 6 за 10 минут, все они пишутся в журнал.</li>
+        <li><strong>Всё обратимо.</strong> Настройка сначала сохраняет каждое старое значение, а <code>undo</code> их возвращает. Она не трогает пароли, аккаунты и BitLocker и никогда не выключает брандмауэр.</li>
+        <li><strong>Пароль Windows</strong> вводится только в приложении Удалённого рабочего стола. Wake его не видит и не хранит.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Установка</h2>
+      <p>Добавьте маркетплейс и установите плагин:</p>
+      <div class="codeblock"><pre><code>claude plugin marketplace add Vobank/vobank-wake
+claude plugin install wake@vobank-wake</code></pre></div>
+      <p>Затем в Claude Code выполните <code>/wake:setup</code>: он проведёт по всем шагам и спросит перед каждым изменением. Без Claude Code используйте <code>launcher/vobank-wake</code> (Windows: <code>launcher\vobank-wake.cmd</code>) с его командами (<code>doctor</code>, <code>setup</code>, <code>undo</code>, <code>wake</code>, <code>relay</code>); Python 3.9+.</p>
+      <p>Исходный код и полный список команд: <a href="https://github.com/Vobank/vobank-wake" rel="noopener noreferrer">github.com/Vobank/vobank-wake</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Плагины">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Автопилот</a></li>
+        <li><a href="panel.html">Панель</a></li>
+        <li><a href="remote.html">Приложение для телефона</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="replay.html">Демо записи</a></li>
+      </ul>
+    </nav>
+    <p>Плагины Vobank для Claude Code, лицензия MIT. Независимый проект, не связан с Anthropic.</p>
+    <p>На этом сайте нет cookies, трекеров, аналитики, внешних шрифтов и скриптов.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Исходный код и выпуски на GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

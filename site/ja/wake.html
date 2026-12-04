@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wake · Vobank</title>
+<meta name="description" content="外出先から PC の電源を入れて作業を続けられます。Tailscale 経由の Wake-on-LAN のあと、プロジェクトが開いた状態でリモート デスクトップに接続します。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/wake.html">
+<link rel="alternate" hreflang="ru" href="../ru/wake.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/wake.html">
+<link rel="alternate" hreflang="es" href="../es/wake.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/wake.html">
+<link rel="alternate" hreflang="de" href="../de/wake.html">
+<link rel="alternate" hreflang="fr" href="../fr/wake.html">
+<link rel="alternate" hreflang="ja" href="../ja/wake.html">
+<link rel="alternate" hreflang="ko" href="../ko/wake.html">
+<link rel="alternate" hreflang="tr" href="../tr/wake.html">
+<link rel="alternate" hreflang="pl" href="../pl/wake.html">
+<link rel="alternate" hreflang="uk" href="../uk/wake.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="コピー" data-copied="コピーしました">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html#products">プラグイン</a>
+      <a href="index.html#safety">安全性</a>
+      <a href="index.html#how">autopilot の仕組み</a>
+      <a href="replay.html">リプレイデモ</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">言語:</span>
+      <a href="../en/wake.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/wake.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/wake.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/wake.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/wake.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/wake.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/wake.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/wake.html" hreflang="ja" lang="ja" aria-current="true">日本語</a>
+      <a href="../ko/wake.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/wake.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/wake.html" hreflang="pl" lang="pl">PL</a>
+      <a href="../uk/wake.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">すべての言語</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="外観" data-label-auto="カラー" data-label-classic="クラシック" data-label-light="ホワイト" data-label-dark="ブラック">外観</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">ホーム</a> / Wake</nav>
+      <h1 id="page-title">Wake</h1>
+      <p class="lead">PC の電源が切れていて、あなたは外出中です。スマホで<strong>PC をオンにする</strong>を押し、<em>up</em> と表示されるまで待ち、リモート デスクトップで接続して Windows のパスワードを入力すると、Visual Studio がプロジェクトを開いた状態で待っています。</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">Windows</li>
+        <li class="tag">Tailscale</li>
+        <li class="tag">Python 3.9+</li>
+        <li class="tag">アカウント不要、独自クラウドなし</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">しくみ</h2>
+      <div class="codeblock"><pre><code>スマホ / ノート PC --Tailscale--> 自宅のリレー(常時オン) --Wake-on-LAN--> PC
+スマホ / ノート PC ==== Tailscale 経由のリモート デスクトップ(パスワードはあなたが入力) ====> PC</code></pre></div>
+      <ul class="checklist">
+        <li>電源が切れた PC は、自宅ネットワーク内で送られる<em>マジックパケット</em>でのみ起動します。そのため、自宅で常にオンのものが送ります。ルーター(アプリに Wake-on-LAN ボタンがあるものが多い)か、古い Android スマホ、Raspberry Pi、NAS 上の小さなリレーです。</li>
+        <li>リモート デスクトップは、自分のデバイス同士の専用ネットワークである Tailscale の中だけで動きます。インターネットには公開されません。ファイアウォールのルールは、Tailscale インターフェイス上で Tailscale アドレスからの接続にだけリモート デスクトップを許可します。</li>
+        <li>サインインすると、Visual Studio(または VS Code)がプロジェクトを開いた状態で起動します。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="setup-title">
+    <div class="wrap">
+      <h2 id="setup-title">最初に一度だけ行う設定</h2>
+      <ol class="checklist">
+        <li><strong>BIOS/UEFI:</strong> Wake on LAN(Power On By PCI-E や Resume by PME とも呼ばれます)をオンにし、ErP / EuP / Deep Sleep をオフにします。</li>
+        <li><strong>ケーブル:</strong> Wi-Fi でのウェイクはまず動きません。有線のネットワークカードを使ってください。</li>
+        <li><strong>Tailscale</strong> を PC とスマホまたはノート PC に入れ、同じアカウントでサインインします。</li>
+        <li><strong>ルーターまたはリレー:</strong> ルーターのアプリに Wake-on-LAN があれば、PC の MAC アドレス(<code>doctor</code> が表示します)を登録します。なければ、常時オンのデバイス(Termux 入りの Android、Raspberry Pi、NAS)でリレーを動かします。</li>
+        <li><strong>リモート デスクトップ アプリ:</strong> Windows App(Android、iOS、macOS)または Windows の <code>mstsc</code>。接続先は PC の Tailscale 名です。PC は Windows Pro または Enterprise が必要です。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">安全性</h2>
+      <ul class="checklist">
+        <li><strong>インターネットには何も公開しません。</strong> ファイアウォールのルールは、Tailscale インターフェイス上で Tailscale アドレスからの接続にだけリモート デスクトップを許可します。リレーは自身の Tailscale アドレスにバインドされます。</li>
+        <li><strong>リレーにできるのは 2 つだけ:</strong> マジックパケットの送信と、PC が起動しているかの応答です。リクエストは署名され、リプレイは拒否され、ウェイクは 10 分に 6 回までに制限されて記録されます。</li>
+        <li><strong>元に戻せます。</strong> セットアップは先に古い値をすべて保存し、<code>undo</code> がそれらを復元します。パスワード、アカウント、BitLocker には触れず、ファイアウォールを無効にすることもありません。</li>
+        <li><strong>Windows のパスワード</strong>は、リモート デスクトップ アプリにだけ入力します。Wake がそれを見たり保存したりすることはありません。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">インストール</h2>
+      <p>マーケットプレイスを追加してプラグインをインストールします。</p>
+      <div class="codeblock"><pre><code>claude plugin marketplace add Vobank/vobank-wake
+claude plugin install wake@vobank-wake</code></pre></div>
+      <p>そのあと Claude Code で <code>/wake:setup</code> を実行します。すべての手順を案内し、変更の前に毎回確認します。Claude Code がない場合は <code>launcher/vobank-wake</code>(Windows では <code>launcher\vobank-wake.cmd</code>)とそのコマンド(<code>doctor</code>、<code>setup</code>、<code>undo</code>、<code>wake</code>、<code>relay</code>)を使います。Python 3.9 以上。</p>
+      <p>ソースコードとコマンドの全一覧: <a href="https://github.com/Vobank/vobank-wake" rel="noopener noreferrer">github.com/Vobank/vobank-wake</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="プラグイン">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">パネル</a></li>
+        <li><a href="remote.html">スマホアプリ</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="replay.html">リプレイデモ</a></li>
+      </ul>
+    </nav>
+    <p>Claude Code 向け Vobank プラグイン(MIT ライセンス)。Anthropic とは無関係の独立したプロジェクトです。</p>
+    <p>このサイトには、Cookie、トラッカー、アナリティクス、外部フォント、外部スクリプトはありません。</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">ソースコードとリリースは GitHub で公開しています: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

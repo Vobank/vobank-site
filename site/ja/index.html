@@ -87,8 +87,8 @@
 
   <section id="products" aria-labelledby="products-title">
     <div class="wrap">
-      <h2 id="products-title">5 つのプラグイン、1 つのマーケットプレイス</h2>
-      <p class="lead">5 つとも同じ <code>vobank</code> マーケットプレイスからインストールでき、MIT ライセンスです。</p>
+      <h2 id="products-title">6 つのプラグイン、1 つのマーケットプレイス</h2>
+      <p class="lead">6 つとも同じ <code>vobank</code> マーケットプレイスからインストールでき、MIT ライセンスです。</p>
       <div class="cards">
         <article class="card">
           <h3><a href="autopilot.html">Autopilot</a></h3>
@@ -124,6 +124,13 @@
           <p>使い捨ての Windows Sandbox デスクトップで、Claude がスクリーンショット、マウス、キーボード、ウィンドウを操作します。あなた自身のマウスとキーボードはそのまま使えます。</p>
           <div class="codeblock"><pre><code>/plugin install arms@vobank</code></pre></div>
           <a class="more" href="arms.html">claude-arms について</a>
+        </article>
+        <article class="card">
+          <h3><a href="wake.html">Wake</a></h3>
+          <div><span class="tag">Wake-on-LAN</span><span class="tag">Tailscale</span></div>
+          <p>外出先でもスマホから PC の電源を入れ、Tailscale 経由のリモート デスクトップで接続します。Python 標準ライブラリのみ、アカウントもクラウドも不要です。</p>
+          <div class="codeblock"><pre><code>/plugin install wake@vobank-wake</code></pre></div>
+          <a class="more" href="wake.html">Wake について</a>
         </article>
       </div>
       <p>各インストール行は、先にマーケットプレイスを追加してあることが前提です: <code>/plugin marketplace add Vobank/claude-code-autopilot</code>。</p>
@@ -170,6 +177,14 @@
             <li>実際のデスクトップを操作するのは、あなたが有効にし、同意ウィンドウで本物のマウスを使って「許可」をクリックした後だけです。</li>
             <li>フェイルセーフ用の画面隅とホットキー、ホスト上のシェルは操作禁止、監査ログあり。</li>
             <li><strong>実機で検証済み:</strong> Windows Sandbox でエンドツーエンドの実行を確認しました(2026 年 11 月)。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Wake</h3>
+          <ul class="checklist">
+            <li>リモート デスクトップは Tailscale 経由のみで、インターネットには公開されません。</li>
+            <li>ウェイクのリクエストは署名され、リプレイは拒否され、10 分に 6 回まで。</li>
+            <li>セットアップは古い値を先にすべて保存し、<code>undo</code> が正確に復元します。</li>
           </ul>
         </div>
       </div>
@@ -297,6 +312,7 @@
         <li><a href="remote.html">スマホアプリ</a></li>
         <li><a href="fresh-web.html">fresh-web</a></li>
         <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="wake.html">Wake</a></li>
         <li><a href="replay.html">リプレイデモ</a></li>
       </ul>
     </nav>

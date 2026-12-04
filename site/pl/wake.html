@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wake · Vobank</title>
+<meta name="description" content="Włącz komputer z dowolnego miejsca i pracuj dalej: Wake-on-LAN przez Tailscale, potem Pulpit zdalny z już otwartym projektem.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/wake.html">
+<link rel="alternate" hreflang="ru" href="../ru/wake.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/wake.html">
+<link rel="alternate" hreflang="es" href="../es/wake.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/wake.html">
+<link rel="alternate" hreflang="de" href="../de/wake.html">
+<link rel="alternate" hreflang="fr" href="../fr/wake.html">
+<link rel="alternate" hreflang="ja" href="../ja/wake.html">
+<link rel="alternate" hreflang="ko" href="../ko/wake.html">
+<link rel="alternate" hreflang="tr" href="../tr/wake.html">
+<link rel="alternate" hreflang="pl" href="../pl/wake.html">
+<link rel="alternate" hreflang="uk" href="../uk/wake.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Kopiuj" data-copied="Skopiowano">
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Menu główne">
+      <a href="index.html#products">Wtyczki</a>
+      <a href="index.html#safety">Bezpieczeństwo</a>
+      <a href="index.html#how">Jak działa autopilot</a>
+      <a href="replay.html">Demo nagrania</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch">
+      <span class="visually-hidden">Język:</span>
+      <a href="../en/wake.html" hreflang="en" lang="en">EN</a>
+      <a href="../ru/wake.html" hreflang="ru" lang="ru">RU</a>
+      <a href="../zh-CN/wake.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="../es/wake.html" hreflang="es" lang="es">ES</a>
+      <a href="../pt-BR/wake.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../de/wake.html" hreflang="de" lang="de">DE</a>
+      <a href="../fr/wake.html" hreflang="fr" lang="fr">FR</a>
+      <a href="../ja/wake.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../ko/wake.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/wake.html" hreflang="tr" lang="tr">TR</a>
+      <a href="../pl/wake.html" hreflang="pl" lang="pl" aria-current="true">PL</a>
+      <a href="../uk/wake.html" hreflang="uk" lang="uk">UK</a>
+      <a href="../index.html#choose">Wszystkie języki</a>
+    </div>
+    <button type="button" class="theme-toggle" hidden data-label="Wygląd" data-label-auto="Kolorowy" data-label-classic="Klasyczny" data-label-light="Biały" data-label-dark="Czarny">Wygląd</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ścieżka nawigacji"><a href="index.html">Strona główna</a> / Wake</nav>
+      <h1 id="page-title">Wake</h1>
+      <p class="lead">Komputer jest wyłączony, a ciebie nie ma w domu. Naciśnij w telefonie <strong>Włącz komputer</strong>, poczekaj na status <em>up</em>, połącz się przez Pulpit zdalny, wpisz hasło do Windows, a Visual Studio jest już otwarte z twoim projektem.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">Windows</li>
+        <li class="tag">Tailscale</li>
+        <li class="tag">Python 3.9+</li>
+        <li class="tag">bez kont i bez naszej chmury</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Jak to działa</h2>
+      <div class="codeblock"><pre><code>telefon / laptop --Tailscale--> przekaźnik w domu (zawsze włączony) --Wake-on-LAN--> komputer
+telefon / laptop ==== Pulpit zdalny przez Tailscale (hasło wpisujesz ty) ====> komputer</code></pre></div>
+      <ul class="checklist">
+        <li>Wyłączony komputer budzi się tylko na <em>magiczny pakiet</em> wysłany wewnątrz twojej sieci domowej. Wysyła go więc coś, co w domu jest zawsze włączone: router (wiele ma w aplikacji przycisk Wake-on-LAN) albo mały przekaźnik na starym telefonie z Androidem, Raspberry Pi lub NAS-ie.</li>
+        <li>Pulpit zdalny działa tylko wewnątrz Tailscale, prywatnej sieci między twoimi własnymi urządzeniami. Nigdy nie jest otwierany na internet: reguła zapory zezwala na Pulpit zdalny tylko na interfejsie Tailscale i tylko z adresów Tailscale.</li>
+        <li>Gdy się zalogujesz, Visual Studio (lub VS Code) otwiera się z twoim projektem.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="setup-title">
+    <div class="wrap">
+      <h2 id="setup-title">Co ustawiasz jednorazowo</h2>
+      <ol class="checklist">
+        <li><strong>BIOS/UEFI:</strong> włącz Wake on LAN (zwane też Power On By PCI-E lub Resume by PME); wyłącz ErP / EuP / Deep Sleep.</li>
+        <li><strong>Kabel:</strong> wybudzanie przez Wi-Fi rzadko działa; użyj przewodowej karty sieciowej.</li>
+        <li><strong>Tailscale</strong> na komputerze i na telefonie lub laptopie, na tym samym koncie.</li>
+        <li><strong>Router lub przekaźnik:</strong> jeśli aplikacja routera ma Wake-on-LAN, dodaj adres MAC komputera (wypisuje go <code>doctor</code>). Jeśli nie, uruchom przekaźnik na urządzeniu, które jest zawsze włączone (Android z Termux, Raspberry Pi, NAS).</li>
+        <li><strong>Aplikacja Pulpitu zdalnego:</strong> Windows App (Android, iOS, macOS) lub <code>mstsc</code> w Windows; adres to nazwa komputera w Tailscale. Komputer potrzebuje Windows Pro lub Enterprise.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title">Bezpieczeństwo</h2>
+      <ul class="checklist">
+        <li><strong>Nic nie jest otwierane na internet.</strong> Reguła zapory zezwala na Pulpit zdalny tylko na interfejsie Tailscale i tylko z adresów Tailscale. Przekaźnik wiąże się ze swoim adresem Tailscale.</li>
+        <li><strong>Przekaźnik potrafi dwie rzeczy:</strong> wysłać magiczny pakiet i powiedzieć, czy komputer działa. Żądania są podpisane, powtórki są odrzucane, a wybudzenia są ograniczone do 6 na 10 minut i zapisywane w dzienniku.</li>
+        <li><strong>Odwracalne.</strong> Konfiguracja najpierw zapisuje każdą starą wartość, a <code>undo</code> je przywraca. Nigdy nie dotyka haseł, kont ani BitLockera i nigdy nie wyłącza zapory.</li>
+        <li><strong>Hasło do Windows</strong> wpisujesz tylko w aplikacji Pulpitu zdalnego. Wake nigdy go nie widzi ani nie przechowuje.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Instalacja</h2>
+      <p>Dodaj marketplace i zainstaluj wtyczkę:</p>
+      <div class="codeblock"><pre><code>claude plugin marketplace add Vobank/vobank-wake
+claude plugin install wake@vobank-wake</code></pre></div>
+      <p>Potem w Claude Code uruchom <code>/wake:setup</code>: przeprowadzi cię przez każdy krok i zapyta przed każdą zmianą. Bez Claude Code użyj <code>launcher/vobank-wake</code> (Windows: <code>launcher\vobank-wake.cmd</code>) z jego poleceniami (<code>doctor</code>, <code>setup</code>, <code>undo</code>, <code>wake</code>, <code>relay</code>); Python 3.9+.</p>
+      <p>Kod źródłowy i pełna lista poleceń: <a href="https://github.com/Vobank/vobank-wake" rel="noopener noreferrer">github.com/Vobank/vobank-wake</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Wtyczki">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Panel</a></li>
+        <li><a href="remote.html">Aplikacja na telefon</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="wake.html">claude-arms</a></li>
+        <li><a href="replay.html">Demo nagrania</a></li>
+      </ul>
+    </nav>
+    <p>Wtyczki Vobank do Claude Code, licencja MIT. Niezależny projekt, niepowiązany z Anthropic.</p>
+    <p>Ta strona nie używa cookies, trackerów, analityki, zewnętrznych czcionek ani skryptów.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Kod źródłowy i wydania na GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>
