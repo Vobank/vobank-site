@@ -145,8 +145,8 @@ class Links(unittest.TestCase):
 
 
 class I18n(unittest.TestCase):
-    def test_twelve_languages_like_the_readmes(self):
-        self.assertEqual(len(ALL), 12)
+    def test_thirteen_languages(self):
+        self.assertEqual(len(ALL), 13)
         self.assertIn(LANGS["default"], DONE)
 
     def test_every_language_has_a_folder(self):

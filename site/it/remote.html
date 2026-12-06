@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Autopilot Remote, l'app per il telefono · Vobank</title>
+<meta name="description" content="Segui un'esecuzione di autopilot dal telefono e invia un'istruzione o uno stop. Un server locale, nessun cloud, nessun account.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../en/remote.html">
+<link rel="alternate" hreflang="de" href="../de/remote.html">
+<link rel="alternate" hreflang="fr" href="../fr/remote.html">
+<link rel="alternate" hreflang="it" href="../it/remote.html">
+<link rel="alternate" hreflang="es" href="../es/remote.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/remote.html">
+<link rel="alternate" hreflang="ja" href="../ja/remote.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/remote.html">
+<link rel="alternate" hreflang="ko" href="../ko/remote.html">
+<link rel="alternate" hreflang="pl" href="../pl/remote.html">
+<link rel="alternate" hreflang="tr" href="../tr/remote.html">
+<link rel="alternate" hreflang="ru" href="../ru/remote.html">
+<link rel="alternate" hreflang="uk" href="../uk/remote.html">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-copy="Copia" data-copied="Copiato">
+<a class="skip-link" href="#main">Vai al contenuto</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8 9l8 15 8-15" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vobank</a>
+    <nav class="site-nav" aria-label="Menu principale">
+      <a href="index.html#products">Products</a>
+      <a href="index.html#safety">Safety</a>
+      <a href="index.html#how">How autopilot works</a>
+      <a href="replay.html">Replay demo</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <details class="lang-switch">
+      <summary><span class="visually-hidden">Lingua:</span> IT</summary>
+      <div class="lang-menu">
+        <a href="../en/remote.html" hreflang="en" lang="en">English</a>
+        <a href="../de/remote.html" hreflang="de" lang="de">Deutsch</a>
+        <a href="../fr/remote.html" hreflang="fr" lang="fr">Français</a>
+        <a href="../it/remote.html" hreflang="it" lang="it" aria-current="true">Italiano</a>
+        <a href="../es/remote.html" hreflang="es" lang="es">Español</a>
+        <a href="../pt-BR/remote.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        <a href="../ja/remote.html" hreflang="ja" lang="ja">日本語</a>
+        <a href="../zh-CN/remote.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+        <a href="../ko/remote.html" hreflang="ko" lang="ko">한국어</a>
+        <a href="../pl/remote.html" hreflang="pl" lang="pl">Polski</a>
+        <a href="../tr/remote.html" hreflang="tr" lang="tr">Türkçe</a>
+        <a href="../ru/remote.html" hreflang="ru" lang="ru">Русский</a>
+        <a href="../uk/remote.html" hreflang="uk" lang="uk">Українська</a>
+        <a class="lang-all" href="../index.html#choose">Tutte le lingue</a>
+      </div>
+    </details>
+    <button type="button" class="theme-toggle" hidden data-label="Aspetto" data-label-auto="Colore" data-label-classic="Classico" data-label-light="Bianco" data-label-dark="Nero">Aspetto</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a> / Autopilot Remote</nav>
+      <h1 id="page-title">Autopilot Remote: l'app per il telefono</h1>
+      <p class="lead">Guarda che cosa sta facendo autopilot e guidalo dal telefono: passo corrente, prontezza, scadenza, limiti dell'abbonamento, ciò che aspetta te, il registro completo. Invia un'istruzione a Claude o ferma l'esecuzione.</p>
+      <ul class="facts">
+        <li class="tag">MIT</li>
+        <li class="tag">componente aggiuntivo facoltativo</li>
+        <li class="tag">nessun cloud, nessun account</li>
+        <li class="tag">Python 3.9+, libreria standard</li>
+        <li class="tag">app Android o qualsiasi browser del telefono</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Avvio rapido</h2>
+      <ol class="checklist">
+        <li>Installa, in Claude Code:
+          <div class="codeblock"><pre><code>/plugin marketplace add Vobank/claude-code-autopilot
+/plugin install autopilot-remote@vobank</code></pre></div>
+        </li>
+        <li>Nel progetto in cui gira autopilot, scrivi <strong>"start the autopilot phone app"</strong> (oppure esegui <code>/autopilot-remote:start</code>). Claude avvia il server in background.</li>
+        <li>Sul computer si apre nel browser una pagina di abbinamento. Inquadra il suo codice QR con la fotocamera del telefono.</li>
+      </ol>
+      <p class="note">Il telefono deve essere sulla stessa rete Wi-Fi del computer, oppure entrambi su Tailscale.</p>
+      <p>Interfaccia in 13 lingue, scelta in base alla lingua del telefono, con tema chiaro e scuro.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="do-title">
+    <div class="wrap">
+      <h2 id="do-title">Che cosa puoi fare</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Sul telefono</th><th scope="col">Che cosa succede sul computer</th></tr></thead>
+          <tbody>
+            <tr><td>Vedere lo stato</td><td>Legge il flag di autopilot, <code>log.md</code> e i valori dei limiti.</td></tr>
+            <tr><td>Inviare un'istruzione</td><td>Scrive un file di messaggio fuori dal progetto. Al suo prossimo stop lo Stop hook della sessione proprietaria lo passa a Claude come messaggio da parte tua.</td></tr>
+            <tr><td>Stop</td><td>Scrive <code>.claude/autopilot/stop</code>, lo stesso file usato dallo Stop del pannello. Claude conclude il passo in corso, fa il commit e riassume.</td></tr>
+            <tr><td>Aprire il registro</td><td>Mostra <code>log.md</code> (fino agli ultimi 64 KB).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Per parlare con una sessione che non è in autopilot, usa Remote Control nell'app ufficiale di Claude. Autopilot Remote lo affianca con un cruscotto da colpo d'occhio e funziona senza un account Claude sul telefono.</p>
+      <p>La <strong>vista della sessione</strong> è un flusso dal vivo in sola lettura della sessione: i tuoi messaggi, le risposte di Claude e una riga per ogni comando; gli output dei comandi e il contenuto dei file sono omessi e i segreti vengono mascherati (al meglio possibile). Con vobank-wake, un pulsante facoltativo <strong>Accendi il PC</strong> apre la pagina del relay nel browser.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-title">
+    <div class="wrap">
+      <h2 id="sec-title">Sicurezza</h2>
+      <ul class="checklist">
+        <li><strong>Richieste firmate, nessun token in rete.</strong> Il token a 256 bit viene condiviso una sola volta tramite il codice QR di abbinamento; poi ogni chiamata API porta una firma HMAC-SHA256, valida per 120 s e accettata una sola volta.</li>
+        <li><strong>Non cifrato sulla LAN.</strong> Stato, testo del registro e le tue istruzioni viaggiano in HTTP semplice e possono essere letti da chi intercetta il Wi-Fi. Fuori casa, o su reti di cui non ti fidi, usa Tailscale. Non esporre mai il server su Internet.</li>
+        <li><strong>Raggio d'azione ristretto.</strong> Il server scrive solo i file dei messaggi e il file di stop e non esegue mai comandi. Chi ha il token può dare istruzioni a Claude: tratta la pagina di abbinamento come una password. <code>--new-token</code> revoca tutti i telefoni.</li>
+      </ul>
+      <p>Codice sorgente: <a href="https://github.com/Vobank/claude-code-autopilot" rel="noopener noreferrer">github.com/Vobank/claude-code-autopilot</a> (cartella <code>remote/</code>). L'APK Android è allegato alle GitHub Releases di quel repository.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Prodotti">
+      <ul class="product-nav">
+        <li><a href="autopilot.html">Autopilot</a></li>
+        <li><a href="panel.html">Pannello</a></li>
+        <li><a href="remote.html">App per il telefono</a></li>
+        <li><a href="fresh-web.html">fresh-web</a></li>
+        <li><a href="arms.html">claude-arms</a></li>
+        <li><a href="wake.html">Wake</a></li>
+        <li><a href="replay.html">Demo del replay</a></li>
+      </ul>
+    </nav>
+    <p>Plugin Vobank per Claude Code, con licenza MIT. Un progetto indipendente, non affiliato ad Anthropic.</p>
+    <p>Nessun cookie, tracker, analytics, font o script esterno su questo sito.</p>
+    <p class="footer-github"><a href="https://github.com/Vobank" rel="me noopener noreferrer">Codice sorgente e release su GitHub: github.com/Vobank</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -214,7 +214,7 @@ class SiteData(unittest.TestCase):
         data = json.loads((ROOT / "site" / "assets" / "replay" / "sample-run.json").read_text(encoding="utf-8"))
         self.assertIs(data.get("sample"), True)
         for lang, text in data["notice"].items():
-            self.assertTrue(text.startswith(("SAMPLE", "ОБРАЗЕЦ")), lang)
+            self.assertTrue(text.startswith(("SAMPLE", "ESEMPIO", "ОБРАЗЕЦ")), lang)
 
 
 if __name__ == "__main__":

@@ -252,7 +252,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
 .site-nav a { color: var(--text); text-decoration: none; padding: .25rem 0; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; color: var(--accent); }
-/* Language: a small dropdown (<details>, no script), so twelve names never crowd the header or wrap letter by letter */
+/* Language: a small dropdown (<details>, no script), so thirteen names never crowd the header or wrap letter by letter */
 .lang-switch { position: relative; }
 .lang-switch > summary {
   list-style: none;

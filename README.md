@@ -12,9 +12,9 @@ Autopilot Remote, fresh-web and claude-arms.
 ```
 site/                       the web root (plain HTML/CSS/JS, no build step)
   index.html                language chooser; sends visitors to their browser language
-  languages.json            the 12 languages of the plugin READMEs and their status
-  en/ ru/ zh-CN/ es/ pt-BR/ de/ fr/ ja/ ko/ tr/ pl/ uk/
-                            all 12 languages: landing page, one page per product, replay demo
+  languages.json            the 13 languages (the 12 of the plugin READMEs, plus Italiano) and their status
+  en/ ru/ zh-CN/ es/ pt-BR/ de/ fr/ it/ ja/ ko/ tr/ pl/ uk/
+                            all 13 languages: landing page, one page per product, replay demo
   assets/site.css           one stylesheet, light and dark theme
   assets/theme.js           applies the saved theme before first paint
   assets/site.js            theme toggle and copy buttons (optional; the site works without JS)

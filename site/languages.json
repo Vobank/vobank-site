@@ -1,5 +1,5 @@
 {
-  "_comment": "Languages of the site. Same 12 as the plugin READMEs. status: done = every page of en/ exists in that folder and is linked from the switchers; planned = empty folder waiting for a translation.",
+  "_comment": "Languages of the site. The 12 languages of the plugin READMEs plus Italiano. status: done = every page of en/ exists in that folder and is linked from the switchers; planned = empty folder waiting for a translation.",
   "default": "en",
   "languages": [
     {
@@ -15,6 +15,11 @@
     {
       "code": "fr",
       "name": "Français",
+      "status": "done"
+    },
+    {
+      "code": "it",
+      "name": "Italiano",
       "status": "done"
     },
     {
