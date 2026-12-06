@@ -8,13 +8,13 @@
       "status": "done"
     },
     {
-      "code": "ru",
-      "name": "Русский",
+      "code": "de",
+      "name": "Deutsch",
       "status": "done"
     },
     {
-      "code": "zh-CN",
-      "name": "简体中文",
+      "code": "fr",
+      "name": "Français",
       "status": "done"
     },
     {
@@ -28,18 +28,13 @@
       "status": "done"
     },
     {
-      "code": "de",
-      "name": "Deutsch",
-      "status": "done"
-    },
-    {
-      "code": "fr",
-      "name": "Français",
-      "status": "done"
-    },
-    {
       "code": "ja",
       "name": "日本語",
+      "status": "done"
+    },
+    {
+      "code": "zh-CN",
+      "name": "简体中文",
       "status": "done"
     },
     {
@@ -48,13 +43,18 @@
       "status": "done"
     },
     {
+      "code": "pl",
+      "name": "Polski",
+      "status": "done"
+    },
+    {
       "code": "tr",
       "name": "Türkçe",
       "status": "done"
     },
     {
-      "code": "pl",
-      "name": "Polski",
+      "code": "ru",
+      "name": "Русский",
       "status": "done"
     },
     {
