@@ -175,6 +175,19 @@ class I18n(unittest.TestCase):
                 with self.subTest(page="%s/%s" % (code, path.name)):
                     self.assertEqual(hreflangs, set(DONE))
 
+    def test_language_switcher_is_a_dropdown_in_languages_json_order(self):
+        # a <details> menu (no script): the names in languages.json order, the page's own language marked current
+        names = [l["name"] for l in LANGS["languages"] if l["status"] == "done"]
+        for code in DONE:
+            for path in (SITE / code).glob("*.html"):
+                html = path.read_text(encoding="utf-8")
+                with self.subTest(page="%s/%s" % (code, path.name)):
+                    self.assertIn('<details class="lang-switch">', html)
+                    menu = html.split('<div class="lang-menu">', 1)[1].split("</div>", 1)[0]
+                    shown = re.findall(r'hreflang="[^"]+" lang="[^"]+"(?: aria-current="true")?>([^<]+)</a>', menu)
+                    self.assertEqual(shown, names)
+                    self.assertIn('hreflang="%s" lang="%s" aria-current="true">' % (code, code), menu)
+
     def test_root_chooser_links_every_done_language(self):
         langs = {a.get("data-lang") for t, a in parse(SITE / "index.html").tags if t == "a" and a.get("data-lang")}
         self.assertEqual(langs, set(DONE))
