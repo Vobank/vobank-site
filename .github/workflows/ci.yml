@@ -1,0 +1,30 @@
+# Checks of the site on every pull request and on main: its own tests, then HTML well-formedness and local links.
+# Offline on purpose: links to other servers are not fetched (that flakes). Deploying is pages.yml's job.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  html:
+    name: HTML and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Site tests
+        run: python -m unittest discover -s tests -v
+      - name: HTML is well formed and every local link resolves
+        run: python tools/check_html.py site
