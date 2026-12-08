@@ -7,6 +7,8 @@ Autopilot Remote, fresh-web and claude-arms.
 > `.github/workflows/pages.yml` runs the site checks and deploys `site/` on every push to `main` (repository
 > Settings → Pages → Build and deployment → Source: **GitHub Actions**; a custom domain can be added there too).
 
+<p align="center"><a href="https://vobank.github.io/vobank-site/"><img src="docs/screenshot.jpg" alt="The English landing page of the Vobank site: headline, four feature cards and the Install button" width="720"></a></p>
+
 ## What is here
 
 ```
