@@ -23,6 +23,7 @@ site/                       the web root (plain HTML/CSS/JS, no build step)
   assets/lang.js            root-page language redirect
   assets/replay.js          the flight recorder replay player
   assets/replay/sample-run.json   SYNTHETIC sample run (hand-written, labelled as a sample)
+  assets/media/autopilot-demo.*   the 67-second Autopilot demo (animated recreation) and its poster, served from the site itself
 tools/redact.py             strips personal data from a replay or log before it goes on the site
 tools/check_html.py        offline check: tags are well formed, every local link and #fragment exists (CI runs it)
 tests/                      redaction tests and static checks of the site
