@@ -489,6 +489,11 @@ th { font-weight: 600; }
 }
 .note-warn { border-left-color: var(--warn); }
 
+/* Demo video */
+.demo-video { margin: 1.25rem 0 0; }
+.demo-video video { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); background: #0b0e14; }
+.demo-video figcaption { color: var(--muted); font-size: .95rem; margin-top: .5rem; }
+
 /* Diagram */
 .diagram {
   max-width: 30rem;
