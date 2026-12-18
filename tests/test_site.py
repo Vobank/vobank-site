@@ -188,6 +188,17 @@ class I18n(unittest.TestCase):
                     self.assertEqual(shown, names)
                     self.assertIn('hreflang="%s" lang="%s" aria-current="true">' % (code, code), menu)
 
+    def test_language_menu_closes_on_a_tap_anywhere_and_on_escape(self):
+        # the menu must not trap the visitor: a tap or click outside it, Escape and Tab out all close it, on every page
+        js = (SITE / "assets" / "site.js").read_text(encoding="utf-8")
+        self.assertIn('querySelectorAll("details.lang-switch")', js)
+        for wired in ('addEventListener("pointerdown", closeLangs)', 'addEventListener("click", closeLangs)', 'e.key !== "Escape"', '"focusout"'):
+            self.assertIn(wired, js)
+        for code in DONE:
+            for path in (SITE / code).glob("*.html"):
+                with self.subTest(page="%s/%s" % (code, path.name)):
+                    self.assertIn('assets/site.js', path.read_text(encoding="utf-8"))
+
     def test_root_chooser_links_every_done_language(self):
         langs = {a.get("data-lang") for t, a in parse(SITE / "index.html").tags if t == "a" and a.get("data-lang")}
         self.assertEqual(langs, set(DONE))
