@@ -54,7 +54,9 @@
     toggle.setAttribute("aria-expanded", "false");
     render();
     toggle.addEventListener("click", function () { if (menu.hidden) { open(); } else { close(); } });
-    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) { close(); } });
+    var closeOutside = function (e) { if (!menu.hidden && !wrap.contains(e.target)) { close(); } };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("click", closeOutside);
     wrap.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !menu.hidden) { close(); toggle.focus(); return; }
       if (menu.hidden || (e.key !== "ArrowDown" && e.key !== "ArrowUp")) { return; }
@@ -62,6 +64,34 @@
       var i = items.indexOf(document.activeElement);
       var n = e.key === "ArrowDown" ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
       items[n].focus();
+    });
+  }
+
+  // Language menu: a <details> that works without this file. Here it also closes on a tap or click anywhere outside it,
+  // on Escape, and when Tab leaves it, so getting out never needs the language button again. pointerdown as well as
+  // click: Safari on iPhone fires no click for a tap on plain text or empty space.
+  var langs = document.querySelectorAll("details.lang-switch");
+  if (langs.length) {
+    var closeLangs = function (e) {
+      Array.prototype.forEach.call(langs, function (d) {
+        if (d.open && !d.contains(e.target)) { d.open = false; }
+      });
+    };
+    document.addEventListener("pointerdown", closeLangs);
+    document.addEventListener("click", closeLangs);
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") { return; }
+      Array.prototype.forEach.call(langs, function (d) {
+        if (!d.open) { return; }
+        d.open = false;
+        var summary = d.querySelector("summary");
+        if (summary) { summary.focus(); }
+      });
+    });
+    Array.prototype.forEach.call(langs, function (d) {
+      d.addEventListener("focusout", function (e) {
+        if (d.open && e.relatedTarget && !d.contains(e.relatedTarget)) { d.open = false; }
+      });
     });
   }
 
